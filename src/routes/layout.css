@@ -1,0 +1,242 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn-svelte/tailwind.css';
+@import '@fontsource-variable/figtree';
+
+@custom-variant dark (&:is(.dark *));
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+/*
+ * The PYQ site's whiteboard look (gehuhaldwani/pyqs, gh-pages: DESIGN.md + src/styles/global.css),
+ * mapped onto shadcn-svelte's token names so the generated components pick it up.
+ */
+
+@font-face {
+	font-family: 'Excalifont';
+	src: url('../lib/assets/fonts/excalifont.woff2') format('woff2');
+	font-display: swap;
+}
+
+:root {
+	--background: #ffffff;
+	--foreground: #1c1c1e;
+	--card: #ffffff;
+	--card-foreground: #1c1c1e;
+	--popover: #ffffff;
+	--popover-foreground: #1c1c1e;
+	/* Blue is for selection, focus and links. The main buttons are black pills (see button.svelte). */
+	--primary: #4262ff;
+	--primary-foreground: #ffffff;
+	--secondary: #eef0f3;
+	--secondary-foreground: #1c1c1e;
+	--muted: #f7f8fa;
+	--muted-foreground: #555a6a;
+	--accent: #eef0f3;
+	--accent-foreground: #1c1c1e;
+	--destructive: #d92d20;
+	--border: #e0e2e8;
+	--input: #c7cad5;
+	--ring: #4262ff;
+	--radius: 1rem;
+
+	--canvas-dot: #d5d8e0;
+	--marker: #ffe58a;
+	--shadow-soft-value: 0 4px 12px 0 rgb(5 0 56 / 0.06);
+	--shadow-lift-value: 0 16px 36px -6px rgb(5 0 56 / 0.16);
+
+	--sticky-yellow: #fff1a8;
+	--sticky-rose: #ffd8f4;
+	--sticky-teal: #c3faf5;
+	--sticky-coral: #ffc6c6;
+	--sticky-orange: #ffe0bf;
+	--sticky-mint: #d3f8df;
+	--sticky-lavender: #e3e0ff;
+	--sticky-blue: #d6e2ff;
+
+	--folder: #f5b800;
+	--support: var(--color-green-600);
+}
+
+/* The board dims at night, but the notes keep their colours so they stay easy to tell apart. */
+.dark {
+	--background: #17171a;
+	--foreground: #f4f4f6;
+	--card: #222227;
+	--card-foreground: #f4f4f6;
+	--popover: #222227;
+	--popover-foreground: #f4f4f6;
+	--primary: #8b9dff;
+	--primary-foreground: #17171a;
+	--secondary: #2c2c34;
+	--secondary-foreground: #f4f4f6;
+	--muted: #1f1f23;
+	--muted-foreground: #a5a8b5;
+	--accent: #2c2c34;
+	--accent-foreground: #f4f4f6;
+	--destructive: #ff6b6b;
+	--border: #33333b;
+	--input: #44444e;
+	--ring: #8b9dff;
+
+	--canvas-dot: #2e2e35;
+	--marker: #6b5a12;
+	--shadow-soft-value: 0 4px 12px 0 rgb(0 0 0 / 0.35);
+	--shadow-lift-value: 0 16px 36px -6px rgb(0 0 0 / 0.6);
+
+	--sticky-yellow: #f3e08f;
+	--sticky-rose: #f0c6e4;
+	--sticky-teal: #ade9e3;
+	--sticky-coral: #f0b3b3;
+	--sticky-orange: #f0cfaa;
+	--sticky-mint: #bfe9cc;
+	--sticky-lavender: #cfcaf5;
+	--sticky-blue: #c2d0f5;
+
+	--support: var(--color-green-400);
+}
+
+@theme inline {
+	--font-sans: 'Figtree Variable', 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-excalifont: 'Excalifont', 'Comic Sans MS', cursive;
+
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+
+	--color-folder: var(--folder);
+	--color-support: var(--support);
+	--color-marker: var(--marker);
+	/* Sticky-note pastels. Text on them always uses sticky-ink, in both themes. */
+	--color-sticky-yellow: var(--sticky-yellow);
+	--color-sticky-rose: var(--sticky-rose);
+	--color-sticky-teal: var(--sticky-teal);
+	--color-sticky-coral: var(--sticky-coral);
+	--color-sticky-orange: var(--sticky-orange);
+	--color-sticky-mint: var(--sticky-mint);
+	--color-sticky-lavender: var(--sticky-lavender);
+	--color-sticky-blue: var(--sticky-blue);
+	--color-sticky-ink: #1c1c1e;
+	--color-brand-yellow: #ffd02f;
+
+	--shadow-soft: var(--shadow-soft-value);
+	--shadow-lift: var(--shadow-lift-value);
+
+	/* Same scale as the site (Starwind): --radius ± steps, so rounded-3xl is 2rem everywhere. */
+	--radius-xs: calc(var(--radius) - 0.375rem);
+	--radius-sm: calc(var(--radius) - 0.25rem);
+	--radius-md: calc(var(--radius) - 0.125rem);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 0.25rem);
+	--radius-2xl: calc(var(--radius) + 0.5rem);
+	--radius-3xl: calc(var(--radius) + 1rem);
+	--radius-4xl: calc(var(--radius) + 1.5rem);
+}
+
+@theme {
+	--animate-bob: bob 6s ease-in-out infinite;
+
+	@keyframes bob {
+		0%,
+		100% {
+			transform: translateY(0) rotate(var(--tw-rotate, 0));
+		}
+		50% {
+			transform: translateY(-6px) rotate(var(--tw-rotate, 0));
+		}
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html {
+		@apply font-sans;
+		color-scheme: light;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
+	}
+	html.dark {
+		color-scheme: dark;
+	}
+	body {
+		@apply bg-canvas text-foreground;
+	}
+	::selection {
+		background-color: var(--marker);
+		color: var(--foreground);
+	}
+}
+
+/* The dotted whiteboard behind every page. */
+@utility bg-canvas {
+	background-color: var(--background);
+	background-image: radial-gradient(var(--canvas-dot) 1.2px, transparent 1.4px);
+	background-size: 24px 24px;
+}
+
+/* A note stuck on the board. Pair it with a bg-sticky-* colour. */
+@utility sticky-note {
+	@apply relative rounded-3xl text-sticky-ink shadow-soft transition-[translate,rotate,scale,box-shadow] duration-200;
+}
+
+/* White card for content that needs calm, such as forms and long text. */
+@utility paper-card {
+	@apply rounded-3xl border bg-card text-card-foreground shadow-soft;
+}
+
+@utility pill-tag {
+	@apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+}
+
+/* Highlighter stroke behind text, like a marker on a whiteboard. */
+@utility marker {
+	background-image: linear-gradient(
+		transparent 58%,
+		var(--marker) 58%,
+		var(--marker) 92%,
+		transparent 92%
+	);
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+/* Small label in handwriting, for notes in the margins. */
+@utility scribble {
+	@apply font-excalifont text-muted-foreground;
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		translate: 0 8px;
+	}
+}
+
+/* A short fade up for content as it appears (set --i for a stagger). */
+@utility animate-rise {
+	animation: rise 360ms cubic-bezier(0.2, 0.7, 0.3, 1) calc(min(var(--i, 0), 12) * 40ms) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-rise,
+	.animate-bob {
+		animation: none;
+	}
+}

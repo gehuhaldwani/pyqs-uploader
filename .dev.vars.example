@@ -1,0 +1,4 @@
+APP_ID=
+# The GitHub App private key PEM exactly as downloaded (PKCS#1 is fine).
+# On one line, write the line breaks as \n inside double quotes.
+PRIVATE_KEY=

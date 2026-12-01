@@ -1,0 +1,21 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "pyqs-uploader",
+	"compatibility_date": "2026-11-01",
+	// Local dev/preview: uploads go to the throwaway `dummy` repo.
+	"vars": {
+		"REPO_OWNER": "gehuhaldwani",
+		"REPO_NAME": "dummy",
+		"BASE_BRANCH": "main"
+	},
+	// Secrets (set with `wrangler secret put`, or in .dev.vars locally): APP_ID, PRIVATE_KEY
+	"env": {
+		"production": {
+			"vars": {
+				"REPO_OWNER": "gehuhaldwani",
+				"REPO_NAME": "pyqs",
+				"BASE_BRANCH": "main"
+			}
+		}
+	}
+}
