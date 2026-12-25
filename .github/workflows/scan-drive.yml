@@ -1,0 +1,29 @@
+name: Scan the library Drive
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 21 * * *"
+
+# Logs are public. Jobs print only ids and counts.
+permissions:
+  contents: read
+
+concurrency:
+  group: scan-drive
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bun jobs/scan-drive.ts
+        env:
+          REVIEW_URL: ${{ vars.REVIEW_URL }}
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}
+          DRIVE_API_KEY: ${{ secrets.DRIVE_API_KEY }}

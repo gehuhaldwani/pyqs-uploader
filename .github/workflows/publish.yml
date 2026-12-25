@@ -1,0 +1,52 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+
+# Logs are public. Jobs print only ids and counts.
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      # A push with the default token would not start the site build in the papers repo.
+      - uses: actions/create-github-app-token@v3
+        id: papers
+        with:
+          client-id: ${{ vars.PUBLISH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PUBLISH_APP_PRIVATE_KEY }}
+          owner: gehuhaldwani
+          repositories: pyqs
+          permission-contents: write
+          permission-pull-requests: write
+      - run: bun jobs/publish.ts
+        env:
+          REVIEW_URL: ${{ vars.REVIEW_URL }}
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}
+          DRIVE_API_KEY: ${{ secrets.DRIVE_API_KEY }}
+          GITHUB_TOKEN: ${{ steps.papers.outputs.token }}
+      - run: bun jobs/sync-archive.ts
+        env:
+          REVIEW_URL: ${{ vars.REVIEW_URL }}
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}
+          GITHUB_TOKEN: ${{ steps.papers.outputs.token }}
+      - run: bun jobs/cleanup.ts
+        env:
+          REVIEW_URL: ${{ vars.REVIEW_URL }}
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}
+      - run: bun jobs/close-prs.ts
+        env:
+          REVIEW_URL: ${{ vars.REVIEW_URL }}
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}
+          GITHUB_TOKEN: ${{ steps.papers.outputs.token }}

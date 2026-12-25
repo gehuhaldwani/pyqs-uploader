@@ -1,0 +1,2729 @@
+b pharma/sem 1/Communication Skills/bp105_T_sessional_1_2025_nov.pdf
+b pharma/sem 1/Communication Skills/bp105_T_sessional_1_2025_sep.pdf
+b pharma/sem 1/Communication Skills/bp105_T_sessional_2_2025_oct.pdf
+b pharma/sem 1/Human Anatomy and Physiology 1/bp101_T_sessional_1_2025_sep.pdf
+b pharma/sem 1/Human Anatomy and Physiology 1/bp101_T_sessional_2_2025_oct.pdf
+b pharma/sem 1/Pharmaceutical Analysis/bp102_T_sessional_1_2025_sep.pdf
+b pharma/sem 1/Pharmaceutical Analysis/bp102_T_sessional_2_2025_oct.pdf
+b pharma/sem 1/Pharmaceutical Inorganic Chemistry/bp104_T_sessional_1_2025_nov.pdf
+b pharma/sem 1/Pharmaceutical Inorganic Chemistry/bp104_T_sessional_1_2025_sep.pdf
+b pharma/sem 1/Pharmaceutical Inorganic Chemistry/bp104_T_sessional_2_2025_oct.pdf
+b pharma/sem 1/Pharmaceutics 1/bp103_T_sessional_1_2025_sep.pdf
+b pharma/sem 1/Pharmaceutics 1/bp103_T_sessional_2_2025_oct.pdf
+b pharma/sem 1/Remedial Biology/bp106_RBT_sessional_1_2025_nov.pdf
+b pharma/sem 1/Remedial Biology/bp106_RBT_sessional_1_2025_sep.pdf
+b pharma/sem 1/Remedial Biology/bp106_RBT_sessional_2_2025_oct.pdf
+b pharma/sem 1/Remedial Mathematics/bp106_RMT_sessional_1_2025_nov.pdf
+b pharma/sem 1/Remedial Mathematics/bp106_RMT_sessional_1_2025_sep.pdf
+b pharma/sem 1/Remedial Mathematics/bp106_RMT_sessional_2_2025_oct.pdf
+b pharma/sem 2/biochemistry/bp203_T_endsem_2025_jun.pdf
+b pharma/sem 2/biochemistry/bp203_T_sessional_1_2025_mar.pdf
+b pharma/sem 2/biochemistry/bp203_T_sessional_2_2025_may.pdf
+b pharma/sem 2/computer applications in pharmacy/bp205_T_endsem_2025_jun.pdf
+b pharma/sem 2/computer applications in pharmacy/bp205_T_sessional_1_2025_mar.pdf
+b pharma/sem 2/computer applications in pharmacy/bp205_T_sessional_1_2025_may.pdf
+b pharma/sem 2/computer applications in pharmacy/bp205_T_sessional_2_2025_may.pdf
+b pharma/sem 2/environmental science/bp206_T_sessional_1_2025_mar.pdf
+b pharma/sem 2/environmental science/bp206_T_sessional_2_2025_may.pdf
+b pharma/sem 2/human anatomy and physiology 2/bp201_T_endsem_2025_jun.pdf
+b pharma/sem 2/human anatomy and physiology 2/bp201_T_sessional_1_2025_mar.pdf
+b pharma/sem 2/human anatomy and physiology 2/bp201_T_sessional_2_2025_may.pdf
+b pharma/sem 2/pathophysiology/bp204_T_endsem_2025_jun.pdf
+b pharma/sem 2/pathophysiology/bp204_T_sessional_1_2025_mar.pdf
+b pharma/sem 2/pathophysiology/bp204_T_sessional_2_2025_may.pdf
+b pharma/sem 2/pharmaceutical organic chemistry 1/bp202_T_endsem_2025_jun.pdf
+b pharma/sem 2/pharmaceutical organic chemistry 1/bp202_T_sessional_1_2025_mar.pdf
+b pharma/sem 2/pharmaceutical organic chemistry 1/bp202_T_sessional_2_2025_may.pdf
+b pharma/sem 3/Pharmaceutical Engineering/bp304_T_sessional_1_2025_sep.pdf
+b pharma/sem 3/Pharmaceutical Microbiology/bp303_T_sessional_1_2025_sep.pdf
+b pharma/sem 3/Pharmaceutical Organic Chemistry 2/bp301_T_sessional_1_2025_sep.pdf
+b pharma/sem 3/Physical Pharmaceutics 1/bp302_T_sessional_1_2025_sep.pdf
+b pharma/sem 3/bp301_T_sessional_2_2025_oct.pdf
+b pharma/sem 3/bp302_T_sessional_2_2025_oct.pdf
+b pharma/sem 3/bp303_T_sessional_2_2025_oct.pdf
+b pharma/sem 3/bp304_T_sessional_2_2025_oct.pdf
+b pharma/sem 4/medicinal chemistry 1/bp402_T_endsem_2025_jun.pdf
+b pharma/sem 4/medicinal chemistry 1/bp402_T_sessional_1_2025_mar.pdf
+b pharma/sem 4/pharmaceutical organic chemistry 3/bp401_T_endsem_2025_jun.pdf
+b pharma/sem 4/pharmaceutical organic chemistry 3/bp401_T_sessional_1_2025_mar.pdf
+b pharma/sem 4/pharmaceutical organic chemistry 3/bp401_T_sessional_2_2025_may.pdf
+b pharma/sem 4/pharmacognosy and phytochemistry 1/bp405_T_endsem_2025_jun.pdf
+b pharma/sem 4/pharmacognosy and phytochemistry 1/bp405_T_sessional_1_2025_mar.pdf
+b pharma/sem 4/pharmacognosy and phytochemistry 1/bp405_T_sessional_2_2025_may.pdf
+b pharma/sem 4/pharmacology 1/bp404_T_endsem_2025_jun.pdf
+b pharma/sem 4/pharmacology 1/bp404_T_sessional_1_2025_mar.pdf
+b pharma/sem 4/pharmacology 1/bp404_T_sessional_2_2025_may.pdf
+b pharma/sem 4/physical pharmaceutics 2/bp403_T_endsem_2025_jun.pdf
+b pharma/sem 4/physical pharmaceutics 2/bp403_T_sessional_1_2025_mar.pdf
+b pharma/sem 4/physical pharmaceutics 2/bp403_T_sessional_2_2025_may.pdf
+b pharma/sem 6/biopharmaceutics and pharmacokinetics/bp604_T_endsem_2025_jun.pdf
+b pharma/sem 6/biopharmaceutics and pharmacokinetics/bp604_T_sessional_1_2025_mar.pdf
+b pharma/sem 6/biopharmaceutics and pharmacokinetics/bp604_T_sessional_2_2025_may.pdf
+b pharma/sem 6/herbal drug technology/bp603_T_endsem_2025_jun.pdf
+b pharma/sem 6/herbal drug technology/bp603_T_sessional_1_2025_mar.pdf
+b pharma/sem 6/herbal drug technology/bp603_T_sessional_2_2025_may.pdf
+b pharma/sem 6/medical chemistry 3/bp601_T_endsem_2025_jun.pdf
+b pharma/sem 6/medical chemistry 3/bp601_T_sessional_1_2025_mar.pdf
+b pharma/sem 6/medical chemistry 3/bp601_T_sessional_2_2025_may.pdf
+b pharma/sem 6/pharmaceutical biotechnology/bp605_T_endsem_2025_jun.pdf
+b pharma/sem 6/pharmaceutical biotechnology/bp605_T_sessional_1_2025_mar.pdf
+b pharma/sem 6/pharmaceutical biotechnology/bp605_T_sessional_2_2025_may.pdf
+b pharma/sem 6/pharmaceutical quality assurance/bp606_T_sessional_1_2025_mar.pdf
+b pharma/sem 6/pharmaceutical quality assurance/bp606_T_sessional_2_2025_may.pdf
+b pharma/sem 6/pharmacology 3/bp602_T_endsem_2025_jun.pdf
+b pharma/sem 6/pharmacology 3/bp602_T_sessional_1_2025_mar.pdf
+b pharma/sem 6/pharmacology 3/bp602_T_sessional_2_2025_may.pdf
+b pharma/sem 8/advance instrumentation techniques/bp811_ET_sessional_1_2025_mar.pdf
+b pharma/sem 8/advance instrumentation techniques/bp811_ET_sessional_2_2025_may.pdf
+b pharma/sem 8/biostatistics and research methodology/bp801_T_endsem_2025_jun.pdf
+b pharma/sem 8/biostatistics and research methodology/bp801_T_endsem_back_2025_jan.pdf
+b pharma/sem 8/biostatistics and research methodology/bp801_T_sessional_1_2025_mar.pdf
+b pharma/sem 8/biostatistics and research methodology/bp801_T_sessional_2_2025_may.pdf
+b pharma/sem 8/cosmetic science/bp809_ET_sessional_1_2025_mar.pdf
+b pharma/sem 8/cosmetic science/bp809_ET_sessional_2_2025_may.pdf
+b pharma/sem 8/dietary supplements and nutraceuticals/bp812_ET_endsem_2025_jun.pdf
+b pharma/sem 8/dietary supplements and nutraceuticals/bp812_ET_sessional_1_2025_mar.pdf
+b pharma/sem 8/dietary supplements and nutraceuticals/bp812_ET_sessional_2_2025_may.pdf
+b pharma/sem 8/experimental pharmacology/bp810_ET_endsem_2025_jun.pdf
+b pharma/sem 8/experimental pharmacology/bp810_ET_sessional_1_2025_mar.pdf
+b pharma/sem 8/experimental pharmacology/bp810_ET_sessional_2_2025_may.pdf
+b pharma/sem 8/pharmaceutical regulatory science/bp804_ET_endsem_2025_jun.pdf
+b pharma/sem 8/pharmaceutical regulatory science/bp804_ET_sessional_1_2025_mar.pdf
+b pharma/sem 8/pharmaceutical regulatory science/bp804_ET_sessional_2_2025_may.pdf
+b pharma/sem 8/pharmacovigilance/bp805_ET_endsem_2025_jun.pdf
+b pharma/sem 8/pharmacovigilance/bp805_ET_sessional_1_2025_mar.pdf
+b pharma/sem 8/pharmacovigilance/bp805_ET_sessional_2_2025_may.pdf
+b pharma/sem 8/social and preventive pharmacy/bp802_T_endsem_2025_jun.pdf
+b pharma/sem 8/social and preventive pharmacy/bp802_T_sessional_1_2025_mar.pdf
+b pharma/sem 8/social and preventive pharmacy/bp802_T_sessional_2_2025_may.pdf
+ba eng/sem 6/literacy criticism/eed601_A_endsem_2025_jun.pdf
+ba eng/sem 6/literacy criticism/eed601_midsem_2025_mar.pdf
+ba eng/sem 6/modern european drama/ecc601_endsem_2025_jun.pdf
+ba eng/sem 6/modern european drama/rcc601_midsem_2025_mar.pdf
+ba eng/sem 6/post colonial literature/ecc602_endsem_2025_jun.pdf
+ba eng/sem 6/post colonial literature/ecc602_midsem_2025_mar.pdf
+ba jmc/sem 1/anchoring/bjmc104_endsem_2025_dec.pdf
+ba jmc/sem 1/anchoring/bjmc104_midsem_2025_sep.pdf
+ba jmc/sem 1/anchoring/bjmc104_midsem_2026_sep.pdf
+ba jmc/sem 1/basic introduction to print media/bjmc102_endsem_2025_dec.pdf
+ba jmc/sem 1/basic introduction to print media/bjmc102_midsem_2025_sep.pdf
+ba jmc/sem 1/basic introduction to print media/bjmc102_midsem_2026_sep.pdf
+ba jmc/sem 1/introduction to mass communication/bjmc101_endsem_2025_dec.pdf
+ba jmc/sem 1/introduction to mass communication/bjmc101_midsem_2025_sep.pdf
+ba jmc/sem 1/introduction to mass communication/bjmc101_midsem_2026_sep.pdf
+ba jmc/sem 1/prrrofessioonal communiation/jmpc101_midsem_2026_sep.pdf
+ba jmc/sem 2/introduction to digital media/bjmc204_endsem_2025_jun.pdf
+ba jmc/sem 2/introduction to digital media/bjmc204_midsem_2025_mar.pdf
+ba jmc/sem 2/introduction to digital media/bjmc204_midsem_2026_mar.pdf
+ba jmc/sem 2/life skills/jmls201_endsem_2025_jun.pdf
+ba jmc/sem 2/life skills/jmls201_midsem_2025_mar.pdf
+ba jmc/sem 2/life skills/jmls201_midsem_2026_mar.pdf
+ba jmc/sem 2/mass media writing/bjmc202_endsem_2025_jun.pdf
+ba jmc/sem 2/mass media writing/bjmc202_midsem_2025_mar.pdf
+ba jmc/sem 2/mass media writing/bjmc202_midsem_2026_mar.pdf
+ba jmc/sem 2/social and political system of india/bjmcVA2_endsem_2025_jun.pdf
+ba jmc/sem 2/theories and models of mass communication/bjmc201_endsem_2025_jun.pdf
+ba jmc/sem 2/theories and models of mass communication/bjmc201_midsem_2025_mar.pdf
+ba jmc/sem 2/theories and models of mass communication/bjmc201_midsem_2026_mar.pdf
+ba jmc/sem 3/media management/bjmc305_endsem_2025_dec.pdf
+ba jmc/sem 3/media management/bjmc305_midsem_2025_sep.pdf
+ba jmc/sem 3/media management/bjmc305_midsem_2026_sep.pdf
+ba jmc/sem 3/photography and photojournalism/bjmc301_midsem_2025_dec.pdf
+ba jmc/sem 3/photography and photojournalism/bjmc301_midsem_2025_sep.pdf
+ba jmc/sem 3/photography and photojournalism/bjmc301_midsem_2026_sep.pdf
+ba jmc/sem 3/video production/bjmc303_endsem_2025_dec.pdf
+ba jmc/sem 3/video production/bjmc303_midsem_2025_sep.pdf
+ba jmc/sem 3/video production/bjmc303_midsem_2026_sep.pdf
+ba jmc/sem 4/media law and ethics/bjmc405_endsem_2025_jun.pdf
+ba jmc/sem 4/media law and ethics/bjmc405_midsem_2025_mar.pdf
+ba jmc/sem 4/media law and ethics/bjmc405_midsem_2026_mar.pdf
+ba jmc/sem 4/pr and event management/bjmc406_endsem_2025_jun.pdf
+ba jmc/sem 4/pr and event management/bjmc406_midsem_2025_mar.pdf
+ba jmc/sem 4/pr and event management/bjmc406_midsem_2026_mar.pdf
+ba jmc/sem 4/radio production & podcast/bjmc403_endsem_2025_jun.pdf
+ba jmc/sem 4/radio production & podcast/bjmc403_midsem_2025_mar.pdf
+ba jmc/sem 4/radio production & podcast/bjmc403_midsem_2026_mar.pdf
+ba jmc/sem 4/social and political system of india/bjmcVA2_midsem_2025_mar.pdf
+ba jmc/sem 4/social and political system of india/bjmcVA2_midsem_2026_mar.pdf
+ba jmc/sem 4/television journalism and production/bjmc401_endsem_2025_jun.pdf
+ba jmc/sem 4/television journalism and production/bjmc401_midsem_2025_mar.pdf
+ba jmc/sem 4/television journalism and production/bjmc401_midsem_2026_mar.pdf
+ba jmc/sem 5/advertising & integrated communication/bjmc501_midsem_2025_sep.pdf
+ba jmc/sem 5/advertising & integrated communication/bjmc501_midsem_2026_sep.pdf
+ba jmc/sem 5/development communication/bjmc504_midsem_2025_dec.pdf
+ba jmc/sem 5/development communication/bjmc504_midsem_2025_sep.pdf
+ba jmc/sem 5/development communication/bjmc504_midsem_2026_sep.pdf
+ba jmc/sem 5/documentary production/bjmc502_endsem_2025_dec.pdf
+ba jmc/sem 5/documentary production/bjmc502_midsem_2025_sep.pdf
+ba jmc/sem 5/documentary production/bjmc502_midsem_2026_sep.pdf
+ba jmc/sem 5/fact checking and verification/bjmc505_endsem_2025_dec.pdf
+ba jmc/sem 5/fact checking and verification/bjmc505_midsem_2025_sep.pdf
+ba jmc/sem 5/fact checking and verification/bjmc505_midsem_2026_sep.pdf
+ba jmc/sem 6/advanced video production/dse605_endsem_2025_jun.pdf
+ba jmc/sem 6/advanced video production/dse605_midsem_2025_mar.pdf
+ba jmc/sem 6/communication research/bjmc601_endsem_2025_jun.pdf
+ba jmc/sem 6/communication research/bjmc601_midsem_2025_mar.pdf
+ba jmc/sem 6/film studies/dse603_endsem_2025_jun.pdf
+ba jmc/sem 6/film studies/dse603_midsem_2025_mar.pdf
+ba jmc/sem 6/global communication/bjmc602_midsem_2026_mar.pdf
+ba jmc/sem 6/india and contemporary world/dse606_endsem_2025_jun.pdf
+ba jmc/sem 6/india and contemporary world/dse606_midsem_2025_mar.pdf
+ba jmc/sem 6/media research/bjmc601_midsem_2026_mar.pdf
+ba jmc/sem 6/mobile journalism/bjmc605_midsem_2026_mar.pdf
+ba jmc/sem 6/video editing/bjmc606_midsem_2026_mar.pdf
+bba/sem 1/business communication/end/bba102_endsem_2025_nov.pdf
+bba/sem 1/business communication/end/bba105_endsem_2023_jan.pdf
+bba/sem 1/business communication/mid/bba101_midsem_2026_sep.pdf
+bba/sem 1/business communication/mid/bba102_midsem_2025_sep.pdf
+bba/sem 1/business communication/mid/bba105_midsem_2021.pdf
+bba/sem 1/business communication/mid/bba105_midsem_2022_nov.pdf
+bba/sem 1/business communication/mid/bba105_midsem_2023_jan.pdf
+bba/sem 1/business economics/end/bba102_endsem_2023_jan.pdf
+bba/sem 1/business economics/end/bba104_endsem_2025_nov.pdf
+bba/sem 1/business economics/mid/bba102_midsem_2021.pdf
+bba/sem 1/business economics/mid/bba102_midsem_2022_nov.pdf
+bba/sem 1/business economics/mid/bba102_midsem_2023_jan.pdf
+bba/sem 1/business economics/mid/bba104_midsem_2025_sep.pdf
+bba/sem 1/business economics/mid/bba104_midsem_2026_sep.pdf
+bba/sem 1/business law/end/bba103_endsem_2023_jan.pdf
+bba/sem 1/business law/mid/bba103_midsem_2021.pdf
+bba/sem 1/business law/mid/bba103_midsem_2022_nov.pdf
+bba/sem 1/business law/mid/bba103_midsem_2023_jan.pdf
+bba/sem 1/computer application in management/end/bba106_endsem_2023_jan.pdf
+bba/sem 1/computer application in management/mid/bba106_midsem_2021.pdf
+bba/sem 1/computer application in management/mid/bba106_midsem_2022_nov.pdf
+bba/sem 1/computer application in management/mid/bba106_midsem_2023_jan.pdf
+bba/sem 1/digital marketing/end/bba404_endsem_2022_jun.pdf
+bba/sem 1/digital marketing/end/bba404_endsem_2023_jun.pdf
+bba/sem 1/digital marketing/mid/bba102_ECDM_midsem_2026_sep.pdf
+bba/sem 1/digital marketing/mid/bba404_midsem_2021.pdf
+bba/sem 1/digital marketing/mid/bba404_midsem_2022_apr.pdf
+bba/sem 1/digital marketing/mid/bba404_midsem_2023_apr.pdf
+bba/sem 1/economics for life/mid/bba109_midsem_2021.pdf
+bba/sem 1/environmental science/end/bba107_endsem_2025_nov.pdf
+bba/sem 1/environmental science/mid/bba107_midsem_2025_nov.pdf
+bba/sem 1/environmental science/mid/bba107_midsem_2025_sep.pdf
+bba/sem 1/environmental science/mid/bba107_midsem_2026_sep.pdf
+bba/sem 1/excel/bba102_BA_midsem_2026_sep.pdf
+bba/sem 1/financial accounting/end/bba103_endsem_2025_nov.pdf
+bba/sem 1/financial accounting/end/bba104_endsem_2023_jan.pdf
+bba/sem 1/financial accounting/mid/bba103_bba103_ACCA_midsem_2025_sep.pdf
+bba/sem 1/financial accounting/mid/bba103_bba103_ACCA_midsem_2026_sep.pdf
+bba/sem 1/financial accounting/mid/bba103_midsem_2025_nov.pdf
+bba/sem 1/financial accounting/mid/bba103_midsem_2025_sep.pdf
+bba/sem 1/financial accounting/mid/bba104_midsem_2021.pdf
+bba/sem 1/financial accounting/mid/bba104_midsem_2022_nov.pdf
+bba/sem 1/financial accounting/mid/bba104_midsem_2023_jan.pdf
+bba/sem 1/indian knowledge system/end/bba106_endsem_2025_nov.pdf
+bba/sem 1/indian knowledge system/mid/bba106_midsem_2025_nov.pdf
+bba/sem 1/indian knowledge system/mid/bba106_midsem_2025_sep.pdf
+bba/sem 1/introdution to python/bba102_AIDS_midsem_2026_sep.pdf
+bba/sem 1/principles and practices of management/end/bba101_endsem_2023_jan.pdf
+bba/sem 1/principles and practices of management/end/bba101_endsem_2025_nov.pdf
+bba/sem 1/principles and practices of management/mid/bba101_midsem_2021.pdf
+bba/sem 1/principles and practices of management/mid/bba101_midsem_2022_nov.pdf
+bba/sem 1/principles and practices of management/mid/bba101_midsem_2023_jan.pdf
+bba/sem 1/principles and practices of management/mid/bba101_midsem_2025_sep.pdf
+bba/sem 1/principles and practices of management/mid/bba101_midsem_2026_sep.pdf
+bba/sem 2/business communication 2/end/bba205_endsem_2022_jul.pdf
+bba/sem 2/business communication 2/end/bba205_endsem_2023_jun.pdf
+bba/sem 2/business communication 2/end/bba207_endsem_2025_may.pdf
+bba/sem 2/business communication 2/mid/bba205_midsem_2022.pdf
+bba/sem 2/business communication 2/mid/bba205_midsem_2023_apr.pdf
+bba/sem 2/business communication 2/mid/bba207_midsem_2025_mar.pdf
+bba/sem 2/business environment/bba205_endsem_2025_may.pdf
+bba/sem 2/business environment/bba205_midsem_2025_mar.pdf
+bba/sem 2/business environment/bba205_midsem_2026_mar.pdf
+bba/sem 2/business statistics/bba203_endsem_2025_may.pdf
+bba/sem 2/business statistics/bba203_midsem_2025_mar.pdf
+bba/sem 2/business statistics/bba203_midsem_2026_mar.pdf
+bba/sem 2/computer application in business/bba204_endsem_2025_may.pdf
+bba/sem 2/computer application in business/bba204_midsem_2025_mar.pdf
+bba/sem 2/computer application in business/bba204_midsem_2026_mar.pdf
+bba/sem 2/economics for life 2/end/bba211_endsem_2022_jul.pdf
+bba/sem 2/economics for life 2/mid/bba211_midsem_2022.pdf
+bba/sem 2/economics for life 2/mid/bba211_midsem_back_2023.pdf
+bba/sem 2/environmantal science/end/bba208_endsem_2022_jul.pdf
+bba/sem 2/environmantal science/end/bba208_endsem_2023_jun.pdf
+bba/sem 2/environmantal science/mid/bba208_midsem_2022.pdf
+bba/sem 2/environmantal science/mid/bba208_midsem_2023_apr.pdf
+bba/sem 2/financial management/end/bba203_endsem_2022_jul.pdf
+bba/sem 2/financial management/end/bba203_endsem_2023_jun.pdf
+bba/sem 2/financial management/mid/bba203_midsem_2022.pdf
+bba/sem 2/financial management/mid/bba203_midsem_2023_apr.pdf
+bba/sem 2/indian constitution/bba206_midsem_2025_mar.pdf
+bba/sem 2/marketing management/bba202_endsem_2025_may.pdf
+bba/sem 2/marketing management/bba202_midsem_2025_mar.pdf
+bba/sem 2/marketing management/bba202_midsem_2026_mar.pdf
+bba/sem 2/organizational behaviour/bba201_midsem_2026_mar.pdf
+bba/sem 2/organizational behaviour/end/bba201_endsem_2022_jul.pdf
+bba/sem 2/organizational behaviour/end/bba201_endsem_2023_jun.pdf
+bba/sem 2/organizational behaviour/end/bba201_endsem_2025_may.pdf
+bba/sem 2/organizational behaviour/end/bba201_endsem_2026_may_14.pdf
+bba/sem 2/organizational behaviour/mid/bba201_midsem_2022.pdf
+bba/sem 2/organizational behaviour/mid/bba201_midsem_2023_apr.pdf
+bba/sem 2/organizational behaviour/mid/bba201_midsem_2025_mar.pdf
+bba/sem 2/principles of marketing/end/bba202_endsem_2022_jul.pdf
+bba/sem 2/principles of marketing/end/bba202_endsem_2023_jun.pdf
+bba/sem 2/principles of marketing/mid/bba202_midsem_2022.pdf
+bba/sem 2/principles of marketing/mid/bba202_midsem_2023_apr.pdf
+bba/sem 3/accounting for managers/end/bba301_endsem_2023_jan.pdf
+bba/sem 3/accounting for managers/mid/bba301_midsem_2021.pdf
+bba/sem 3/accounting for managers/mid/bba301_midsem_2022.pdf
+bba/sem 3/business environment/end/bba303_endsem_2023_jan.pdf
+bba/sem 3/business environment/mid/bba303_midsem_2021.pdf
+bba/sem 3/business environment/mid/bba303_midsem_2022.pdf
+bba/sem 3/business statistics/end/bba302_endsem_2023_jan.pdf
+bba/sem 3/business statistics/mid/bba302_midsem_2021.pdf
+bba/sem 3/business statistics/mid/bba302_midsem_2022.pdf
+bba/sem 3/career skills/end/bba306_endsem_2023_jan_setA.pdf
+bba/sem 3/career skills/end/bba306_endsem_2023_jan_setB.pdf
+bba/sem 3/consumer protection act/bba305_midsem_2025_sep.pdf
+bba/sem 3/consumer protection act/bba306_endsem_2025_nov.pdf
+bba/sem 3/consumer protection act/bba306_midsem_2026_sep.pdf
+bba/sem 3/entrepreneurship/end/bba305_endsem_2023_jan.pdf
+bba/sem 3/entrepreneurship/mid/bba305_midsem_2021.pdf
+bba/sem 3/entrepreneurship/mid/bba305_midsem_2022.pdf
+bba/sem 3/human resource management/end/bba204_endsem_2022_jul.pdf
+bba/sem 3/human resource management/end/bba204_endsem_2023_jun.pdf
+bba/sem 3/human resource management/end/bba303_endsem_2025_nov.pdf
+bba/sem 3/human resource management/mid/bba204_midsem_2022.pdf
+bba/sem 3/human resource management/mid/bba303_midsem_2025_sep.pdf
+bba/sem 3/human resource management/mid/bba303_midsem_2026_sep.pdf
+bba/sem 3/legal and ethical issues in business/bba302_endsem_2025_nov.pdf
+bba/sem 3/legal and ethical issues in business/bba302_midsem_2025_sep.pdf
+bba/sem 3/legal and ethical issues in business/bba302_midsem_2026_sep.pdf
+bba/sem 3/macro economics/end/bba304_endsem_2023_jan.pdf
+bba/sem 3/macro economics/mid/bba304_midsem_2021.pdf
+bba/sem 3/macro economics/mid/bba304_midsem_2022.pdf
+bba/sem 3/management accounting/bba301_endsem_2025_nov.pdf
+bba/sem 3/management accounting/bba301_midsem_2025_sep.pdf
+bba/sem 3/management information system/bba305_endsem_2025_nov.pdf
+bba/sem 3/management information system/bba305_midsem_2025_sep.pdf
+bba/sem 3/management information system/bba305_midsem_2026_sep.pdf
+bba/sem 4/business reasearch/bba404_midsem_2026_mar.pdf
+bba/sem 4/business reasearch/end/bba402_endsem_2022_jun.pdf
+bba/sem 4/business reasearch/end/bba402_endsem_2023_jun.pdf
+bba/sem 4/business reasearch/end/bba404_endsem_2025_may.pdf
+bba/sem 4/business reasearch/mid/bba402_midsem_2021.pdf
+bba/sem 4/business reasearch/mid/bba402_midsem_2022_apr.pdf
+bba/sem 4/business reasearch/mid/bba402_midsem_2023_apr.pdf
+bba/sem 4/business reasearch/mid/bba404_midsem_2025_mar.pdf
+bba/sem 4/business reasearch/mid/bba405_midsem_2025_mar.pdf
+bba/sem 4/career skills/end/bba406_endsem_2022_jun_setB.pdf
+bba/sem 4/career skills/end/bba406_endsem_2023_jun_setA.pdf
+bba/sem 4/career skills/mid/bba406_midsem_2023_apr_setA.pdf
+bba/sem 4/entrepreneurship and startup ecosystem/bba401_endsem_2025_may.pdf
+bba/sem 4/entrepreneurship and startup ecosystem/bba401_midsem_2025_mar.pdf
+bba/sem 4/entrepreneurship and startup ecosystem/bba401_midsem_2026_mar.pdf
+bba/sem 4/financial management/bba403_midsem_2026_feb_25.pdf
+bba/sem 4/international business/end/bba401_endsem_2023_jun.pdf
+bba/sem 4/international business/end/bba405_endsem_2025_may.pdf
+bba/sem 4/international business/mid/bba401_midsem_2021.pdf
+bba/sem 4/international business/mid/bba401_midsem_2022_apr.pdf
+bba/sem 4/international business/mid/bba401_midsem_2023_apr.pdf
+bba/sem 4/logistics and supply chain management/end/bba405_endsem_2022_jun.pdf
+bba/sem 4/logistics and supply chain management/end/bba405_endsem_2023_jun.pdf
+bba/sem 4/logistics and supply chain management/mid/bba405_midsem_2021.pdf
+bba/sem 4/logistics and supply chain management/mid/bba405_midsem_2022_apr.pdf
+bba/sem 4/logistics and supply chain management/mid/bba405_midsem_2023_apr.pdf
+bba/sem 4/management accounting/bba403_endsem_2025_may.pdf
+bba/sem 4/management accounting/bba403_midsem_2025_mar.pdf
+bba/sem 4/production and opeartions management/bba402_midsem_2026_mar.pdf
+bba/sem 4/production and opeartions management/end/bba402_endsem_2025_jun.pdf
+bba/sem 4/production and opeartions management/end/bba403_endsem_2022_jun.pdf
+bba/sem 4/production and opeartions management/end/bba403_endsem_2023_jun.pdf
+bba/sem 4/production and opeartions management/mid/bba402_midsem_2025_mar.pdf
+bba/sem 4/production and opeartions management/mid/bba403_midsem_2021.pdf
+bba/sem 4/production and opeartions management/mid/bba403_midsem_2022_apr.pdf
+bba/sem 4/production and opeartions management/mid/bba403_midsem_2023_apr.pdf
+bba/sem 4/wellness and stress management/end/bba409_endsem_2022_jun_setA.pdf
+bba/sem 4/wellness and stress management/mid/bba409_midsem_2022.pdf
+bba/sem 5/advertising/end/bba504_M1_endsem_2023_jan.pdf
+bba/sem 5/advertising/end/bbaDSE_M1_endsem_2025_dec.pdf
+bba/sem 5/advertising/mid/bba504_M1_midsem_2022.pdf
+bba/sem 5/advertising/mid/bbaDSE_M1_midsem_2025_sep.pdf
+bba/sem 5/advertising/mid/bbaDSE_M1_midsem_2026_sep.pdf
+bba/sem 5/business strategy/end/bba502_endsem_2022.pdf
+bba/sem 5/business strategy/end/bba502_endsem_2023_jan.pdf
+bba/sem 5/career skills/end/bba506_endsem_2023_jan.pdf
+bba/sem 5/direct tax law/end/bba504_F2_endsem_2023_jan.pdf
+bba/sem 5/direct tax law/mid/bba504_F2_midsem_2022.pdf
+bba/sem 5/e commerce/end/bba503_endsem_2022.pdf
+bba/sem 5/e commerce/end/bba503_endsem_2023_jan.pdf
+bba/sem 5/e commerce/mid/bba503_midsem_2022.pdf
+bba/sem 5/financial institutions and services/bbaDSE_F2_endsem_2025_nov.pdf
+bba/sem 5/financial institutions and services/bbaDSE_F2_midsem_2025_sep.pdf
+bba/sem 5/financial institutions and services/bbaDSE_F2_midsem_2026_sep.pdf
+bba/sem 5/indian economy/end/bba501_endsem_2022.pdf
+bba/sem 5/indian economy/end/bba501_endsem_2023_jan.pdf
+bba/sem 5/indian economy/mid/bba501_midsem_2022.pdf
+bba/sem 5/industrial relations/end/bba504_H2_endsem_2023_jan.pdf
+bba/sem 5/industrial relations/end/bbaDSE_h2_endsem_2025_dec.pdf
+bba/sem 5/industrial relations/mid/bba504_H2_midsem_2022.pdf
+bba/sem 5/industrial relations/mid/bbaDSE_H2_midsem_2025_sep.pdf
+bba/sem 5/industrial relations/mid/bbaDSE_H2_midsem_2026_sep.pdf
+bba/sem 5/logistics and supply chain management/bba502_endsem_2025_nov.pdf
+bba/sem 5/logistics and supply chain management/bba502_midsem_2025_sep.pdf
+bba/sem 5/logistics and supply chain management/bba502_midsem_2026_sep.pdf
+bba/sem 5/performance management/end/bba504_H1_endsem_2023_jan.pdf
+bba/sem 5/performance management/end/bbaDSE_H1_endsem_2025_nov.pdf
+bba/sem 5/performance management/mid/bba504_H1_midsem_2022.pdf
+bba/sem 5/performance management/mid/bbaDSE_H1_midsem_2025_sep.pdf
+bba/sem 5/performance management/mid/bbaDSE_H1_midsem_2026_sep.pdf
+bba/sem 5/sales management/end/bbaDSE_M2_endsem_2025_nov.pdf
+bba/sem 5/sales management/mid/bba504_M2_midsem_2022.pdf
+bba/sem 5/sales management/mid/bbaDSE_M2_midsem_2025_sep.pdf
+bba/sem 5/sales management/mid/bbaDSE_M2_midsem_2026_sep.pdf
+bba/sem 5/strategic management/bba501_endsem_2025_nov.pdf
+bba/sem 5/strategic management/bba501_midsem_2025_sep.pdf
+bba/sem 5/strategic management/bba501_midsem_2026_sep.pdf
+bba/sem 5/working capital management/end/bba504_F1_endsem_2023_jan.pdf
+bba/sem 5/working capital management/end/bbaDSE_F1_endsem_2025_nov.pdf
+bba/sem 5/working capital management/mid/bba504_F1_midsem_2022.pdf
+bba/sem 5/working capital management/mid/bbaDSE_F1_midsem_2025_sep.pdf
+bba/sem 5/working capital management/mid/bbaDSE_F1_midsem_2026_sep.pdf
+bba/sem 6/business ethics and values/end/bba602_endsem_2023_jun.pdf
+bba/sem 6/business ethics and values/end/bba602_endsem_2025_may.pdf
+bba/sem 6/business ethics and values/mid/bba602_midsem_2021.pdf
+bba/sem 6/business ethics and values/mid/bba602_midsem_2022_apr.pdf
+bba/sem 6/business ethics and values/mid/bba602_midsem_2023_apr.pdf
+bba/sem 6/business ethics and values/mid/bba602_midsem_2025_mar.pdf
+bba/sem 6/business taxation/bba602_midsem_2026_mar.pdf
+bba/sem 6/consumer behaviour/end/bba603_M1_endsem_2023_jun.pdf
+bba/sem 6/consumer behaviour/mid/bba603_M1_midsem_2021.pdf
+bba/sem 6/consumer behaviour/mid/bba603_M1_midsem_2022_apr.pdf
+bba/sem 6/consumer behaviour/mid/bba603_M1_midsem_2023_apr.pdf
+bba/sem 6/consumer behaviour/mid/bba603_M1_midsem_2025_mar.pdf
+bba/sem 6/consumer behaviour/mid/bbaDSE_M3_midsem_2026_mar.pdf
+bba/sem 6/corporate tax planning/bbaDSE_F3_midsem_2026_mar.pdf
+bba/sem 6/financial institutions and services/end/bba603_F2_endsem_2023_jun.pdf
+bba/sem 6/financial institutions and services/end/bba603_F2_endsem_2025_may.pdf
+bba/sem 6/financial institutions and services/mid/bba603_F2_midsem_2021.pdf
+bba/sem 6/financial institutions and services/mid/bba603_F2_midsem_2022_apr.pdf
+bba/sem 6/financial institutions and services/mid/bba603_F2_midsem_2023_apr.pdf
+bba/sem 6/financial institutions and services/mid/bba603_F2_midsem_2025_mar.pdf
+bba/sem 6/gst/end/bba603_F1_endsem_2023_jun.pdf
+bba/sem 6/gst/mid/bba603_F1_midsem_2021.pdf
+bba/sem 6/gst/mid/bba603_F1_midsem_2022_apr.pdf
+bba/sem 6/gst/mid/bba603_F1_midsem_2023_apr.pdf
+bba/sem 6/gst/mid/bba603_F1_midsem_2025_mar.pdf
+bba/sem 6/investment analysis and portfolio management/bbaDSE_F4_midsem_2026_mar.pdf
+bba/sem 6/money banking and finance/end/bba601_endsem_2023_jun.pdf
+bba/sem 6/money banking and finance/mid/bba601_midsem_2021.pdf
+bba/sem 6/money banking and finance/mid/bba601_midsem_2022_apr.pdf
+bba/sem 6/money banking and finance/mid/bba601_midsem_2023_apr.pdf
+bba/sem 6/money banking and finance/mid/bba601_midsem_2025_mar.pdf
+bba/sem 6/project management/bba601_midsem_2026_mar.pdf
+bba/sem 6/rural marketing/end/bba603_M2_endsem_2023_jun.pdf
+bba/sem 6/rural marketing/end/bba603_M2_endsem_2025_may.pdf
+bba/sem 6/rural marketing/mid/bba603_M2_midsem_2021.pdf
+bba/sem 6/rural marketing/mid/bba603_M2_midsem_2022_apr.pdf
+bba/sem 6/rural marketing/mid/bba603_M2_midsem_2023_apr.pdf
+bba/sem 6/rural marketing/mid/bba603_m2_midsem_2025_mar.pdf
+bba/sem 6/rural marketing/mid/bbaDSE_M4_midsem_2026_mar.pdf
+bba/sem 6/training and development/end/bba603_H1_endsem_2023_jun.pdf
+bba/sem 6/training and development/mid/bba603_H1_midsem_2021.pdf
+bba/sem 6/training and development/mid/bba603_H1_midsem_2022_apr.pdf
+bba/sem 6/training and development/mid/bba603_H1_midsem_2023_apr.pdf
+bba/sem 6/training and development/mid/bba603_H1_midsem_2025_mar.pdf
+bba/sem 6/training and development/mid/bbaDSE_H3_midsem_2026_mar.pdf
+bba/sem 6/wages and salary administration/end/bba603_H2_endsem_2023_jun.pdf
+bba/sem 6/wages and salary administration/end/bba603_H2_endsem_2025_jun.pdf
+bba/sem 6/wages and salary administration/mid/bba603_H2_midsem_2021.pdf
+bba/sem 6/wages and salary administration/mid/bba603_H2_midsem_2022_apr.pdf
+bba/sem 6/wages and salary administration/mid/bba603_H2_midsem_2023_apr.pdf
+bba/sem 6/wages and salary administration/mid/bba603_H2_midsem_2025_mar.pdf
+bba/sem 6/wages and salary administration/mid/bbaDSE_H4_midsem_2026_mar.pdf
+bca/sem 1/OTHERS/health education/mid/gca101_midsem_2021.pdf
+bca/sem 1/OTHERS/principles of management/end/tbc105_endsem_2023_jan.pdf
+bca/sem 1/OTHERS/principles of management/mid/tbc105_midsem_2022.pdf
+bca/sem 1/OTHERS/principles of management/mid/tbc105_midsem_2023_jan.pdf
+bca/sem 1/basic mathematics 1/bbc111_tbc111_endsem_2025_dec.pdf
+bca/sem 1/c/end/tbc101_tbi101_endsem_2023_jan.pdf
+bca/sem 1/c/end/tbc101_tbi101_endsem_back_2025_jan.pdf
+bca/sem 1/c/end/tbc102_tbd102_endsem_2023_dec.pdf
+bca/sem 1/c/end/tbc102_tbd102_endsem_2024_dec.pdf
+bca/sem 1/c/end/tbc102_tbi102_endsem_2025_dec.pdf
+bca/sem 1/c/end/tbs101_endsem_2023_jan.pdf
+bca/sem 1/c/mid/tbc101_tbi101_midsem_2021.pdf
+bca/sem 1/c/mid/tbc101_tbi101_midsem_2022_nov.pdf
+bca/sem 1/c/mid/tbc101_tbi101_midsem_2023_jan.pdf
+bca/sem 1/c/mid/tbc102_tbd102_midsem_2023_oct.pdf
+bca/sem 1/c/mid/tbc102_tbi102_midsem_2025_sep.pdf
+bca/sem 1/c/mid/tbc102_tbi102_midsem_2026_sep.pdf
+bca/sem 1/c/mid/tbd102_midsem_2024_oct.pdf
+bca/sem 1/computationl thinking and fundamentals of it/end/tbc101_tbd101_endsem_2023_dec.pdf
+bca/sem 1/computationl thinking and fundamentals of it/end/tbc101_tbd101_endsem_2024_dec.pdf
+bca/sem 1/computationl thinking and fundamentals of it/end/tbc101_tbd101_endsem_2025_dec.pdf
+bca/sem 1/computationl thinking and fundamentals of it/end/tbc102_tbi102_endsem_2023_jan.pdf
+bca/sem 1/computationl thinking and fundamentals of it/mid/tbc101_midsem_2024_oct.pdf
+bca/sem 1/computationl thinking and fundamentals of it/mid/tbc101_tbd101_midsem_2023_oct.pdf
+bca/sem 1/computationl thinking and fundamentals of it/mid/tbc101_tbd101_tbl101_midsem_2025_nov.pdf
+bca/sem 1/computationl thinking and fundamentals of it/mid/tbc101_tbd101_tbl101_midsem_2025_sep.pdf
+bca/sem 1/computationl thinking and fundamentals of it/mid/tbc101_tbd101_tbl101_midsem_2026_sep.pdf
+bca/sem 1/computationl thinking and fundamentals of it/mid/tbc102_midsem_back_2023_oct.pdf
+bca/sem 1/computationl thinking and fundamentals of it/mid/tbc102_tbi101_midsem_2021.pdf
+bca/sem 1/computationl thinking and fundamentals of it/mid/tbc102_tbi102_midsem_2022_nov.pdf
+bca/sem 1/mathematical foundation for ai/end/tbd103_endsem_2025_dec.pdf
+bca/sem 1/mathematical foundation for ai/mid/tbd103_midsem_2025_sep.pdf
+bca/sem 1/mathematical foundation for ai/mid/tbd103_midsem_2026_sep.pdf
+bca/sem 1/mathematical foundation of computer science/end/tbc103_endsem_2023_jan.pdf
+bca/sem 1/mathematical foundation of computer science/end/tbc103_endsem_2025_dec.pdf
+bca/sem 1/mathematical foundation of computer science/end/tbc103_tbd103_endsem_2023_dec.pdf
+bca/sem 1/mathematical foundation of computer science/end/tbc103_tbd103_endsem_2024_dec.pdf
+bca/sem 1/mathematical foundation of computer science/end/tbi103_endsem_2023_jan.pdf
+bca/sem 1/mathematical foundation of computer science/end/tbs103_endsem_2023_jan.pdf
+bca/sem 1/mathematical foundation of computer science/mid/tbc103_midsem_2021.pdf
+bca/sem 1/mathematical foundation of computer science/mid/tbc103_midsem_2022_nov.pdf
+bca/sem 1/mathematical foundation of computer science/mid/tbc103_midsem_2023_jan.pdf
+bca/sem 1/mathematical foundation of computer science/mid/tbc103_midsem_2023_oct.pdf
+bca/sem 1/mathematical foundation of computer science/mid/tbc103_midsem_2024_oct.pdf
+bca/sem 1/mathematical foundation of computer science/mid/tbc103_midsem_2025_nov.pdf
+bca/sem 1/mathematical foundation of computer science/mid/tbc103_midsem_2025_sep_20.pdf
+bca/sem 1/mathematical foundation of computer science/mid/tbc103_tbl103_midsem_2026_sep.pdf
+bca/sem 1/professional communication 1/end/tbc104_tbd104_tbi104_tbl104_endsem_2024_dec.pdf
+bca/sem 1/professional communication 1/end/tbc104_tbd104_tbi104_tbl104_endsem_2025_dec.pdf
+bca/sem 1/professional communication 1/end/thu101_endsem_2023_dec.pdf
+bca/sem 1/professional communication 1/end/thu101_tbs104_endsem_2023_jan.pdf
+bca/sem 1/professional communication 1/mid/tbc104_midsem_2024_oct.pdf
+bca/sem 1/professional communication 1/mid/tbc104_midsem_2025_sep_18.pdf
+bca/sem 1/professional communication 1/mid/tbc104_midsem_2026_sep.pdf
+bca/sem 1/professional communication 1/mid/thu101_midsem_2021.pdf
+bca/sem 1/professional communication 1/mid/thu101_midsem_2022_nov.pdf
+bca/sem 1/professional communication 1/mid/thu101_midsem_2023_oct.pdf
+bca/sem 1/python programming/end/tbc102_tbl102_endsem_2025_dec.pdf
+bca/sem 1/python programming/mid/tbd102_tbl102_midsem_2025_nov.pdf
+bca/sem 1/python programming/mid/tbd102_tbl102_midsem_2025_sep.pdf
+bca/sem 1/python programming/mid/tbd102_tbl102_midsem_2026_sep.pdf
+bca/sem 2/OTHERS/biomedical waste management/end/gca201_endsem_2022_setA.pdf
+bca/sem 2/OTHERS/biomedical waste management/mid/gca201_midsem_back_2023_apr.pdf
+bca/sem 2/discrete mathematics/end/tbc204_endsem_2024_jun.pdf
+bca/sem 2/discrete mathematics/end/tbc205_endsem_2022_jul.pdf
+bca/sem 2/discrete mathematics/end/tbc205_endsem_back_2024_jun.pdf
+bca/sem 2/discrete mathematics/end/tbc206_endsem_2023_jun.pdf
+bca/sem 2/discrete mathematics/mid/tbc204_midsem_2024_apr.pdf
+bca/sem 2/discrete mathematics/mid/tbc205_midsem_2022.pdf
+bca/sem 2/discrete mathematics/mid/tbc206_midsem_2023_apr.pdf
+bca/sem 2/foundations of ai/end/tbc331_endsem_2025_dec.pdf
+bca/sem 2/foundations of ai/end/tbc604_3_endsem_2024_jun.pdf
+bca/sem 2/foundations of ai/end/tbd203_endsem_2025_jun.pdf
+bca/sem 2/foundations of ai/mid/tbc311_midsem_2025_sep.pdf
+bca/sem 2/foundations of ai/mid/tbd202_midsem_2026_feb_24.pdf
+bca/sem 2/foundations of ai/mid/tbd203_midsem_2025_mar.pdf
+bca/sem 2/fundamentals of python programming/end/tbc211_endsem_2025_jun.pdf
+bca/sem 2/fundamentals of python programming/end/tbc211_endsem_2026_may_16.pdf
+bca/sem 2/fundamentals of python programming/end/tbc304_endsem_2024_dec.pdf
+bca/sem 2/fundamentals of python programming/end/tbc304_endsem_back_2025_oct_18.pdf
+bca/sem 2/fundamentals of python programming/mid/tbc211_midsem_2025_mar.pdf
+bca/sem 2/fundamentals of python programming/mid/tbc211_midsem_2026_mar.pdf
+bca/sem 2/fundamentals of python programming/mid/tbc304_midsem_2024_oct.pdf
+bca/sem 2/fundamentals of python programming/mid/tbd202_midsem_2025_mar.pdf
+bca/sem 2/introduction to data science/end/tbd201_endsem_2026_may_16.pdf
+bca/sem 2/introduction to data science/end/tbd303_endsem_2025_dec.pdf
+bca/sem 2/introduction to data science/mid/tbd201_midsem_2026_feb_23.pdf
+bca/sem 2/introduction to data science/mid/tbd303_midsem_2025_sep.pdf
+bca/sem 2/oop using cpp/end/tbc202_endsem_2022_jul.pdf
+bca/sem 2/oop using cpp/end/tbc202_endsem_2024_jun.pdf
+bca/sem 2/oop using cpp/end/tbc202_endsem_2025_jun.pdf
+bca/sem 2/oop using cpp/end/tbc202_tbi202_endsem_2026_may_14.pdf
+bca/sem 2/oop using cpp/end/tbc203_endsem_2023_jun.pdf
+bca/sem 2/oop using cpp/mid/tbc202_midsem_2022_apr.pdf
+bca/sem 2/oop using cpp/mid/tbc202_midsem_2024_apr.pdf
+bca/sem 2/oop using cpp/mid/tbc202_midsem_2025_mar.pdf
+bca/sem 2/oop using cpp/mid/tbc202_midsem_2026_mar.pdf
+bca/sem 2/oop using cpp/mid/tbc203_midsem_2023_apr.pdf
+bca/sem 2/operating system/end/tbc203_endsem_2022_jul.pdf
+bca/sem 2/operating system/end/tbc203_endsem_2024.pdf
+bca/sem 2/operating system/end/tbc203_endsem_2024_jun.pdf
+bca/sem 2/operating system/end/tbc203_endsem_2025_jun.pdf
+bca/sem 2/operating system/end/tbc204_endsem_2023_jun.pdf
+bca/sem 2/operating system/end/tbc404_endsem_2022_jun.pdf
+bca/sem 2/operating system/mid/tbc203_midsem_2022.pdf
+bca/sem 2/operating system/mid/tbc203_midsem_2024_apr.pdf
+bca/sem 2/operating system/mid/tbc203_midsem_2025_mar.pdf
+bca/sem 2/operating system/mid/tbc203_tbd211_midsem_2026_mar.pdf
+bca/sem 2/operating system/mid/tbc204_midsem_2023_apr.pdf
+bca/sem 2/operating system/mid/tbc404_midsem_2021.pdf
+bca/sem 2/operating system/mid/tbc404_midsem_2022_apr.pdf
+bca/sem 2/operating system/mid/tbd212_midsem_2025_mar.pdf
+bca/sem 2/probability and statistics/end/tbc204_tbd204_endsem_2025_jun.pdf
+bca/sem 2/probability and statistics/mid/tbc204_tbd203_midsem_2026_mar.pdf
+bca/sem 2/probability and statistics/mid/tbc204_tbd204_midsem_2025_mar.pdf
+bca/sem 2/programming for problem solving/end/tbc205_tbd205_endsem_2025_jun.pdf
+bca/sem 3/career skills/mid/xbc301_midsem_2022_setA.pdf
+bca/sem 3/career skills/mid/xbc301_midsem_2022_setB.pdf
+bca/sem 3/career skills/mid/xbc301_midsem_2023_oct_setA.pdf
+bca/sem 3/career skills/mid/xbc301_midsem_2023_oct_setB.pdf
+bca/sem 3/data structures/end/tbc201_endsem_2024_jun.pdf
+bca/sem 3/data structures/end/tbc201_tbi201_endsem_2022_jul.pdf
+bca/sem 3/data structures/end/tbc201_tbi201_tbs201_endsem_2023_jun.pdf
+bca/sem 3/data structures/end/tbc301_tbd301_tbi303_tbl305_endsem_2025_dec.pdf
+bca/sem 3/data structures/mid/tbc201_midsem_2022.pdf
+bca/sem 3/data structures/mid/tbc201_midsem_2023_apr.pdf
+bca/sem 3/data structures/mid/tbc201_midsem_2024_apr.pdf
+bca/sem 3/dbms/end/tbc302_endsem_2024_dec.pdf
+bca/sem 3/dbms/end/tbc302_tbd302_tbi302_endsem_2025_dec.pdf
+bca/sem 3/dbms/end/tbc302_tbi301_endsem_2023_jan.pdf
+bca/sem 3/dbms/end/tbc302_tbi302_tbs303_endsem_2024_jan.pdf
+bca/sem 3/dbms/mid/tbc302_midsem_2024_oct.pdf
+bca/sem 3/dbms/mid/tbc302_tbd302_tbi302_midsem_2025_sep_20.pdf
+bca/sem 3/dbms/mid/tbc302_tbd302_tbi302_midsem_2026_sep.pdf
+bca/sem 3/dbms/mid/tbc302_tbi301_midsem_2022.pdf
+bca/sem 3/dbms/mid/tbc302_tbi302_tbs303_midsem_2023_oct.pdf
+bca/sem 3/dbms/mid/tbc401_midsem_2021.pdf
+bca/sem 3/dbms/mid/tbc401_midsem_2022_apr.pdf
+bca/sem 3/digital logic design/end/tbc204_tbi202_endsem_2022_jul.pdf
+bca/sem 3/digital logic design/end/tbc205_tbi205_endsem_2023_jun.pdf
+bca/sem 3/digital logic design/end/tbc303_endsem_2024_dec.pdf
+bca/sem 3/digital logic design/end/tbc303_endsem_2025_dec.pdf
+bca/sem 3/digital logic design/mid/tbc204_midsem_2022.pdf
+bca/sem 3/digital logic design/mid/tbc205_midsem_2023_apr.pdf
+bca/sem 3/digital logic design/mid/tbc303_midsem_2024_oct.pdf
+bca/sem 3/digital logic design/mid/tbc303_midsem_2025_sep_22.pdf
+bca/sem 3/digital logic design/mid/tbc303_midsem_2026_sep.pdf
+bca/sem 3/fundamentals of cloud computing/end/tbc505_2_endsem_2023_dec.pdf
+bca/sem 3/fundamentals of cloud computing/end/tbc505_endsem_2024_dec.pdf
+bca/sem 3/fundamentals of cloud computing/mid/tcs505_2_midsem_2024_oct.pdf
+bca/sem 3/introduction to big data/tbc405_1_endsem_2025_jun.pdf
+bca/sem 3/introduction to big data/tbc405_1_midsem_2025_mar.pdf
+bca/sem 3/introduction to big data/tbd311_midsem_2026_sep.pdf
+bca/sem 3/introduction to ml/tbd303_midsem_2026_sep.pdf
+bca/sem 3/introduction to soft computing/end/tbc505_3_endsem_2023_dec.pdf
+bca/sem 3/introduction to soft computing/end/tbc505_3_endsem_2024_dec.pdf
+bca/sem 3/introduction to soft computing/end/tbd311_endsem_2025_dec.pdf
+bca/sem 3/introduction to soft computing/mid/tbc505_3_midsem_2023_oct.pdf
+bca/sem 3/introduction to soft computing/mid/tbc505_3_midsem_2024_oct.pdf
+bca/sem 3/introduction to soft computing/mid/tbd311_midsem_2025_sep.pdf
+bca/sem 3/iot/end/tbc505_endsem_2023_jan.pdf
+bca/sem 3/iot/mid/tb312_midsem_2026_sep.pdf
+bca/sem 3/iot/mid/tbc505_midsem_2022.pdf
+bca/sem 3/iot/mid/tbc505_midsem_2023.pdf
+bca/sem 3/probability and statistics/mid/tbc305_midsem_2024_oct.pdf
+bca/sem 4/OTHERS/cbnst/end/tbc405_endsem_2023_jun.pdf
+bca/sem 4/OTHERS/cbnst/end/tbc405_endsem_2024_jun.pdf
+bca/sem 4/OTHERS/cbnst/end/tbc405_endsem_back_2024_dec.pdf
+bca/sem 4/OTHERS/cbnst/mid/tbc302_midsem_2021.pdf
+bca/sem 4/OTHERS/cbnst/mid/tbc405_midsem_2023_apr.pdf
+bca/sem 4/OTHERS/cbnst/mid/tbc405_midsem_2024_apr.pdf
+bca/sem 4/OTHERS/entrepreneurship development/end/gca401_endsem_2022.pdf
+bca/sem 4/OTHERS/entrepreneurship development/mid/gca401_midsem_2022.pdf
+bca/sem 4/alogrithm design and analysis/end/tbc401_endsem_2025_jun.pdf
+bca/sem 4/alogrithm design and analysis/mid/tbc401_midsem_2025_mar.pdf
+bca/sem 4/alogrithm design and analysis/mid/tbd414_midsem_2026_mar.pdf
+bca/sem 4/career skills/end/xbc401_endsem_2023_setA.pdf
+bca/sem 4/career skills/end/xbc401_endsem_2023_setB.pdf
+bca/sem 4/career skills/end/xbc401_endsem_2024_jun_setA.pdf
+bca/sem 4/career skills/end/xbc401_endsem_2024_jun_setB.pdf
+bca/sem 4/career skills/mid/xbc401_midsem_2022_setB.pdf
+bca/sem 4/career skills/mid/xbc401_midsem_2023_setA.pdf
+bca/sem 4/career skills/mid/xbc401_midsem_2024_mar_setA.pdf
+bca/sem 4/career skills/mid/xbc401_midsem_2024_mar_setB.pdf
+bca/sem 4/computer organization/end/tbc304_endsem_2023_dec.pdf
+bca/sem 4/computer organization/end/tbc304_endsem_2023_jan.pdf
+bca/sem 4/computer organization/end/tbc403_endsem_2025_jun.pdf
+bca/sem 4/computer organization/end/tbc403_endsem_2026_may_16.pdf
+bca/sem 4/computer organization/mid/tbc303_midsem_2021.pdf
+bca/sem 4/computer organization/mid/tbc304_midsem_2022.pdf
+bca/sem 4/computer organization/mid/tbc304_midsem_2023_oct.pdf
+bca/sem 4/computer organization/mid/tbc403_midsem_2025_mar.pdf
+bca/sem 4/computer organization/mid/tbc403_midsem_2026_mar.pdf
+bca/sem 4/data analytics using python/end/tbc401_endsem_2023_jun.pdf
+bca/sem 4/data analytics using python/end/tbc401_endsem_2024_jun.pdf
+bca/sem 4/data analytics using python/mid/tbc401_midsem_2023_apr.pdf
+bca/sem 4/data analytics using python/mid/tbc401_midsem_2024_apr.pdf
+bca/sem 4/data analytics using python/mid/tbc411_tbd402_midsem_2026_mar.pdf
+bca/sem 4/management information system/end/tbc403_endsem_2023_jun.pdf
+bca/sem 4/management information system/end/tbc403_endsem_2024_jun.pdf
+bca/sem 4/management information system/mid/tbc403_endsem_2024_mar.pdf
+bca/sem 4/management information system/mid/tbc403_midsem_2023_apr.pdf
+bca/sem 4/management information system/mid/tbc405_3_midsem_2025_mar.pdf
+bca/sem 4/management information system/mid/tbd404_tbi413_midsem_2026_mar.pdf
+bca/sem 4/microprocessor/end/tbc402_endsem_2023_jun.pdf
+bca/sem 4/microprocessor/end/tbc402_endsem_2024_jun.pdf
+bca/sem 4/microprocessor/end/tbc402_endsem_back_2024_feb.pdf
+bca/sem 4/microprocessor/mid/tbc402_midsem_2023_apr.pdf
+bca/sem 4/microprocessor/mid/tbc402_midsem_2024_apr.pdf
+bca/sem 4/web application development/end/tbc301_endsem_2024_dec.pdf
+bca/sem 4/web application development/end/tbc401_endsem_2026_may_14.pdf
+bca/sem 4/web application development/end/tbc404_endsem_2023_jun.pdf
+bca/sem 4/web application development/end/tbc404_endsem_2024_jun.pdf
+bca/sem 4/web application development/end/tbc501_endsem_2022.pdf
+bca/sem 4/web application development/end/tbc501_endsem_2023_jan.pdf
+bca/sem 4/web application development/end/tbc602_endsem_2023_jun.pdf
+bca/sem 4/web application development/end/tbi502_endsem_2023_jan.pdf
+bca/sem 4/web application development/mid/tbc301_midsem_2024_oct.pdf
+bca/sem 4/web application development/mid/tbc404_midsem_2024_apr.pdf
+bca/sem 4/web application development/mid/tbc501_midsem_2022.pdf
+bca/sem 4/web application development/mid/tbc602_midsem_2022_apr.pdf
+bca/sem 4/web application development/mid/tbc602_midsem_2023_apr.pdf
+bca/sem 5/OTHERS/financial accounting/end/tbc506_endsem_2022.pdf
+bca/sem 5/OTHERS/financial accounting/end/tbc506_endsem_2023_jan.pdf
+bca/sem 5/career skills/end/xbc501_endsem_2024_dec_setA.pdf
+bca/sem 5/career skills/end/xbc501_endsem_2024_dec_setB.pdf
+bca/sem 5/career skills/end/xbc501_endsem_2025_nov.pdf
+bca/sem 5/career skills/mid/xbc501_midsem_2023_oct_setA.pdf
+bca/sem 5/career skills/mid/xbc501_midsem_2023_oct_setB.pdf
+bca/sem 5/career skills/mid/xbc501_midsem_2026_sep_setA.pdf
+bca/sem 5/career skills/mid/xbc501_midsem_2026_sep_setB.pdf
+bca/sem 5/computer networks/end/tbc301_endsem_2023_dec.pdf
+bca/sem 5/computer networks/end/tbc301_endsem_2023_jan.pdf
+bca/sem 5/computer networks/end/tbc402_endsem_2022_jun.pdf
+bca/sem 5/computer networks/end/tbc404_endsem_2025_jun.pdf
+bca/sem 5/computer networks/mid/tbc301_midsem_2022.pdf
+bca/sem 5/computer networks/mid/tbc301_midsem_2023_oct.pdf
+bca/sem 5/computer networks/mid/tbc402_midsem_2021.pdf
+bca/sem 5/computer networks/mid/tbc402_midsem_2022_apr.pdf
+bca/sem 5/computer networks/mid/tbc404_midsem_2025_mar.pdf
+bca/sem 5/computer networks/mid/tbc404_tbd403_tbi404_midsem_2026_mar.pdf
+bca/sem 5/computer networks/mid/tcs511_midsem_2026_sep.pdf
+bca/sem 5/cryptography/end/tbc503_endsem_2022.pdf
+bca/sem 5/cryptography/end/tbc503_endsem_2023_jan.pdf
+bca/sem 5/cryptography/end/tbc504_endsem_2023_dec.pdf
+bca/sem 5/cryptography/end/tbc504_endsem_2024_dec.pdf
+bca/sem 5/cryptography/mid/tbc503_midsem_2022.pdf
+bca/sem 5/cryptography/mid/tbc504_midsem_2023_oct.pdf
+bca/sem 5/cryptography/mid/tbc504_midsem_2024_oct.pdf
+bca/sem 5/cryptography/mid/tbc523_tbd521_midsem_2026_sep.pdf
+bca/sem 5/data mining/end/tbc604_1_endsem_2025_jun_3.pdf
+bca/sem 5/data mining/end/tbc604_3_endsem_2023_jun.pdf
+bca/sem 5/data mining/mid/tbc502_midsem_2026_sep.pdf
+bca/sem 5/data mining/mid/tbc604_1_midsem_2025_mar_27.pdf
+bca/sem 5/data mining/mid/tbc604_3_midsem_2022_apr.pdf
+bca/sem 5/data mining/mid/tbc604_A_midsem_2023_apr.pdf
+bca/sem 5/introduction to ai/tbc502_endsem_2025_nov.pdf
+bca/sem 5/introduction to ml/OTHERS/introduction to ai and ml/end/tbc403_endsem_2022.pdf
+bca/sem 5/introduction to ml/OTHERS/introduction to ai and ml/mid/tbc403_midsem_2021.pdf
+bca/sem 5/introduction to ml/OTHERS/introduction to ai and ml/mid/tbc403_midsem_2022.pdf
+bca/sem 5/introduction to ml/end/tbc603_endsem_2024_jun.pdf
+bca/sem 5/introduction to ml/end/tbc603_endsem_2025_may_31.pdf
+bca/sem 5/introduction to ml/mid/tbc522_midsem_2026_sep.pdf
+bca/sem 5/introduction to ml/mid/tbc601_midsem_2026_feb.pdf
+bca/sem 5/introduction to ml/mid/tbc601_midsem_2026_mar.pdf
+bca/sem 5/introduction to ml/mid/tbc603_midsem_2024_mar.pdf
+bca/sem 5/introduction to ml/mid/tbc603_midsem_2025_mar_26.pdf
+bca/sem 5/java programming/end/tbc303_tbi303_endsem_2023_dec.pdf
+bca/sem 5/java programming/end/tbc303_tbi305_endsem_2023_jan.pdf
+bca/sem 5/java programming/end/tbc501_endsem_2025_nov_28.pdf
+bca/sem 5/java programming/mid/tbc301_midsem_2021.pdf
+bca/sem 5/java programming/mid/tbc303_midsem_2022.pdf
+bca/sem 5/java programming/mid/tbc303_midsem_2023_oct.pdf
+bca/sem 5/java programming/mid/tbc501_midsem_2025_nov.pdf
+bca/sem 5/java programming/mid/tbc501_midsem_2025_sep.pdf
+bca/sem 5/microcontrollers/end/tbc503_endsem_2025_nov.pdf
+bca/sem 5/microcontrollers/mid/tbc503_midsem_2025_sep.pdf
+bca/sem 5/microcontrollers/mid/tbc503_tbl503_midsem_2026_sep.pdf
+bca/sem 5/object oriented analysis and design/tbc505_2_midsem_2025_sep.pdf
+bca/sem 5/object oriented analysis and design/tbc505_endsem_2025_dec.pdf
+bca/sem 5/optimization techniques/end/tbc503_endsem_2023_dec.pdf
+bca/sem 5/optimization techniques/end/tbc503_endsem_2024_dec_24.pdf
+bca/sem 5/optimization techniques/mid/tbc503_midsem_2023_oct.pdf
+bca/sem 5/optimization techniques/mid/tbc503_midsem_2024_oct.pdf
+bca/sem 5/programming with dotnet c sharp/end/tbc502_endsem_2023_dec.pdf
+bca/sem 5/programming with dotnet c sharp/end/tbc502_endsem_2024_dec.pdf
+bca/sem 5/programming with dotnet c sharp/end/tbc505_endsem_2025_nov.pdf
+bca/sem 5/programming with dotnet c sharp/mid/tbc502_midsem_2023_oct.pdf
+bca/sem 5/programming with dotnet c sharp/mid/tbc502_midsem_2024_oct.pdf
+bca/sem 5/r programming/end/tbc305_2_endsem_2024_dec.pdf
+bca/sem 5/r programming/mid/tbc305_2_midsem_2024_oct.pdf
+bca/sem 5/r programming/mid/tbd502_midsem_2026_sep.pdf
+bca/sem 5/software engineering/end/tbc305_endsem_2023_dec.pdf
+bca/sem 5/software engineering/end/tbc305_endsem_2023_jan.pdf
+bca/sem 5/software engineering/end/tbc305_endsem_back_2024.pdf
+bca/sem 5/software engineering/end/tbc402_endsem_2025_jun.pdf
+bca/sem 5/software engineering/end/tbc504_endsem_2023_jan.pdf
+bca/sem 5/software engineering/mid/tbc305_midsem_2022.pdf
+bca/sem 5/software engineering/mid/tbc305_midsem_2023_oct.pdf
+bca/sem 5/software engineering/mid/tbc402_tbi402_midsem_2026_mar.pdf
+bca/sem 5/software engineering/mid/tbc504_midsem_2022.pdf
+bca/sem 5/software engineering/mid/tbd503_midsem_2026_sep.pdf
+bca/sem 6/OTHERS/fundamentals of data analytics/mid/tbc604_midsem_2023_apr.pdf
+bca/sem 6/OTHERS/multimedia technology and applications/tbc603_A_midsem_2021.pdf
+bca/sem 6/computer graphics/end/tbc601_endsem_2023_jun.pdf
+bca/sem 6/computer graphics/end/tbc601_endsem_2024_jun.pdf
+bca/sem 6/computer graphics/end/tbc601_endsem_2025_may_27.pdf
+bca/sem 6/computer graphics/end/tbc604_endsem_2026_jun_18.pdf
+bca/sem 6/computer graphics/mid/tbc601_midsem_2022_apr.pdf
+bca/sem 6/computer graphics/mid/tbc601_midsem_2023_apr.pdf
+bca/sem 6/computer graphics/mid/tbc601_midsem_2024_jun.pdf
+bca/sem 6/computer graphics/mid/tbc601_midsem_2025_mar_24.pdf
+bca/sem 6/computer graphics/mid/tbc602_midsem_2021.pdf
+bca/sem 6/cyber security/mid/tbc603_3_midsem_2026_mar.pdf
+bca/sem 6/mobile application development/end/tbc501_endsem_2023_dec.pdf
+bca/sem 6/mobile application development/end/tbc501_endsem_2024_dec_21.pdf
+bca/sem 6/mobile application development/end/tbc502_endsem_2022.pdf
+bca/sem 6/mobile application development/end/tbc502_endsem_2023_jan.pdf
+bca/sem 6/mobile application development/end/tbc602_endsem_2026_may.pdf
+bca/sem 6/mobile application development/mid/tbc501_midsem_2023_oct.pdf
+bca/sem 6/mobile application development/mid/tbc501_midsem_2024_oct.pdf
+bca/sem 6/mobile application development/mid/tbc502_midsem_2022.pdf
+bca/sem 6/mobile application development/mid/tbc602_midsem_2026_feb.pdf
+bca/sem 6/mobile application development/mid/tbc602_tbd603_B_midsem_2026_mar.pdf
+bca/sem 6/mobile computing/end/tbc604_endsem_2024_jun.pdf
+bca/sem 6/mobile computing/end/tbc604_endsem_2026_may.pdf
+bca/sem 6/mobile computing/mid/tbc604_midsem_2024_mar.pdf
+bca/sem 6/network security and cyber laws/end/tbc602_endsem_2024_jun.pdf
+bca/sem 6/network security and cyber laws/end/tbc602_endsem_2025_may_29.pdf
+bca/sem 6/network security and cyber laws/end/tbc603_endsem_2023_jun.pdf
+bca/sem 6/network security and cyber laws/mid/tbc601_midsem_2021.pdf
+bca/sem 6/network security and cyber laws/mid/tbc602_midsem_2024_mar.pdf
+bca/sem 6/network security and cyber laws/mid/tbc602_midsem_2025_jun.pdf
+bca/sem 6/network security and cyber laws/mid/tbc602_midsem_2025_mar_25.pdf
+bca/sem 6/network security and cyber laws/mid/tbc603_midsem_2022_apr.pdf
+bca/sem 6/network security and cyber laws/mid/tbc603_midsem_2023_apr.pdf
+bcom h/sem 1/accountant in business/bch101_ACCA_endsem_2025_dec.pdf
+bcom h/sem 1/accountant in business/bch101_midsem_2025_sep.pdf
+bcom h/sem 1/business communication/bch104_endsem_2023_jan.pdf
+bcom h/sem 1/business communication/bch104_endsem_2024_dec_23.pdf
+bcom h/sem 1/business communication/bch104_endsem_2025_dec.pdf
+bcom h/sem 1/business communication/bch104_midsem_2021.pdf
+bcom h/sem 1/business communication/bch104_midsem_2022_nov.pdf
+bcom h/sem 1/business communication/bch104_midsem_2023_jan.pdf
+bcom h/sem 1/business communication/bch104_midsem_2025_nov.pdf
+bcom h/sem 1/business communication/bch104_midsem_2025_sep.pdf
+bcom h/sem 1/business mathematics/bch106_endsem_2023_jan.pdf
+bcom h/sem 1/business mathematics/bch106_endsem_2025_dec.pdf
+bcom h/sem 1/business mathematics/bch106_midsem_2021.pdf
+bcom h/sem 1/business mathematics/bch106_midsem_2022_nov.pdf
+bcom h/sem 1/business mathematics/bch106_midsem_2023_jan.pdf
+bcom h/sem 1/business mathematics/bch106_midsem_2025_nov.pdf
+bcom h/sem 1/business mathematics/bch106_midsem_2025_sep.pdf
+bcom h/sem 1/business organization/bch101_midsem_2021.pdf
+bcom h/sem 1/financial accounting/bch102_ACCA_endsem_2025_nov.pdf
+bcom h/sem 1/financial accounting/bch102_ACCA_midsem_2025_nov.pdf
+bcom h/sem 1/financial accounting/bch102_ACCA_midsem_2025_sep.pdf
+bcom h/sem 1/financial accounting/bch102_endsem_2023_jan.pdf
+bcom h/sem 1/financial accounting/bch102_midsem_2021.pdf
+bcom h/sem 1/financial accounting/bch102_midsem_2022_nov.pdf
+bcom h/sem 1/financial accounting/bch102_midsem_2023_jan.pdf
+bcom h/sem 1/financial accounting/bch102_midsem_2025_nov.pdf
+bcom h/sem 1/financial accounting/bch102_midsem_2025_sep.pdf
+bcom h/sem 1/fundamentals of computers/bch105_endsem_2023_jan.pdf
+bcom h/sem 1/fundamentals of computers/bch105_endsem_2025_dec.pdf
+bcom h/sem 1/fundamentals of computers/bch105_midsem_2021.pdf
+bcom h/sem 1/fundamentals of computers/bch105_midsem_2022_nov.pdf
+bcom h/sem 1/fundamentals of computers/bch105_midsem_2025_nov.pdf
+bcom h/sem 1/fundamentals of computers/bch105_midsem_2025_sep.pdf
+bcom h/sem 1/micro economics/bch103_endsem_2023_jan.pdf
+bcom h/sem 1/micro economics/bch103_endsem_2025_dec.pdf
+bcom h/sem 1/micro economics/bch103_midsem_2021.pdf
+bcom h/sem 1/micro economics/bch103_midsem_2022_nov.pdf
+bcom h/sem 1/micro economics/bch103_midsem_2023_jan.pdf
+bcom h/sem 1/micro economics/bch103_midsem_2025_nov.pdf
+bcom h/sem 1/micro economics/bch103_midsem_2025_sep.pdf
+bcom h/sem 1/principles of management/bch101_endsem_2023_jan.pdf
+bcom h/sem 1/principles of management/bch101_endsem_2025_dec.pdf
+bcom h/sem 1/principles of management/bch101_midsem_2022_nov.pdf
+bcom h/sem 1/principles of management/bch101_midsem_2023_jan.pdf
+bcom h/sem 1/principles of management/bch101_midsem_2025_nov.pdf
+bcom h/sem 1/principles of management/bch101_midsem_2025_sep.pdf
+bcom h/sem 2/business environment/bch205_endsem_2022_jul.pdf
+bcom h/sem 2/business environment/bch205_midsem_2021.pdf
+bcom h/sem 2/business finance/bch202_endsem_2022_jul.pdf
+bcom h/sem 2/business finance/bch202_endsem_2023_jun.pdf
+bcom h/sem 2/business finance/bch202_midsem_2022.pdf
+bcom h/sem 2/business finance/bch202_midsem_2023_apr.pdf
+bcom h/sem 2/business finance/bch20X_midsem_2025_mar.pdf
+bcom h/sem 2/business finance/bch20X_midsem_2026_mar.pdf
+bcom h/sem 2/business statistics/bch201_endsem_2023_jun.pdf
+bcom h/sem 2/business statistics/bch201_midsem_2023_apr.pdf
+bcom h/sem 2/business statistics/bch202_endsem_2025_jun.pdf
+bcom h/sem 2/business statistics/bch202_midsem_2025_mar.pdf
+bcom h/sem 2/business statistics/bch202_midsem_2026_mar.pdf
+bcom h/sem 2/computerized accounting/bch204_endsem_2025_jun.pdf
+bcom h/sem 2/computerized accounting/bch204_midsem_2025_mar.pdf
+bcom h/sem 2/computerized accounting/bch204_midsem_2026_mar.pdf
+bcom h/sem 2/environmental science/bch205_endsem_2025_jun.pdf
+bcom h/sem 2/environmental science/bch205_tev211_vat201_midsem_2026_mar.pdf
+bcom h/sem 2/environmental science/bch206_endsem_2022_jul.pdf
+bcom h/sem 2/environmental science/bch206_endsem_2023_jun.pdf
+bcom h/sem 2/environmental science/bch206_midsem_2023_apr.pdf
+bcom h/sem 2/environmental science/bch211_vat201_vat211_endsem_2026_may_19.pdf
+bcom h/sem 2/financial awareness/bch207_endsem_2023_jun.pdf
+bcom h/sem 2/financial awareness/bch207_midsem_2023_apr.pdf
+bcom h/sem 2/financial control/bch202_CMA_endsem_2023_jun.pdf
+bcom h/sem 2/financial control/bch202_CMA_midsem_2023_apr.pdf
+bcom h/sem 2/financial reporting/bch201_ACCA_endsem_2023_jun.pdf
+bcom h/sem 2/financial reporting/bch201_ACCA_midsem_2023_apr.pdf
+bcom h/sem 2/financial reporting/bch201_AC_midsem_2026_mar.pdf
+bcom h/sem 2/human resource management/bch201_endsem_2025_jun.pdf
+bcom h/sem 2/human resource management/bch201_midsem_2025_mar.pdf
+bcom h/sem 2/human resource management/bch201_midsem_2026_mar.pdf
+bcom h/sem 2/human resource management/bch305_endsem_2023_jan.pdf
+bcom h/sem 2/human resource management/bch305_midsem_2021.pdf
+bcom h/sem 2/human resource management/bch305_midsem_2022.pdf
+bcom h/sem 2/human resource management/bch402_midsem_back_2023.pdf
+bcom h/sem 2/indian constitution/mng2_endsem_2025_jun.pdf
+bcom h/sem 2/macro economics/bch203_endsem_2022_jul.pdf
+bcom h/sem 2/macro economics/bch203_endsem_2023_jun.pdf
+bcom h/sem 2/macro economics/bch203_endsem_2025_jun.pdf
+bcom h/sem 2/macro economics/bch203_midsem_2022.pdf
+bcom h/sem 2/macro economics/bch203_midsem_2023_apr.pdf
+bcom h/sem 2/macro economics/bch203_midsem_2025_mar.pdf
+bcom h/sem 2/macro economics/bch203_midsem_2026_mar.pdf
+bcom h/sem 2/managemet accounting/bch202_ACCA_endsem_2023_jun.pdf
+bcom h/sem 2/managemet accounting/bch202_ACCA_midsem_2023_apr.pdf
+bcom h/sem 2/managemet accounting/bch202_AC_midsem_2026_mar.pdf
+bcom h/sem 2/principles of management/bch201_endsem_2022_jul.pdf
+bcom h/sem 2/principles of management/bch201_midsem_2022.pdf
+bcom h/sem 3/audit and assurance/bch302_ACCA_midsem_2025_sep.pdf
+bcom h/sem 3/audit and assurance/bch302_AC_endsem_2025_dec.pdf
+bcom h/sem 3/business law/bch204_endsem_2022_jul.pdf
+bcom h/sem 3/business law/bch204_endsem_2023_jun.pdf
+bcom h/sem 3/business law/bch204_midsem_2022.pdf
+bcom h/sem 3/business law/bch204_midsem_2023_apr.pdf
+bcom h/sem 3/business law/bch301_endsem_2025_dec.pdf
+bcom h/sem 3/business law/bch301_midsem_2025_sep.pdf
+bcom h/sem 3/business statistics/bch306_endsem_2023_jan.pdf
+bcom h/sem 3/business statistics/bch306_midsem_2021.pdf
+bcom h/sem 3/business statistics/bch306_midsem_2022.pdf
+bcom h/sem 3/corporate accounting/bch302_endsem_2023_jan.pdf
+bcom h/sem 3/corporate accounting/bch302_midsem_2021.pdf
+bcom h/sem 3/corporate accounting/bch302_midsem_2022.pdf
+bcom h/sem 3/financial management/bch303_ACCA_midsem_2025_sep.pdf
+bcom h/sem 3/indian knowledge system/mng3_endsem_2025_dec.pdf
+bcom h/sem 3/industry law/bch304_endsem_2023_jan.pdf
+bcom h/sem 3/industry law/bch304_midsem_2021.pdf
+bcom h/sem 3/industry law/bch304_midsem_2022.pdf
+bcom h/sem 3/investing in stock markets/bch205_endsem_2023_jun.pdf
+bcom h/sem 3/investing in stock markets/bch205_midsem_2023_apr.pdf
+bcom h/sem 3/investing in stock markets/bch305_endsem_2025_dec.pdf
+bcom h/sem 3/investing in stock markets/bch305_midsem_2025_sep.pdf
+bcom h/sem 3/management of financial institutes and services/bch303_endsem_2023_jan.pdf
+bcom h/sem 3/management of financial institutes and services/bch303_midsem_2021.pdf
+bcom h/sem 3/management of financial institutes and services/bch303_midsem_2022.pdf
+bcom h/sem 3/performance management/bch304_AC_endsem_2025_dec.pdf
+bcom h/sem 3/performance management/bch603_H1_midsem_2022_apr.pdf
+bcom h/sem 3/principles of marketing/bch301_endsem_2023_jan.pdf
+bcom h/sem 3/principles of marketing/bch301_midsem_2021.pdf
+bcom h/sem 3/principles of marketing/bch301_midsem_2022.pdf
+bcom h/sem 3/principles of marketing/bch302_X_endsem_2025_dec.pdf
+bcom h/sem 3/principles of marketing/bch302_X_midsem_2025_sep.pdf
+bcom h/sem 3/working capital management/bch303_X_endsem_2025_dec.pdf
+bcom h/sem 3/working capital management/bch303_X_midsem_2025_sep.pdf
+bcom h/sem 3/working capital management/bch604_F2_midsem_2022_apr.pdf
+bcom h/sem 4/advance financial management/bch404_F3_endsem_2025_jun_17.pdf
+bcom h/sem 4/advance financial management/bch404_F3_midsem_2025_mar_27.pdf
+bcom h/sem 4/advanced perfromance management/bch403_ACCA_endsem_2025_jun_9.pdf
+bcom h/sem 4/advanced perfromance management/bch403_ACCA_midsem_2025_mar_26.pdf
+bcom h/sem 4/business mathematics/bch402_midsem_2021.pdf
+bcom h/sem 4/career skills/bch407_endsem_2022_jul_setA.pdf
+bcom h/sem 4/career skills/bch407_endsem_2023_jun_setA.pdf
+bcom h/sem 4/career skills/xch401_midsem_2023_apr_setA.pdf
+bcom h/sem 4/company law/bch404_endsem_2022_jun.pdf
+bcom h/sem 4/company law/bch404_endsem_2023_jun.pdf
+bcom h/sem 4/company law/bch404_midsem_2022_apr.pdf
+bcom h/sem 4/company law/bch404_midsem_2023_apr.pdf
+bcom h/sem 4/computer application in business/bch403_midsem_2021.pdf
+bcom h/sem 4/computerized accounting/bch405_endsem_2022_jun.pdf
+bcom h/sem 4/computerized accounting/bch405_endsem_2023_jun.pdf
+bcom h/sem 4/computerized accounting/bch405_midsem_2022_apr.pdf
+bcom h/sem 4/computerized accounting/bch405_midsem_2023_apr.pdf
+bcom h/sem 4/corporate and business law/bch401_AC_midsem_2026_mar.pdf
+bcom h/sem 4/corporate law/bch401_endsem_2025_jun_3.pdf
+bcom h/sem 4/corporate law/bch401_midsem_2025_mar_24.pdf
+bcom h/sem 4/corporate law/bch401_midsem_2026_mar.pdf
+bcom h/sem 4/corporate reporting/bch401_ACCA_endsem_2023_jun.pdf
+bcom h/sem 4/cost accounting/end/bcch402_endsem_2025_jun_5.pdf
+bcom h/sem 4/cost accounting/end/bch402_endsem_2023_jun.pdf
+bcom h/sem 4/cost accounting/mid/bch401_midsem_2021.pdf
+bcom h/sem 4/cost accounting/mid/bch402_midsem_2022_apr.pdf
+bcom h/sem 4/cost accounting/mid/bch402_midsem_2023_apr.pdf
+bcom h/sem 4/cost accounting/mid/bch402_midsem_2025_mar.pdf
+bcom h/sem 4/cost accounting/mid/bch402_midsem_2025_mar_25.pdf
+bcom h/sem 4/cost accounting/mid/bch402_midsem_2026_mar.pdf
+bcom h/sem 4/digital marketing/bch401_endsem_2023_jun.pdf
+bcom h/sem 4/digital marketing/bch401_midsem_2022_apr.pdf
+bcom h/sem 4/digital marketing/bch401_midsem_2023_apr.pdf
+bcom h/sem 4/digital marketing/bch404_midsem_2026_mar.pdf
+bcom h/sem 4/entrepreneureship and small business/bch404_midsem_2021.pdf
+bcom h/sem 4/entrepreneureship and small business/bch405_endsem_2025_jun_11.pdf
+bcom h/sem 4/entrepreneureship and small business/bch405_midsem_2025_mar_28.pdf
+bcom h/sem 4/fundamentals of capital market/bch406_endsem_2025_jun_13.pdf
+bcom h/sem 4/fundamentals of capital market/bch406_midsem_2025_mar_29.pdf
+bcom h/sem 4/indian economy/end/bch403_endsem_2022_jun.pdf
+bcom h/sem 4/indian economy/end/bch403_endsem_2023_jun.pdf
+bcom h/sem 4/indian economy/end/bch403_endsem_2025_jun_9.pdf
+bcom h/sem 4/indian economy/mid/bch403_midsem_2022_apr.pdf
+bcom h/sem 4/indian economy/mid/bch403_midsem_2023_apr.pdf
+bcom h/sem 4/indian economy/mid/bch403_midsem_2025_mar.pdf
+bcom h/sem 4/indian economy/mid/bch403_midsem_2025_mar_26.pdf
+bcom h/sem 4/indian economy/mid/bch406_midsem_2026_mar.pdf
+bcom h/sem 4/international investment appraisal/bch40X_AC_midsem_2026_mar.pdf
+bcom h/sem 4/introduction to fin tech/bch405_midsem_2026_mar.pdf
+bcom h/sem 4/investment analysis and portfolio management/bch40X_F2_midsem_2026_mar.pdf
+bcom h/sem 4/investment analysis and portfolio management/bch504_F7_endsem_2025_dec.pdf
+bcom h/sem 4/investment analysis and portfolio management/bch507_F7_midsem_2025_sep.pdf
+bcom h/sem 4/strategic busniess reporting/bch402_ACCA_endsem_2025_jun_5.pdf
+bcom h/sem 4/strategic busniess reporting/bch402_ACCA_midsem_2025_mar_25.pdf
+bcom h/sem 4/strategic busniess reporting/bch402_AC_midsem_2026_mar.pdf
+bcom h/sem 5/auditing/bch505_F2_endsem_2023_jan.pdf
+bcom h/sem 5/auditing/bch505_F2_midsem_2022.pdf
+bcom h/sem 5/business analysis/bch503_ACCA_endsem_2025_dec.pdf
+bcom h/sem 5/business analysis/bch503_ACCA_midsem_2025_sep.pdf
+bcom h/sem 5/business analysis/bch601_ACCA_endsem_2023_jun.pdf
+bcom h/sem 5/business analysis/bch601_endsem_2023_jun.pdf
+bcom h/sem 5/consumer behaviour/bch503_M1_endsem_2022.pdf
+bcom h/sem 5/entrepreneureship and small business/bch503_endsem_2023_jan.pdf
+bcom h/sem 5/entrepreneureship and small business/bch503_midsem_2022.pdf
+bcom h/sem 5/fundamentals of financial management/bch502_endsem_2022.pdf
+bcom h/sem 5/governance risks and ethics/bch502_ACCA_endsem_2025_dec.pdf
+bcom h/sem 5/governance risks and ethics/bch502_ACCA_midsem_2025_sep.pdf
+bcom h/sem 5/income tax law and practice/bch501_endsem_2025_dec.pdf
+bcom h/sem 5/income tax law and practice/bch501_midsem_2025_sep.pdf
+bcom h/sem 5/income tax law and practice/bch502_endsem_2023_jan.pdf
+bcom h/sem 5/integrated marketing communication/bch505_M2_endsem_2023_jan.pdf
+bcom h/sem 5/integrated marketing communication/bch505_M2_midsem_2022.pdf
+bcom h/sem 5/international business/bch501_endsem_2023_jan.pdf
+bcom h/sem 5/international business/bch501_midsem_2022.pdf
+bcom h/sem 5/international business/bch502_endsem_2025_dec.pdf
+bcom h/sem 5/international business/bch502_midsem_2025_sep.pdf
+bcom h/sem 5/management accounting/bch503_endsem_2025_dec.pdf
+bcom h/sem 5/management accounting/bch503_midsem_2025_sep.pdf
+bcom h/sem 5/management accounting/bch504_F1_endsem_2023_jan.pdf
+bcom h/sem 5/management accounting/bch504_F1_midsem_2022.pdf
+bcom h/sem 5/market research/bch504_M1_endsem_2023_jan.pdf
+bcom h/sem 5/market research/bch504_M1_midsem_2022.pdf
+bcom h/sem 5/orgazinational behaviour/bch504_H1_endsem_2023_jan.pdf
+bcom h/sem 5/principles of marketing/bch501_endsem_2022.pdf
+bcom h/sem 5/sustainable development/bch505_endsem_2025_dec.pdf
+bcom h/sem 5/sustainable development/bch505_midsem_2025_sep.pdf
+bcom h/sem 6/auditing and corporate governance/bch601_midsem_2022_apr.pdf
+bcom h/sem 6/auditing and corporate governance/bch604_midsem_2021.pdf
+bcom h/sem 6/baking and insurance/bch606_endsem_2025_may.pdf
+bcom h/sem 6/baking and insurance/bch606_midsem_2025_mar.pdf
+bcom h/sem 6/baking and insurance/bch606_midsem_2026_mar.pdf
+bcom h/sem 6/business research methods and project work/bch602_midsem_2022_apr.pdf
+bcom h/sem 6/compensation management/bch604_H2_midsem_2022_apr.pdf
+bcom h/sem 6/consumer behaviour/bch604_M3_endsem_2023_jun.pdf
+bcom h/sem 6/consumer behaviour/bch604_M3_midsem_2023_apr.pdf
+bcom h/sem 6/consumer relationship management/bch605_M4_endsem_2023_jun.pdf
+bcom h/sem 6/consumer relationship management/bch605_M4_midsem_2023_apr.pdf
+bcom h/sem 6/corporate governence and business ethics/bch603_endsem_2023_jun.pdf
+bcom h/sem 6/corporate governence and business ethics/bch603_midsem_2023_apr.pdf
+bcom h/sem 6/financial derivatives/bch604_F10_endsem_2025_may.pdf
+bcom h/sem 6/financial derivatives/bch604_F10_midsem_2025_mar.pdf
+bcom h/sem 6/financial derivatives/bch604_F10_midsem_2026_mar.pdf
+bcom h/sem 6/financial markets and financial services/bch603_FB1_midsem_2022_apr.pdf
+bcom h/sem 6/fundamentals of investment/bch603_midsem_2021.pdf
+bcom h/sem 6/gst laws/bch601_midsem_2025_mar.pdf
+bcom h/sem 6/gst laws/bch601_midsem_2026_mar.pdf
+bcom h/sem 6/hr analytics/bch604_HR11_midsem_2025_mar.pdf
+bcom h/sem 6/indirect tax law/bch602_endsem_2023_jun.pdf
+bcom h/sem 6/indirect tax law/bch602_midsem_2023_apr.pdf
+bcom h/sem 6/investment management/bch604_F3_endsem_2023_jun.pdf
+bcom h/sem 6/investment management/bch604_F3_midsem_2023_apr.pdf
+bcom h/sem 6/management accounting/bch601_midsem_2021.pdf
+bcom h/sem 6/management of financial institutions and services/bch603_midsem_2025_mar.pdf
+bcom h/sem 6/multinational financial systems/bch605_F4_endsem_2023_jun.pdf
+bcom h/sem 6/multinational financial systems/bch605_F4_midsem_2023_apr.pdf
+bcom h/sem 6/project management/bch601_midsem_2023_apr.pdf
+bcom h/sem 6/research methodology/bch302_endsem_2025_dec.pdf
+bcom h/sem 6/research methodology/bch302_midsem_2025_sep.pdf
+bcom h/sem 6/research methodology/bch406_endsem_2022_jun.pdf
+bcom h/sem 6/research methodology/bch406_endsem_2023_jun.pdf
+bcom h/sem 6/research methodology/bch406_midsem_2022_apr.pdf
+bcom h/sem 6/research methodology/bch406_midsem_2023_apr.pdf
+bcom h/sem 6/research methodology/bch605_endsem_2025_may.pdf
+bcom h/sem 6/research methodology/bch605_midsem_2025_mar.pdf
+bcom h/sem 6/research methodology/bch605_midsem_2026_mar.pdf
+bcom h/sem 6/sales management/bch604_M4_midsem_2022_apr.pdf
+bcom h/sem 6/strategic management/bch602_endsem_2025_may.pdf
+bcom h/sem 6/strategic management/bch602_endsem_2026_may_18.pdf
+bcom h/sem 6/strategic management/bch602_midsem_2025_mar.pdf
+bcom h/sem 6/strategic management/bch602_midsem_2026_mar.pdf
+bhm/sem 1/accommodation foundation 1/bhm104_endsem_2025_dec.pdf
+bhm/sem 1/communication skills/bhm105_endsem_2025_dec.pdf
+bhm/sem 1/communication skills/bhm105_midsem_2025_sep.pdf
+bhm/sem 1/f & b service foundation 1/bhm102_endsem_2025_dec.pdf
+bhm/sem 1/f & b service foundation 1/bhm102_midsem_2025_sep.pdf
+bhm/sem 1/food production foundation 1/bhm101_endsem_2025_dec.pdf
+bhm/sem 1/food production foundation 1/bhm101_midsem_2025_sep.pdf
+bhm/sem 1/front office foundation 1/bhm103_endsem_2025_dec.pdf
+bhm/sem 1/front office foundation 1/bhm103_midsem_2025_sep.pdf
+bhm/sem 1/fundamentals of computers/bhm106_endsem_2025_dec.pdf
+bhm/sem 1/fundamentals of computers/bhm106_midsem_2025_sep.pdf
+bhm/sem 1/introduction to tourism/bhm107_endsem_2025_dec.pdf
+bhm/sem 1/introduction to tourism/bhm107_midsem_2025_sep.pdf
+bhm/sem 2/accommodation foundation 2/bhm204_endsem_2025_jun.pdf
+bhm/sem 2/accommodation foundation 2/bhm204_midsem_2025_mar.pdf
+bhm/sem 2/accommodation foundation 2/bhm204_midsem_2026_mar.pdf
+bhm/sem 2/communication skills/bhm205_endsem_2025_jun.pdf
+bhm/sem 2/communication skills/bhm205_midsem_2025_mar.pdf
+bhm/sem 2/environment science/bhm207_endsem_2025_jun.pdf
+bhm/sem 2/environment science/bhm207_midsem_2025_mar.pdf
+bhm/sem 2/f and b service foundation 2/bhm202_endsem_2025_jun.pdf
+bhm/sem 2/f and b service foundation 2/bhm202_midsem_2025_mar.pdf
+bhm/sem 2/f and b service foundation 2/bhm202_midsem_2026_mar.pdf
+bhm/sem 2/food production foundation 2/bhm201_endsem_2025_jun.pdf
+bhm/sem 2/food production foundation 2/bhm201_midsem_2025_mar.pdf
+bhm/sem 2/food production foundation 2/bhm201_midsem_2026_mar.pdf
+bhm/sem 2/front office foundation 2/bhm203_endsem_2025_jun.pdf
+bhm/sem 2/front office foundation 2/bhm203_midsem_2025_mar.pdf
+bhm/sem 2/front office foundation 2/bhm203_midsem_2026_mar.pdf
+bhm/sem 2/introduction to commodities/bhm206_endsem_2025_jun.pdf
+bhm/sem 2/introduction to commodities/bhm206_midsem_2025_mar.pdf
+bhm/sem 2/north indian tourism/bhm206_midsem_2026_mar.pdf
+bhm/sem 2/universal human values/bhm205_midsem_2026_mar.pdf
+bhm/sem 3/accommodation operation 1/bhm304_endsem_2025_dec.pdf
+bhm/sem 3/accommodation operation 1/bhm304_midsem_2025_sep.pdf
+bhm/sem 3/bar operation/bhm302_endsem_2025_dec.pdf
+bhm/sem 3/bar operation/bhm303_midsem_2025_sep.pdf
+bhm/sem 3/food production and bakery operation/bhm301_endsem_2025_dec.pdf
+bhm/sem 3/front office operation 1/bhm303_endsem_2025_dec.pdf
+bhm/sem 3/front office operation 1/bhm303_midsem_2025_sep.pdf
+bhm/sem 3/hotel accounting/bhm305_endsem_2025_dec.pdf
+bhm/sem 3/hotel accounting/bhm305_midsem_2025_sep.pdf
+bhm/sem 3/indian knowledge system/bhm307_endsem_2025_dec.pdf
+bhm/sem 3/indian knowledge system/bhm307_midsem_2025_sep.pdf
+bhm/sem 3/sustainable tourism/bhm306_endsem_2025_dec.pdf
+bhm/sem 3/sustainable tourism/bhm306_midsem_2025_sep.pdf
+bhm/sem 5/advance accommodation management/bhm504_endsem_2025_dec.pdf
+bhm/sem 5/advance accommodation management/bhm504_midsem_2025_sep.pdf
+bhm/sem 5/advance food and beverage service/bhm502_endsem_2025_dec.pdf
+bhm/sem 5/advance food and beverage service/bhm502_midsem_2025_sep.pdf
+bhm/sem 5/advance front office management/bhm503_endsem_2025_dec.pdf
+bhm/sem 5/advance front office management/bhm503_midsem_2025_sep.pdf
+bhm/sem 5/culinary arts and gastronomy tourism/bhm507_endsem_2025_dec.pdf
+bhm/sem 5/culinary arts and gastronomy tourism/bhm507_midsem_2025_sep.pdf
+bhm/sem 5/food production regional cuisine of india/bhm501_midsem_2025_sep.pdf
+bhm/sem 5/foreign language french/bhm506_endsem_2025_dec.pdf
+bhm/sem 5/foreign language french/bhm506_midsem_2025_sep.pdf
+bhm/sem 5/regional cuisine of india/bhm501_endsem_2025_dec.pdf
+bhm/sem 5/tourism policy and planning/bhm505_endsem_2025_dec.pdf
+bhm/sem 5/tourism policy and planning/bhm505_midsem_2025_sep.pdf
+bhm/sem 6/advance food production and patisserie/bhm601_endsem_2025_jun.pdf
+bhm/sem 6/advance food production and patisserie/bhm601_midsem_2025_mar.pdf
+bhm/sem 6/advance food production and patisserie/bhm601_midsem_2026_mar.pdf
+bhm/sem 6/food and beverage service management 1/bhm602_endsem_2025_jun.pdf
+bhm/sem 6/food and beverage service management 1/bhm602_midsem_2025_mar.pdf
+bhm/sem 6/food and beverage service management 1/bhm602_midsem_2026_mar.pdf
+bhm/sem 6/foreign language french/bhm606_endsem_2025_jun.pdf
+bhm/sem 6/foreign language french/bhm606_midsem_2025_mar.pdf
+bhm/sem 6/foreign language french/bhm606_midsem_2026_mar.pdf
+bhm/sem 6/front office & accommodation management 1/bhm603_endsem_2025_jun.pdf
+bhm/sem 6/front office & accommodation management 1/bhm603_midsem_2025_mar.pdf
+bhm/sem 6/hospitality marketing/bhm605_endsem_2025_jun.pdf
+bhm/sem 6/hospitality marketing/bhm605_midsem_2025_mar.pdf
+bhm/sem 6/hospitality marketing/bhm605_midsem_2026_mar.pdf
+bhm/sem 6/research methodology/bhm604_endsem_2025_jun.pdf
+bhm/sem 6/research methodology/bhm604_midsem_2025_mar.pdf
+bhm/sem 6/research methodology/bhm604_midsem_2026_mar.pdf
+bhm/sem 7/accommodation management 2 d/bhm704_endsem_2025_dec.pdf
+bhm/sem 7/disaster management/bhm706_endsem_2025_dec.pdf
+bhm/sem 7/entrepreneurship development/bhm707_endsem_2025_dec.pdf
+bhm/sem 7/food & beverage service management 2 c/bhm703_endsem_2025_dec.pdf
+bhm/sem 7/food production management 2 a/BHM701 .pdf
+bhm/sem 7/front office management 2 b/bhm702_endsem_2025_dec.pdf
+bhm/sem 7/organizational behaviour/bhm705_endsem_2025_dec.pdf
+bsc animation/sem 1/design thinking/fag102_midsem_2026_sep.pdf
+bsc animation/sem 1/design thinking/fct102_endsem_2025_dec.pdf
+bsc animation/sem 1/design thinking/fct102_midsem_2025_sep.pdf
+bsc animation/sem 1/fundamentals of animation/bag101_endsem_2025_dec.pdf
+bsc animation/sem 1/fundamentals of animation/bag101_midsem_2025_sep.pdf
+bsc animation/sem 1/fundamentals of animation/fag101_midsem_2026_sep.pdf
+bsc animation/sem 1/history of art and design/fct101_endsem_2025_dec.pdf
+bsc animation/sem 1/history of art and design/fct101_midsem_2025_sep.pdf
+bsc animation/sem 1/professional communication/aet101_endsem_2025_dec.pdf
+bsc animation/sem 1/professional communication/aet101_midsem_2025_sep.pdf
+bsc animation/sem 1/professional communication/aet101_midsem_2026_sep.pdf
+bsc animation/sem 2/concept of communication design/bag201_midsem_2026_mar.pdf
+bsc animation/sem 2/history of animation/bag202_midsem_2026_mar.pdf
+bsc hm/sem 1/english communication/usc105_midsem_2026_sep.pdf
+bsc hm/sem 1/fundamentals of food & beverages 1/26bsh102_midsem_2026_sep.pdf
+bsc hm/sem 1/fundamentals of food production 1/26bsh101_midsem_2026_sep.pdf
+bsc hm/sem 1/fundamentals of room division/26bsh103_midsem_2026_sep.pdf
+bsc hm/sem 1/introduction to basic of computer/bhm106_uhm104_midsem_2026_sep.pdf
+bsc nursing/sem 2/applied biochemistry/bioc135_nutr140_endsem_2025_jun.pdf
+bsc nursing/sem 2/applied biochemistry/bioc135_soci140_midsem_2025_mar.pdf
+bsc nursing/sem 2/health nursing informatics and technology/hnit145_midsem_1_2025_mar.pdf
+bsc nursing/sem 2/health nursing informatics and technology/hnit145_midsem_2_2025_jun.pdf
+bsc nursing/sem 2/nursing foundation/nnf125_2_midsem_1_2025_mar.pdf
+bsc nursing/sem 2/nursing foundation/nnf125_2_midsem_2_2025_jun.pdf
+bsc nursing/sem 4/adult health nursing 2/nanh225_II_midsem_1_2025_mar.pdf
+bsc nursing/sem 4/educational technology nursing education/educ315_midsem_1_2025.pdf
+bsc nursing/sem 4/pharmacology and pathology and genetics/phar205_II_path210_II_midsem_1_2025_mar.pdf
+bsc nursing/sem 4/pharmacology and pathology and genetics/phar205_II_path210_II_midsem_2_2025_jun.pdf
+bsc nursing/sem 4/pharmacology and pathology and genetics/phar205_path210_endsem_2025_jun.pdf
+bsc nursing/sem 4/professionalism professional value and ethics in nursing/prof230_midsem_1_2025_mar.pdf
+bsc nursing/sem 4/professionalism professional value and ethics in nursing/prof230_midsem_2_2025_jun.pdf
+bsc nursing/sem 6/child health nursing/nchn301_II_midsem_1_2025_mar.pdf
+bsc nursing/sem 6/child health nursing/nchn301_midsem_2_2025_jun.pdf
+bsc nursing/sem 6/child health nursing/nhcn301_endsem_2025_jun.pdf
+bsc nursing/sem 6/nursing management and leadership/nmle330_midsem_1_2025_mar.pdf
+bsc nursing/sem 6/nursing management and leadership/nmle330_midsem_2_2025_jun.pdf
+bsc nursing/sem 6/obstetrics and gynaecology nursing 1/obgn335_midsem_1_2025_mar.pdf
+bsc nursing/sem 6/obstetrics and gynaecology nursing 1/obgn335_midsem_2_2025_jun.pdf
+btech/CE/sem 3/fluid mechanics/tce301_endsem_2025_dec.pdf
+btech/CE/sem 3/fluid mechanics/tce301_midsem_2025_sep.pdf
+btech/CE/sem 3/geomatics engineering/tcs302_endsem_2025_dec.pdf
+btech/CE/sem 3/mechanics of solids/tce303_endsem_2025_dec.pdf
+btech/CE/sem 3/mechanics of solids/tce303_midsem_2025_sep.pdf
+btech/CE/sem 3/methamatics 3/tma302_endsem_2025_dec.pdf
+btech/CE/sem 3/methamatics 3/tma302_midsem_2025_sep.pdf
+btech/CE/sem 3/universal human values 2/uhv301_endsem_2025_dec.pdf
+btech/CE/sem 3/universal human values 2/uhv301_midsem_2025_sep.pdf
+btech/CE/sem 4/concrete technology/tce404_endsem_2025_may.pdf
+btech/CE/sem 4/concrete technology/tce404_midsem_2025_mar.pdf
+btech/CE/sem 4/hydraulics and hydralic machines/tce401_endsem_2025_may.pdf
+btech/CE/sem 4/hydraulics and hydralic machines/tce401_midsem_2025_mar.pdf
+btech/CE/sem 4/municipal solid waste management/tce411_endsem_2025_may.pdf
+btech/CE/sem 4/municipal solid waste management/tce411_midsem_2025_mar.pdf
+btech/CE/sem 4/soil mechanics/tce403_endsem_2025_may.pdf
+btech/CE/sem 4/soil mechanics/tce403_midsem_2025_mar.pdf
+btech/CE/sem 4/structural analysis/tce402_endsem_2025_may.pdf
+btech/CE/sem 4/structural analysis/tce402_midsem_2025_mar.pdf
+btech/CE/sem 5/advanced structural analysis/tce501_endsem_2025_dec.pdf
+btech/CE/sem 5/advanced structural analysis/tce501_midsem_2025_sep.pdf
+btech/CE/sem 5/air and noise pollution/tce511_midsem_2025_sep.pdf
+btech/CE/sem 5/air and noise pollution/tcs511_endsem_2025_dec.pdf
+btech/CE/sem 5/geotechnical and foundation engineering/tcs503_endsem_2025_dec.pdf
+btech/CE/sem 5/hydrology and irrigation engineering/tce504_endsem_2025_dec.pdf
+btech/CE/sem 5/hydrology and irrigation engineering/tce504_midsem_2025_sep.pdf
+btech/CE/sem 5/reinforced cement concrete/tce502_endsem_2025_dec.pdf
+btech/CE/sem 5/reinforced cement concrete/tce502_midsem_2025_sep.pdf
+btech/CE/sem 8/construction and planning scheduling/tce801_endsem_2025_jun.pdf
+btech/CE/sem 8/construction and planning scheduling/tce801_midsem_2025_mar.pdf
+btech/CE/sem 8/non conventional energy resources/toe803_endsem_2025_jun.pdf
+btech/CE/sem 8/non conventional energy resources/toe803_midsem_2025_may.pdf
+btech/CE/sem 8/water power engieneering/tce811_midsem_2025_mar.pdf
+btech/CE/sem 8/water power engieneering/tcs811_endsem_2025_jun.pdf
+btech/CSE/sem 3/advanced probablity for ai/end/tcs344_endsem_2025_dec.pdf
+btech/CSE/sem 3/advanced probablity for ai/mid/tcs344_midsem_2024_oct.pdf
+btech/CSE/sem 3/advanced probablity for ai/mid/tcs368_midsem_2026_sep.pdf
+btech/CSE/sem 3/application based programming in python/end/tcs320_endsem_2023_jan.pdf
+btech/CSE/sem 3/application based programming in python/mid/tcs320_midsem_2021.pdf
+btech/CSE/sem 3/application based programming in python/mid/tcs320_midsem_2022.pdf
+btech/CSE/sem 3/career skills/end/OLD/xcs300_endsem_2017_setA.pdf
+btech/CSE/sem 3/career skills/end/OLD/xcs300_endsem_2017_setB.pdf
+btech/CSE/sem 3/career skills/end/OLD/xcs300_endsem_2017_setC.pdf
+btech/CSE/sem 3/career skills/end/OLD/xcs300_endsem_2018_setA.pdf
+btech/CSE/sem 3/career skills/end/OLD/xcs300_endsem_2018_setB.pdf
+btech/CSE/sem 3/career skills/end/xcs300_endsem_2023_dec_setA.pdf
+btech/CSE/sem 3/career skills/end/xcs300_endsem_2023_dec_setB.pdf
+btech/CSE/sem 3/career skills/end/xcs300_endsem_2023_jan_setA.pdf
+btech/CSE/sem 3/career skills/end/xcs300_endsem_2023_jan_setB.pdf
+btech/CSE/sem 3/career skills/mid/OLD/xcs300_midsem_2017_setA.pdf
+btech/CSE/sem 3/career skills/mid/OLD/xcs300_midsem_2017_setB.pdf
+btech/CSE/sem 3/career skills/mid/OLD/xcs300_midsem_2018_setA.pdf
+btech/CSE/sem 3/career skills/mid/OLD/xcs300_midsem_2018_setB.pdf
+btech/CSE/sem 3/career skills/mid/OLD/xcs300_midsem_2019_setA.pdf
+btech/CSE/sem 3/career skills/mid/OLD/xcs300_midsem_2019_setB.pdf
+btech/CSE/sem 3/career skills/mid/xcs300_midsem_2022_setA.pdf
+btech/CSE/sem 3/career skills/mid/xcs300_midsem_2022_setB.pdf
+btech/CSE/sem 3/career skills/mid/xcs300_midsem_2023_oct_7_setB.pdf
+btech/CSE/sem 3/data structures with c/end/OLD/tcs301_endsem_2017.pdf
+btech/CSE/sem 3/data structures with c/end/OLD/tcs301_endsem_2018.pdf
+btech/CSE/sem 3/data structures with c/end/OLD/tcs301_endsem_2019.pdf
+btech/CSE/sem 3/data structures with c/end/tcs302_endsem_2023.pdf
+btech/CSE/sem 3/data structures with c/end/tcs302_endsem_2024_dec_26.pdf
+btech/CSE/sem 3/data structures with c/end/tcs302_endsem_2024_jan_8.pdf
+btech/CSE/sem 3/data structures with c/end/tcs302_endsem_2025_dec.pdf
+btech/CSE/sem 3/data structures with c/end/tcs302_endsem_back_2025_jun_27.pdf
+btech/CSE/sem 3/data structures with c/mid/OLD/tcs301_midsem_2017.pdf
+btech/CSE/sem 3/data structures with c/mid/OLD/tcs301_midsem_2018.pdf
+btech/CSE/sem 3/data structures with c/mid/OLD/tcs301_midsem_2019.pdf
+btech/CSE/sem 3/data structures with c/mid/tcs302_midsem_2021.pdf
+btech/CSE/sem 3/data structures with c/mid/tcs302_midsem_2022.pdf
+btech/CSE/sem 3/data structures with c/mid/tcs302_midsem_2023_jan.pdf
+btech/CSE/sem 3/data structures with c/mid/tcs302_midsem_2023_oct_13.pdf
+btech/CSE/sem 3/data structures with c/mid/tcs302_midsem_2024_oct.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/discrete mathematics/end/tma301_endsem_2017.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/discrete mathematics/end/tma301_endsem_2018.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/discrete mathematics/mid/tma301_midsem_2017.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/discrete mathematics/mid/tma301_midsem_2018.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/fundamentals of graph theory and discrete mathematics/end/tma301_endsem_2019.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/fundamentals of graph theory and discrete mathematics/mid/tma301_midsem_2019.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/graph theory/end/tcs304_endsem_2017.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/graph theory/end/tcs304_endsem_2018.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/graph theory/end/tcs604_endsem_2017.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/graph theory/end/tcs604_endsem_back_2019.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/graph theory/mid/tcs304_midsem_2017.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/graph theory/mid/tcs304_midsem_2018.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/OTHERS/graph theory/mid/tcs604_midsem_2017.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/end/tma316_endsem_2023_dec_29.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/end/tma316_endsem_2023_jan.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/end/tma316_endsem_2024_dec.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/end/tma316_endsem_2025_dec_4.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/end/tma316_endsem_back_2024_dec_18.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/mid/tma316_midsem_2021.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/mid/tma316_midsem_2022.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/mid/tma316_midsem_2023_oct_9.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/mid/tma316_midsem_2024_oct.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/mid/tma316_midsem_2025_nov.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/mid/tma316_midsem_2025_sep_26.pdf
+btech/CSE/sem 3/discrete structure and combinatorics/mid/tma316_midsem_2026_sep.pdf
+btech/CSE/sem 3/fundamentals of cloud computing and big data/mid/tcs351_midsem_2021.pdf
+btech/CSE/sem 3/fundamentals of cloud computing and big data/mid/tcs351_midsem_2022.pdf
+btech/CSE/sem 3/fundamentals of information security and block chain/end/tcs332_endsem_2024_dec.pdf
+btech/CSE/sem 3/fundamentals of information security and block chain/mid/tcs332_midsem_2024_oct.pdf
+btech/CSE/sem 3/fundamentals of iot/OTHERS/iot/end/tcs604_endsem_2018.pdf
+btech/CSE/sem 3/fundamentals of iot/OTHERS/iot/end/tcs604_endsem_2019.pdf
+btech/CSE/sem 3/fundamentals of iot/OTHERS/iot/mid/tcs505_midsem_2019.pdf
+btech/CSE/sem 3/fundamentals of iot/OTHERS/iot/mid/tcs604_midsem_2019.pdf
+btech/CSE/sem 3/fundamentals of iot/end/tcs331_endsem_2023_jan.pdf
+btech/CSE/sem 3/fundamentals of iot/end/tcs331_endsem_2024_jan_5.pdf
+btech/CSE/sem 3/fundamentals of iot/mid/tcs331_midsem_2021.pdf
+btech/CSE/sem 3/fundamentals of iot/mid/tcs331_midsem_2022.pdf
+btech/CSE/sem 3/fundamentals of iot/mid/tcs331_midsem_2023_dec.pdf
+btech/CSE/sem 3/fundamentals of iot/mid/tcs331_midsem_2023_oct_12.pdf
+btech/CSE/sem 3/fundamentals of iot/mid/tcs331_midsem_2026_sep.pdf
+btech/CSE/sem 3/introduction to cryptography/end/tcs392_endsem_2023_dec.pdf
+btech/CSE/sem 3/introduction to cryptography/end/tcs392_endsem_2024_dec.pdf
+btech/CSE/sem 3/introduction to cryptography/end/tcs392_endsem_2025_dec_6.pdf
+btech/CSE/sem 3/introduction to cryptography/end/tcs491_endsem_2022_jun.pdf
+btech/CSE/sem 3/introduction to cryptography/end/tcs491_endsem_2023_jun.pdf
+btech/CSE/sem 3/introduction to cryptography/mid/tcs392_midsem_2023_oct.pdf
+btech/CSE/sem 3/introduction to cryptography/mid/tcs392_midsem_2024_oct.pdf
+btech/CSE/sem 3/introduction to cryptography/mid/tcs491_midsem_2022_apr.pdf
+btech/CSE/sem 3/introduction to cryptography/mid/tcs491_midsem_2023_apr.pdf
+btech/CSE/sem 3/introduction to statistical data science/tcs342_midsem_2024_oct.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/end/OLD/tcs402_endsem_2014.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/end/OLD/tcs404_endsem_2017.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/end/OLD/tcs404_endsem_2018.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/end/tcs404_endsem_2022.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/end/tcs404_endsem_2023.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/end/tcs404_endsem_back_2022.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/mid/OLD/tcs402_midsem_2014.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/mid/OLD/tcs404_midsem_2017.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/mid/OLD/tcs404_midsem_2018.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/mid/tcs404_midsem_2021.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/mid/tcs404_midsem_2022.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/computer organization/mid/tcs404_midsem_2023.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/logic design/end/tcs301_endsem_2023.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/logic design/mid/tcs301_midsem_2021.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/logic design/mid/tcs301_midsem_2022.pdf
+btech/CSE/sem 3/logic design and computer organization/OTHERS/logic design/mid/tcs301_midsem_back_2023.pdf
+btech/CSE/sem 3/logic design and computer organization/end/tcs308_endsem_2024_dec.pdf
+btech/CSE/sem 3/logic design and computer organization/end/tcs308_endsem_2024_jan_7.pdf
+btech/CSE/sem 3/logic design and computer organization/end/tcs308_endsem_2025_dec.pdf
+btech/CSE/sem 3/logic design and computer organization/mid/tcs308_midsem_2023_dec.pdf
+btech/CSE/sem 3/logic design and computer organization/mid/tcs308_midsem_2023_oct_10.pdf
+btech/CSE/sem 3/logic design and computer organization/mid/tcs308_midsem_2024_oct.pdf
+btech/CSE/sem 3/logic design and computer organization/mid/tcs308_midsem_2024_oct_1.pdf
+btech/CSE/sem 3/logic design and computer organization/mid/tcs308_midsem_2025_sep_20.pdf
+btech/CSE/sem 3/logic design and computer organization/mid/tcs308_midsem_2026_sep.pdf
+btech/CSE/sem 3/oops with cpp/end/OLD/tcs303_endsem_2017.pdf
+btech/CSE/sem 3/oops with cpp/end/OLD/tcs303_endsem_2018.pdf
+btech/CSE/sem 3/oops with cpp/end/tcs307_endsem_2023_jan.pdf
+btech/CSE/sem 3/oops with cpp/end/tcs307_endsem_2024_dec_23.pdf
+btech/CSE/sem 3/oops with cpp/end/tcs307_endsem_2024_jan_3.pdf
+btech/CSE/sem 3/oops with cpp/end/tcs307_endsem_2025_dec.pdf
+btech/CSE/sem 3/oops with cpp/mid/OLD/tcs303_midsem_2018.pdf
+btech/CSE/sem 3/oops with cpp/mid/tcs307_midsem_2021.pdf
+btech/CSE/sem 3/oops with cpp/mid/tcs307_midsem_2022.pdf
+btech/CSE/sem 3/oops with cpp/mid/tcs307_midsem_2023_oct_11.pdf
+btech/CSE/sem 3/oops with cpp/mid/tcs307_midsem_2024_oct.pdf
+btech/CSE/sem 3/oops with cpp/mid/tcs307_midsem_2025_nov.pdf
+btech/CSE/sem 3/oops with cpp/mid/tcs307_midsem_2025_sep_22.pdf
+btech/CSE/sem 3/python programming/end/tcs303_endsem_2019.pdf
+btech/CSE/sem 3/python programming/end/tcs346_endsem_2024_dec.pdf
+btech/CSE/sem 3/python programming/end/tcs346_endsem_2025_dec.pdf
+btech/CSE/sem 3/python programming/end/tcs346_endsem_2025_nov.pdf
+btech/CSE/sem 3/python programming/mid/tcs303_midsem_2019.pdf
+btech/CSE/sem 3/python programming/mid/tcs346_midsem_2024_oct.pdf
+btech/CSE/sem 3/python programming/mid/tcs346_midsem_2025_nov.pdf
+btech/CSE/sem 3/python programming/mid/tcs346_midsem_2025_sep_23.pdf
+btech/CSE/sem 3/python programming/mid/tcs434_midsem_2021.pdf
+btech/CSE/sem 3/universal human values/uhv301_midsem_2026_sep.pdf
+btech/CSE/sem 4/OTHERS/data communication and network/end/tcs405_endsem_2014.pdf
+btech/CSE/sem 4/OTHERS/data communication and network/mid/tcs405_midsem_2014.pdf
+btech/CSE/sem 4/career skills/end/OLD/xcs400_endsem_2017.pdf
+btech/CSE/sem 4/career skills/end/OLD/xcs400_endsem_2018_setB.pdf
+btech/CSE/sem 4/career skills/end/xcs400_endsem_2023_jun_setA.pdf
+btech/CSE/sem 4/career skills/end/xcs400_endsem_2023_jun_setB.pdf
+btech/CSE/sem 4/career skills/end/xcs400_endsem_2024_jun_27_setA.pdf
+btech/CSE/sem 4/career skills/end/xcs400_endsem_2024_jun_27_setB.pdf
+btech/CSE/sem 4/career skills/mid/OLD/xcs400_midsem_2017.pdf
+btech/CSE/sem 4/career skills/mid/OLD/xcs400_midsem_2019_setA.pdf
+btech/CSE/sem 4/career skills/mid/xcs400_endsem_2024_mar_setA.pdf
+btech/CSE/sem 4/career skills/mid/xcs400_endsem_2024_mar_setB.pdf
+btech/CSE/sem 4/career skills/mid/xcs400_midsem_2022_apr_setC.pdf
+btech/CSE/sem 4/career skills/mid/xcs400_midsem_2023_apr_setA.pdf
+btech/CSE/sem 4/career skills/mid/xcs400_midsem_2023_apr_setB.pdf
+btech/CSE/sem 4/deep learning/tcs464_endsem_2025_jun.pdf
+btech/CSE/sem 4/deep learning/tcs464_midsem_2025_mar.pdf
+btech/CSE/sem 4/design and analysis of algorithms/end/OLD/tcs404_endsem_2014.pdf
+btech/CSE/sem 4/design and analysis of algorithms/end/OLD/tcs404_endsem_back_2019.pdf
+btech/CSE/sem 4/design and analysis of algorithms/end/OLD/tcs502_endsem_2017.pdf
+btech/CSE/sem 4/design and analysis of algorithms/end/OLD/tcs502_endsem_2018.pdf
+btech/CSE/sem 4/design and analysis of algorithms/end/OLD/tcs502_endsem_2019.pdf
+btech/CSE/sem 4/design and analysis of algorithms/end/tcs409_endsem_2023_jun.pdf
+btech/CSE/sem 4/design and analysis of algorithms/end/tcs409_endsem_2024_jun_25.pdf
+btech/CSE/sem 4/design and analysis of algorithms/end/tcs409_endsem_2025_jun_10.pdf
+btech/CSE/sem 4/design and analysis of algorithms/end/tcs409_endsem_back_2025_jan_10.pdf
+btech/CSE/sem 4/design and analysis of algorithms/mid/OLD/tcs404_midsem_2014.pdf
+btech/CSE/sem 4/design and analysis of algorithms/mid/OLD/tcs502_midsem_2017.pdf
+btech/CSE/sem 4/design and analysis of algorithms/mid/OLD/tcs502_midsem_2018.pdf
+btech/CSE/sem 4/design and analysis of algorithms/mid/OLD/tcs502_midsem_2019.pdf
+btech/CSE/sem 4/design and analysis of algorithms/mid/tcs409_midsem_2022_apr.pdf
+btech/CSE/sem 4/design and analysis of algorithms/mid/tcs409_midsem_2023_apr.pdf
+btech/CSE/sem 4/design and analysis of algorithms/mid/tcs409_midsem_2024_apr_4.pdf
+btech/CSE/sem 4/design and analysis of algorithms/mid/tcs601_midsem_2021.pdf
+btech/CSE/sem 4/finite automata and formal language/end/OLD/tcs405_endsem_2017.pdf
+btech/CSE/sem 4/finite automata and formal language/end/OLD/tcs405_endsem_2018.pdf
+btech/CSE/sem 4/finite automata and formal language/end/OLD/tcs405_endsem_2019.pdf
+btech/CSE/sem 4/finite automata and formal language/end/OLD/tcs405_endsem_back_2019.pdf
+btech/CSE/sem 4/finite automata and formal language/end/OLD/tcs501_endsem_back_2017.pdf
+btech/CSE/sem 4/finite automata and formal language/end/tcs402_endsem_2023_jun.pdf
+btech/CSE/sem 4/finite automata and formal language/end/tcs402_endsem_2024_jun_20.pdf
+btech/CSE/sem 4/finite automata and formal language/end/tcs402_endsem_2025_jun_2.pdf
+btech/CSE/sem 4/finite automata and formal language/end/tcs402_endsem_2025_may.pdf
+btech/CSE/sem 4/finite automata and formal language/end/tcs402_endsem_2026_may_18.pdf
+btech/CSE/sem 4/finite automata and formal language/mid/OLD/tcs405_midsem_2017.pdf
+btech/CSE/sem 4/finite automata and formal language/mid/OLD/tcs405_midsem_2018.pdf
+btech/CSE/sem 4/finite automata and formal language/mid/tcs402_midsem_2021.pdf
+btech/CSE/sem 4/finite automata and formal language/mid/tcs402_midsem_2022_apr.pdf
+btech/CSE/sem 4/finite automata and formal language/mid/tcs402_midsem_2023_apr.pdf
+btech/CSE/sem 4/finite automata and formal language/mid/tcs402_midsem_2024_apr_2.pdf
+btech/CSE/sem 4/finite automata and formal language/mid/tcs402_midsem_2025_mar.pdf
+btech/CSE/sem 4/finite automata and formal language/mid/tcs402_midsem_2026_feb_23.pdf
+btech/CSE/sem 4/fundamental of cyber security/end/tcs391_endsem_2023_jan.pdf
+btech/CSE/sem 4/fundamental of cyber security/end/tcs495_endsem_2025_jun.pdf
+btech/CSE/sem 4/fundamental of cyber security/mid/tcs391_midsem_2021.pdf
+btech/CSE/sem 4/fundamental of cyber security/mid/tcs391_midsem_2022.pdf
+btech/CSE/sem 4/fundamental of statistics and ai/end/tcs421_endsem_2022_jun.pdf
+btech/CSE/sem 4/fundamental of statistics and ai/end/tcs421_endsem_2023_jun.pdf
+btech/CSE/sem 4/fundamental of statistics and ai/end/tcs421_endsem_2024_jun.pdf
+btech/CSE/sem 4/fundamental of statistics and ai/end/tcs421_endsem_2025_jun.pdf
+btech/CSE/sem 4/fundamental of statistics and ai/mid/tcs421_midsem_2021.pdf
+btech/CSE/sem 4/fundamental of statistics and ai/mid/tcs421_midsem_2022_apr.pdf
+btech/CSE/sem 4/fundamental of statistics and ai/mid/tcs421_midsem_2023_apr.pdf
+btech/CSE/sem 4/fundamental of statistics and ai/mid/tcs421_midsem_2024_mar.pdf
+btech/CSE/sem 4/indian constitution/mng400_endsem_2025_jun.pdf
+btech/CSE/sem 4/java programming/OTHERS/advanced java programming/end/tcs603_endsem_2018.pdf
+btech/CSE/sem 4/java programming/OTHERS/advanced java programming/end/tcs603_endsem_2019.pdf
+btech/CSE/sem 4/java programming/OTHERS/advanced java programming/mid/tcs603_midsem_2018.pdf
+btech/CSE/sem 4/java programming/OTHERS/advanced java programming/mid/tcs605_midsem_2021.pdf
+btech/CSE/sem 4/java programming/end/OLD/tcs501_endsem_2017.pdf
+btech/CSE/sem 4/java programming/end/OLD/tcs501_endsem_2018.pdf
+btech/CSE/sem 4/java programming/end/tcs408_endsem_2022_jun.pdf
+btech/CSE/sem 4/java programming/end/tcs408_endsem_2023_jun.pdf
+btech/CSE/sem 4/java programming/end/tcs408_endsem_2024_jun_18.pdf
+btech/CSE/sem 4/java programming/end/tcs408_endsem_2025_jun_6.pdf
+btech/CSE/sem 4/java programming/end/tcs408_endsem_back_2022_dec.pdf
+btech/CSE/sem 4/java programming/mid/OLD/tcs406_midsem_2019.pdf
+btech/CSE/sem 4/java programming/mid/OLD/tcs501_midsem_2017.pdf
+btech/CSE/sem 4/java programming/mid/OLD/tcs501_midsem_2018.pdf
+btech/CSE/sem 4/java programming/mid/tcs408_midsem_2021.pdf
+btech/CSE/sem 4/java programming/mid/tcs408_midsem_2022_apr.pdf
+btech/CSE/sem 4/java programming/mid/tcs408_midsem_2023_apr.pdf
+btech/CSE/sem 4/java programming/mid/tcs408_midsem_2024_apr_1.pdf
+btech/CSE/sem 4/java programming/mid/tcs408_midsem_2025_mar.pdf
+btech/CSE/sem 4/java programming/mid/tcs408_midsem_2026_mar.pdf
+btech/CSE/sem 4/microprocessors/end/tcs403_endsem_2022_jun.pdf
+btech/CSE/sem 4/microprocessors/end/tcs403_endsem_2023_jun.pdf
+btech/CSE/sem 4/microprocessors/end/tcs403_endsem_2024_jun_22.pdf
+btech/CSE/sem 4/microprocessors/end/tcs403_endsem_2025_jun_4.pdf
+btech/CSE/sem 4/microprocessors/end/tcs403_endsem_back_2024_dec.pdf
+btech/CSE/sem 4/microprocessors/mid/tcs403_midsem_2021.pdf
+btech/CSE/sem 4/microprocessors/mid/tcs403_midsem_2022_apr.pdf
+btech/CSE/sem 4/microprocessors/mid/tcs403_midsem_2023_apr.pdf
+btech/CSE/sem 4/microprocessors/mid/tcs403_midsem_2024_apr_3.pdf
+btech/CSE/sem 4/microprocessors/mid/tcs403_midsem_2025_mar.pdf
+btech/CSE/sem 4/microprocessors/mid/tcs403_midsem_2026_mar.pdf
+btech/CSE/sem 4/r/end/tcs471_endsem_2024_jun.pdf
+btech/CSE/sem 4/r/end/tcs471_endsem_2025_jun.pdf
+btech/CSE/sem 4/r/mid/tcs471_midsem_2024_mar.pdf
+btech/CSE/sem 4/virtualization and cloud computing/end/OLD/tcs605_endsem_2018.pdf
+btech/CSE/sem 4/virtualization and cloud computing/end/OLD/tcs821_endsem_2017.pdf
+btech/CSE/sem 4/virtualization and cloud computing/end/OLD/tcs821_endsem_2018.pdf
+btech/CSE/sem 4/virtualization and cloud computing/end/tcs451_endsem_2023_jun.pdf
+btech/CSE/sem 4/virtualization and cloud computing/end/tcs451_endsem_2025_jun.pdf
+btech/CSE/sem 4/virtualization and cloud computing/end/tcs451_endsem_back_2024_feb.pdf
+btech/CSE/sem 4/virtualization and cloud computing/mid/OLD/tcs605_midsem_2018.pdf
+btech/CSE/sem 4/virtualization and cloud computing/mid/OLD/tcs821_midsem_2017_jun.pdf
+btech/CSE/sem 4/virtualization and cloud computing/mid/OLD/tcs821_midsem_2018.pdf
+btech/CSE/sem 4/virtualization and cloud computing/mid/tcs451_midsem_2023_apr.pdf
+btech/CSE/sem 4/virtualization and cloud computing/mid/tcs451_midsem_2024_apr_6.pdf
+btech/CSE/sem 4/virtualization and cloud computing/mid/tcs451_midsem_2026_mar.pdf
+btech/CSE/sem 4/virtualization and cloud computing/mid/tcs603_midsem_2021.pdf
+btech/CSE/sem 5/OTHERS/software project management/end/tcs504_endsem_2017.pdf
+btech/CSE/sem 5/OTHERS/software project management/end/tcs504_endsem_2018.pdf
+btech/CSE/sem 5/OTHERS/software project management/end/tcs701_endsem_2017.pdf
+btech/CSE/sem 5/OTHERS/software project management/mid/tcs504_midsem_2018.pdf
+btech/CSE/sem 5/OTHERS/software project management/mid/tcs701_midsem_2017.pdf
+btech/CSE/sem 5/ai and ml/tcs512_endsem_2024_dec.pdf
+btech/CSE/sem 5/ai and ml/tcs512_midsem_2024_oct.pdf
+btech/CSE/sem 5/career skills/end/xcs500_endsem_2023_dec_setA.pdf
+btech/CSE/sem 5/career skills/end/xcs500_endsem_2023_dec_setB.pdf
+btech/CSE/sem 5/career skills/end/xcs500_endsem_2023_jan_setB.pdf
+btech/CSE/sem 5/career skills/mid/OLD/xcs500_midsem_2019_setA.pdf
+btech/CSE/sem 5/career skills/mid/OLD/xcs500_midsem_2019_setB.pdf
+btech/CSE/sem 5/career skills/mid/OLD/xcs500_midsem_back_2019.pdf
+btech/CSE/sem 5/career skills/mid/xcs500_midsem_2022_setA.pdf
+btech/CSE/sem 5/career skills/mid/xcs500_midsem_2022_setB.pdf
+btech/CSE/sem 5/cbnst/end/OLD/tcs401_endsem_2014.pdf
+btech/CSE/sem 5/cbnst/end/OLD/tcs401_endsem_back_2017.pdf
+btech/CSE/sem 5/cbnst/end/OLD/tcs401_endsem_back_2019.pdf
+btech/CSE/sem 5/cbnst/end/tma502_endsem_2023_dec.pdf
+btech/CSE/sem 5/cbnst/end/tma502_endsem_2023_jan.pdf
+btech/CSE/sem 5/cbnst/end/tma502_endsem_2025_jan_3.pdf
+btech/CSE/sem 5/cbnst/mid/OLD/tcs401_midsem_2014.pdf
+btech/CSE/sem 5/cbnst/mid/tma402_midsem_2021.pdf
+btech/CSE/sem 5/cbnst/mid/tma502_midsem_2022.pdf
+btech/CSE/sem 5/cbnst/mid/tma502_midsem_2023_oct.pdf
+btech/CSE/sem 5/cbnst/mid/tma502_midsem_2024_oct_22.pdf
+btech/CSE/sem 5/cloud based application development/end/tcs552_endsem_2025_dec_5.pdf
+btech/CSE/sem 5/cloud based application development/mid/tcs552_midsem_2025_sep.pdf
+btech/CSE/sem 5/communication models and protocols/tcs513_endsem_2024_dec.pdf
+btech/CSE/sem 5/computer network 1/end/OLD/tcs403_endsem_2017.pdf
+btech/CSE/sem 5/computer network 1/end/tcs511_endsem_2024_dec.pdf
+btech/CSE/sem 5/computer network 1/end/tcs511_endsem_2025_nov.pdf
+btech/CSE/sem 5/computer network 1/end/tcs514_endsem_2025_dec_3.pdf
+btech/CSE/sem 5/computer network 1/end/tcs604_endsem_2022.pdf
+btech/CSE/sem 5/computer network 1/end/tcs604_endsem_2023_jun.pdf
+btech/CSE/sem 5/computer network 1/end/tcs604_endsem_2024_jun.pdf
+btech/CSE/sem 5/computer network 1/end/tcs604_endsem_2025_jun_3.pdf
+btech/CSE/sem 5/computer network 1/mid/OLD/tcs403_midsem_2017.pdf
+btech/CSE/sem 5/computer network 1/mid/tcs511_midsem_2024_oct.pdf
+btech/CSE/sem 5/computer network 1/mid/tcs511_midsem_2025_sep.pdf
+btech/CSE/sem 5/computer network 1/mid/tcs514_midsem_2025_sep.pdf
+btech/CSE/sem 5/computer network 1/mid/tcs514_midsem_2026_sep.pdf
+btech/CSE/sem 5/computer network 1/mid/tcs604_midsem_2023_apr.pdf
+btech/CSE/sem 5/computer network 1/mid/tcs604_midsem_2024_mar.pdf
+btech/CSE/sem 5/computer network 1/mid/tcs604_midsem_2025_mar_24.pdf
+btech/CSE/sem 5/computer system security/end/tcs591_endsem_2023_jan.pdf
+btech/CSE/sem 5/computer system security/end/tcs597_endsem_2025_dec.pdf
+btech/CSE/sem 5/computer system security/mid/tcs591_midsem_2022.pdf
+btech/CSE/sem 5/computer system security/mid/tcs591_midsem_2023_oct.pdf
+btech/CSE/sem 5/computer system security/mid/tcs591_midsem_2024_oct_21.pdf
+btech/CSE/sem 5/computer system security/mid/tcs591_midsem_2025_sep.pdf
+btech/CSE/sem 5/computer system security/mid/tcs597_midsem_2025_sep.pdf
+btech/CSE/sem 5/dbms/end/OLD/tcs402_endsem_2017.pdf
+btech/CSE/sem 5/dbms/end/OLD/tcs402_endsem_2018.pdf
+btech/CSE/sem 5/dbms/end/tcs503_endsem_2022.pdf
+btech/CSE/sem 5/dbms/end/tcs503_endsem_2023_dec.pdf
+btech/CSE/sem 5/dbms/end/tcs503_endsem_2023_jan.pdf
+btech/CSE/sem 5/dbms/end/tcs503_endsem_2024_dec_24.pdf
+btech/CSE/sem 5/dbms/end/tcs503_endsem_2025_dec_1.pdf
+btech/CSE/sem 5/dbms/end/tcs503_endsem_back_2025_jul_3.pdf
+btech/CSE/sem 5/dbms/mid/OLD/tcs402_midsem_2017.pdf
+btech/CSE/sem 5/dbms/mid/OLD/tcs402_midsem_2018.pdf
+btech/CSE/sem 5/dbms/mid/OLD/tcs402_midsem_2019.pdf
+btech/CSE/sem 5/dbms/mid/tcs503_midsem_2022.pdf
+btech/CSE/sem 5/dbms/mid/tcs503_midsem_2024_oct.pdf
+btech/CSE/sem 5/deep learning fundamentals/tcs592_midsem_2024_oct.pdf
+btech/CSE/sem 5/ethical hacking/tcs592_endsem_2023_dec.pdf
+btech/CSE/sem 5/indian knowledge system/mng002_endsem_2025_nov.pdf
+btech/CSE/sem 5/machine learning/end/tcs509_endsem_2023_dec.pdf
+btech/CSE/sem 5/machine learning/end/tcs509_endsem_2023_jan.pdf
+btech/CSE/sem 5/machine learning/end/tcs509_endsem_2024_dec_27.pdf
+btech/CSE/sem 5/machine learning/end/tcs509_endsem_2025_nov_26.pdf
+btech/CSE/sem 5/machine learning/end/tcs509_endsem_back_2025_jul_17.pdf
+btech/CSE/sem 5/machine learning/end/tcs834_endsem_2022_may.pdf
+btech/CSE/sem 5/machine learning/mid/tcs509_midsem_2022.pdf
+btech/CSE/sem 5/machine learning/mid/tcs509_midsem_2023_oct.pdf
+btech/CSE/sem 5/machine learning/mid/tcs509_midsem_2024_oct_16.pdf
+btech/CSE/sem 5/machine learning/mid/tcs509_midsem_2025_sep.pdf
+btech/CSE/sem 5/machine learning/mid/tcs509_midsem_2026_sep.pdf
+btech/CSE/sem 5/machine learning/mid/tcs834_midsem_2021.pdf
+btech/CSE/sem 5/nlp and computer vision/end/tcs519_endsem_2024_dec.pdf
+btech/CSE/sem 5/nlp and computer vision/end/tcs548_endsem_2023_dec.pdf
+btech/CSE/sem 5/nlp and computer vision/end/tcs564_endsem_2025_dec.pdf
+btech/CSE/sem 5/nlp and computer vision/end/tcs771_endsem_2023_dec.pdf
+btech/CSE/sem 5/nlp and computer vision/mid/tccs564_midsem_2026_sep.pdf
+btech/CSE/sem 5/nlp and computer vision/mid/tcs519_midsem_2024_oct.pdf
+btech/CSE/sem 5/nlp and computer vision/mid/tcs564_midsem_2025_sep.pdf
+btech/CSE/sem 5/nlp and computer vision/mid/tcs771_midsem_2023_oct.pdf
+btech/CSE/sem 5/nlp and computer vision/mid/tcs823_midsem_2021.pdf
+btech/CSE/sem 5/nlp and computer vision/mid/tcs823_midsem_2022_apr.pdf
+btech/CSE/sem 5/operating systems/OTHERS/unix/end/tcs301_endsem_2016.pdf
+btech/CSE/sem 5/operating systems/end/OLD/tcs503_endsem_2017.pdf
+btech/CSE/sem 5/operating systems/end/OLD/tcs503_endsem_2018.pdf
+btech/CSE/sem 5/operating systems/end/OLD/tcs503_endsem_2019.pdf
+btech/CSE/sem 5/operating systems/end/tcs502_endsem_2022.pdf
+btech/CSE/sem 5/operating systems/end/tcs502_endsem_2023_dec.pdf
+btech/CSE/sem 5/operating systems/end/tcs502_endsem_2023_jan.pdf
+btech/CSE/sem 5/operating systems/end/tcs502_endsem_2024_dec_21.pdf
+btech/CSE/sem 5/operating systems/end/tcs502_endsem_2025_nov_28.pdf
+btech/CSE/sem 5/operating systems/mid/OLD/tcs503_midsem_2017.pdf
+btech/CSE/sem 5/operating systems/mid/OLD/tcs503_midsem_2018.pdf
+btech/CSE/sem 5/operating systems/mid/OLD/tcs503_midsem_2019.pdf
+btech/CSE/sem 5/operating systems/mid/tcs502_midsem_2022.pdf
+btech/CSE/sem 5/operating systems/mid/tcs502_midsem_2023_oct.pdf
+btech/CSE/sem 5/operating systems/mid/tcs502_midsem_2024_oct_14.pdf
+btech/CSE/sem 5/security audit and compilance 1/end/tcs595_endsem_2025_dec.pdf
+btech/CSE/sem 5/security audit and compilance 1/mid/tcs595_midsem_2025_nov.pdf
+btech/CSE/sem 5/security audit and compilance 1/mid/tcs595_midsem_2025_sep.pdf
+btech/CSE/sem 5/system design/tcs504_midsem_2026_sep.pdf
+btech/CSE/sem 5/system software/end/tcs501_endsem_2022.pdf
+btech/CSE/sem 5/system software/end/tcs501_endsem_2023.pdf
+btech/CSE/sem 5/system software/mid/tcs501_midsem_2022.pdf
+btech/CSE/sem 6/OTHERS/tcs 604 (4).pdf
+btech/CSE/sem 6/advanced machine learning/tcs682_endsem_2025_jun.pdf
+btech/CSE/sem 6/advanced machine learning/tcs682_midsem_2025.pdf
+btech/CSE/sem 6/bigdata storage and processing/OTHERS/big data analytics/tcs702_endsem_2022.pdf
+btech/CSE/sem 6/bigdata storage and processing/OTHERS/big data analytics/tcs703_endsem_2017.pdf
+btech/CSE/sem 6/bigdata storage and processing/OTHERS/big data analytics/tcs703_midsem_2017.pdf
+btech/CSE/sem 6/bigdata storage and processing/OTHERS/hadoop fundamentals/mid/tcs432_midsem_2021.pdf
+btech/CSE/sem 6/bigdata storage and processing/end/tcs671_endsem_2022.pdf
+btech/CSE/sem 6/bigdata storage and processing/mid/tcs671_midsem_2022.pdf
+btech/CSE/sem 6/bigdata storage and processing/mid/tcs671_midsem_2023.pdf
+btech/CSE/sem 6/career skills/end/xcs600_endsem_2022_setA.pdf
+btech/CSE/sem 6/career skills/end/xcs600_endsem_2022_setB.pdf
+btech/CSE/sem 6/career skills/end/xcs600_endsem_2023_setA.pdf
+btech/CSE/sem 6/career skills/end/xcs600_endsem_2023_setB.pdf
+btech/CSE/sem 6/career skills/end/xcs600_endsem_2024_jun_setA.pdf
+btech/CSE/sem 6/career skills/end/xcs600_endsem_2024_jun_setB.pdf
+btech/CSE/sem 6/career skills/mid/xcs600_midsem_2019.pdf
+btech/CSE/sem 6/career skills/mid/xcs600_midsem_2022_setA.pdf
+btech/CSE/sem 6/career skills/mid/xcs600_midsem_2022_setB.pdf
+btech/CSE/sem 6/career skills/mid/xcs600_midsem_2023_apr_setA.pdf
+btech/CSE/sem 6/career skills/mid/xcs600_midsem_2023_apr_setB.pdf
+btech/CSE/sem 6/career skills/mid/xcs600_midsem_2024_mar_setA.pdf
+btech/CSE/sem 6/career skills/mid/xcs600_midsem_2024_mar_setB.pdf
+btech/CSE/sem 6/compiler design/end/OLD/tcs601_endsem_2017.pdf
+btech/CSE/sem 6/compiler design/end/OLD/tcs601_endsem_2018.pdf
+btech/CSE/sem 6/compiler design/end/OLD/tcs601_endsem_2019.pdf
+btech/CSE/sem 6/compiler design/end/OLD/tcs601_endsem_back_2019.pdf
+btech/CSE/sem 6/compiler design/end/tcs601_endsem_2022.pdf
+btech/CSE/sem 6/compiler design/end/tcs601_endsem_2023_jun.pdf
+btech/CSE/sem 6/compiler design/end/tcs601_endsem_2024_jun.pdf
+btech/CSE/sem 6/compiler design/end/tcs601_endsem_2025_jun_11.pdf
+btech/CSE/sem 6/compiler design/end/tcs601_endsem_2026_may_15.pdf
+btech/CSE/sem 6/compiler design/end/tcs601_endsem_back_2025_oct_9.pdf
+btech/CSE/sem 6/compiler design/mid/OLD/tcs601_midsem_2017.pdf
+btech/CSE/sem 6/compiler design/mid/OLD/tcs601_midsem_2018.pdf
+btech/CSE/sem 6/compiler design/mid/tcs601_midsem_2022_may.pdf
+btech/CSE/sem 6/compiler design/mid/tcs601_midsem_2023_apr.pdf
+btech/CSE/sem 6/compiler design/mid/tcs601_midsem_2024_mar.pdf
+btech/CSE/sem 6/computer network 2/end/OLD/tcs505_endsem_2018.pdf
+btech/CSE/sem 6/computer network 2/end/OLD/tcs605_endsem_2017.pdf
+btech/CSE/sem 6/computer network 2/end/tcs614_endsem_2026_may.pdf
+btech/CSE/sem 6/computer network 2/end/tcs703_endsem_2022_dec.pdf
+btech/CSE/sem 6/computer network 2/end/tcs703_endsem_2023_dec.pdf
+btech/CSE/sem 6/computer network 2/end/tcs703_endsem_2024_dec.pdf
+btech/CSE/sem 6/computer network 2/end/tcs703_endsem_2025_dec_1.pdf
+btech/CSE/sem 6/computer network 2/end/tcs703_endsem_back_2025.pdf
+btech/CSE/sem 6/computer network 2/mid/OLD/tcs504_midsem_2019.pdf
+btech/CSE/sem 6/computer network 2/mid/OLD/tcs505_midsem_2017.pdf
+btech/CSE/sem 6/computer network 2/mid/OLD/tcs505_midsem_2018.pdf
+btech/CSE/sem 6/computer network 2/mid/OLD/tcs605_midsem_2017.pdf
+btech/CSE/sem 6/computer network 2/mid/tcs614_midsem_2026_feb_25.pdf
+btech/CSE/sem 6/computer network 2/mid/tcs703_midsem_2022.pdf
+btech/CSE/sem 6/computer network 2/mid/tcs703_midsem_2023_oct.pdf
+btech/CSE/sem 6/computer network 2/mid/tcs703_midsem_2024_oct.pdf
+btech/CSE/sem 6/computer network 2/mid/tcs703_midsem_2025_nov_29.pdf
+btech/CSE/sem 6/full stack web development/end/OLD/tcs401_endsem_2017.pdf
+btech/CSE/sem 6/full stack web development/end/OLD/tcs401_endsem_2018.pdf
+btech/CSE/sem 6/full stack web development/end/OLD/tcs501_endsem_2019.pdf
+btech/CSE/sem 6/full stack web development/end/OLD/tcs602_endsem_back_2019_jan_11.pdf
+btech/CSE/sem 6/full stack web development/end/tcs693_endsem_2022.pdf
+btech/CSE/sem 6/full stack web development/end/tcs693_endsem_2023.pdf
+btech/CSE/sem 6/full stack web development/end/tcs693_endsem_2024_jun.pdf
+btech/CSE/sem 6/full stack web development/end/tcs693_endsem_2025_jun_5.pdf
+btech/CSE/sem 6/full stack web development/mid/OLD/tcs401_midsem_2017.pdf
+btech/CSE/sem 6/full stack web development/mid/OLD/tcs401_midsem_2018.pdf
+btech/CSE/sem 6/full stack web development/mid/OLD/tcs501_midsem_2019.pdf
+btech/CSE/sem 6/full stack web development/mid/OLD/tcs602_midsem_2017.pdf
+btech/CSE/sem 6/full stack web development/mid/tcs693_midsem_2022_apr.pdf
+btech/CSE/sem 6/full stack web development/mid/tcs693_midsem_2023_apr.pdf
+btech/CSE/sem 6/full stack web development/mid/tcs693_midsem_2024_mar.pdf
+btech/CSE/sem 6/full stack web development/mid/tcs693_midsem_2025_mar_25.pdf
+btech/CSE/sem 6/image processing and computer vision/digital image processing/tcs713_endsem_2018.pdf
+btech/CSE/sem 6/image processing and computer vision/digital image processing/tcs713_midsem_2018.pdf
+btech/CSE/sem 6/image processing and computer vision/end/tcs691_endsem_2023.pdf
+btech/CSE/sem 6/image processing and computer vision/mid/tcs691_midsem_2023.pdf
+btech/CSE/sem 6/introduction to virtual reality/end/tcs675_endsem_2025_jun_13.pdf
+btech/CSE/sem 6/introduction to virtual reality/mid/tcs675_midsem_2025_mar_26.pdf
+btech/CSE/sem 6/llm and generative ai/tcs692_endsem_2024_jun.pdf
+btech/CSE/sem 6/llm and generative ai/tcs692_midsem_2025.pdf
+btech/CSE/sem 6/llm and generative ai/tcs692_midsem_2026_feb_23.pdf
+btech/CSE/sem 6/network and system security/end/OLD/tcs606_endsem_2018.pdf
+btech/CSE/sem 6/network and system security/end/tcs619_endsem_2022.pdf
+btech/CSE/sem 6/network and system security/end/tcs619_endsem_2023.pdf
+btech/CSE/sem 6/network and system security/end/tcs619_endsem_2024_jun.pdf
+btech/CSE/sem 6/network and system security/end/tcs619_endsem_2025_jun.pdf
+btech/CSE/sem 6/network and system security/mid/tcs604_midsem_2021.pdf
+btech/CSE/sem 6/network and system security/mid/tcs606_midsem_2018.pdf
+btech/CSE/sem 6/network and system security/mid/tcs619_midsem_2022.pdf
+btech/CSE/sem 6/network and system security/mid/tcs619_midsem_2023.pdf
+btech/CSE/sem 6/network and system security/mid/tcs619_midsem_2024_mar.pdf
+btech/CSE/sem 6/network and system security/mid/tcs619_midsem_2025_mar.pdf
+btech/CSE/sem 6/security audit and compliance 2/end/tcs795_endsem_2025_dec_26.pdf
+btech/CSE/sem 6/security audit and compliance 2/mid/tcs695_midsem_2026_feb_23.pdf
+btech/CSE/sem 6/security audit and compliance 2/mid/tcs795_midsem_2025_nov_25.pdf
+btech/CSE/sem 6/software engineering/end/OLD/tcs302_endsem_2017.pdf
+btech/CSE/sem 6/software engineering/end/OLD/tcs302_endsem_2018.pdf
+btech/CSE/sem 6/software engineering/end/OLD/tcs302_endsem_2019.pdf
+btech/CSE/sem 6/software engineering/end/OLD/tcs603_endsem_2017.pdf
+btech/CSE/sem 6/software engineering/end/OLD/tcs603_endsem_back_2019_jan_14.pdf
+btech/CSE/sem 6/software engineering/end/tcs610_endsem_2022.pdf
+btech/CSE/sem 6/software engineering/end/tcs611_endsem_2023_jun.pdf
+btech/CSE/sem 6/software engineering/end/tcs611_endsem_2024_jun.pdf
+btech/CSE/sem 6/software engineering/end/tcs611_endsem_2025_jun_9.pdf
+btech/CSE/sem 6/software engineering/end/tcs611_endsem_2026_may_18.pdf
+btech/CSE/sem 6/software engineering/mid/old/tcs302_midsem_2017.pdf
+btech/CSE/sem 6/software engineering/mid/old/tcs302_midsem_2018.pdf
+btech/CSE/sem 6/software engineering/mid/old/tcs302_midsem_2019.pdf
+btech/CSE/sem 6/software engineering/mid/tcs610_midsem_2022_apr.pdf
+btech/CSE/sem 6/software engineering/mid/tcs611_midsem_2023_apr.pdf
+btech/CSE/sem 6/software engineering/mid/tcs611_midsem_2024_mar.pdf
+btech/CSE/sem 6/software engineering/mid/tcs611_midsem_2026_feb_24.pdf
+btech/CSE/sem 7/OLD/business intelligence/tcs713_endsem_2017.pdf
+btech/CSE/sem 7/OLD/computer graphics/tcs702_endsem_2017.pdf
+btech/CSE/sem 7/OLD/computer graphics/tcs702_endsem_2018.pdf
+btech/CSE/sem 7/OLD/computer graphics/tcs702_endsem_2019.pdf
+btech/CSE/sem 7/OLD/computer graphics/tcs702_midsem_2017.pdf
+btech/CSE/sem 7/OLD/computer graphics/tcs702_midsem_2018.pdf
+btech/CSE/sem 7/advanced computer architecture/end/OLD/tcs802_endsem_2017.pdf
+btech/CSE/sem 7/advanced computer architecture/end/OLD/tcs802_endsem_2018.pdf
+btech/CSE/sem 7/advanced computer architecture/end/tcs704_endsem_2023_dec.pdf
+btech/CSE/sem 7/advanced computer architecture/end/tcs704_endsem_2024_dec.pdf
+btech/CSE/sem 7/advanced computer architecture/end/tcs704_endsem_2025_dec_3.pdf
+btech/CSE/sem 7/advanced computer architecture/mid/OLD/tcs802_midsem_2017_jun.pdf
+btech/CSE/sem 7/advanced computer architecture/mid/OLD/tcs802_midsem_2018.pdf
+btech/CSE/sem 7/advanced computer architecture/mid/tcs704_midsem_2022.pdf
+btech/CSE/sem 7/advanced computer architecture/mid/tcs704_midsem_2023_oct.pdf
+btech/CSE/sem 7/advanced computer architecture/mid/tcs704_midsem_2024_oct.pdf
+btech/CSE/sem 7/advanced computer architecture/mid/tcs704_midsem_2025_dec_2.pdf
+btech/CSE/sem 7/advanced computer architecture/mid/tcs704_midsem_2026_sep.pdf
+btech/CSE/sem 7/artificial intelligence/end/OLD/tcs701_endsem_2018.pdf
+btech/CSE/sem 7/artificial intelligence/end/OLD/tcs801_endsem_2017.pdf
+btech/CSE/sem 7/artificial intelligence/end/OLD/tcs801_endsem_2018.pdf
+btech/CSE/sem 7/artificial intelligence/end/tcs632_endsem_2023_jun.pdf
+btech/CSE/sem 7/artificial intelligence/end/tcs701_endsem_2022.pdf
+btech/CSE/sem 7/artificial intelligence/end/tcs706_endsem_2022_dec.pdf
+btech/CSE/sem 7/artificial intelligence/end/tcs706_endsem_2023_dec.pdf
+btech/CSE/sem 7/artificial intelligence/end/tcs706_endsem_2024_dec.pdf
+btech/CSE/sem 7/artificial intelligence/mid/OLD/tcs701_midsem_2018.pdf
+btech/CSE/sem 7/artificial intelligence/mid/OLD/tcs801_midsem_2017_jun.pdf
+btech/CSE/sem 7/artificial intelligence/mid/OLD/tcs801_midsem_2018.pdf
+btech/CSE/sem 7/artificial intelligence/mid/tcs632_midsem_2023_apr.pdf
+btech/CSE/sem 7/artificial intelligence/mid/tcs706_midsem_2022.pdf
+btech/CSE/sem 7/artificial intelligence/mid/tcs706_midsem_2023_oct.pdf
+btech/CSE/sem 7/artificial intelligence/mid/tcs706_midsem_2024_oct.pdf
+btech/CSE/sem 7/artificial intelligence/mid/tcs706_midsem_2025_nov_25.pdf
+btech/CSE/sem 7/computer forensics/end/tcs731_endsem_2023_dec.pdf
+btech/CSE/sem 7/computer forensics/mid/tcs731_midsem_2023_oct.pdf
+btech/CSE/sem 7/cryptography and network security/end/tit704_endsem_2022_dec.pdf
+btech/CSE/sem 7/cryptography and network security/end/tit704_endsem_2023_dec.pdf
+btech/CSE/sem 7/cryptography and network security/end/tit704_endsem_2024_dec.pdf
+btech/CSE/sem 7/cryptography and network security/end/tit704_endsem_2025_nov_28.pdf
+btech/CSE/sem 7/cryptography and network security/mid/tit704_midsem_2022.pdf
+btech/CSE/sem 7/cryptography and network security/mid/tit704_midsem_2023_oct.pdf
+btech/CSE/sem 7/cryptography and network security/mid/tit704_midsem_2024_oct.pdf
+btech/CSE/sem 7/cryptography and network security/mid/tit704_midsem_2025_dec_27.pdf
+btech/CSE/sem 7/data warehousing and data mining/end/OLD/tcs812_endsem_2017.pdf
+btech/CSE/sem 7/data warehousing and data mining/end/tcs722_endsem_2024_dec.pdf
+btech/CSE/sem 7/data warehousing and data mining/end/tcs722_endsem_2025_nov.pdf
+btech/CSE/sem 7/data warehousing and data mining/mid/OLD/tcs812_midsem_2017_jun.pdf
+btech/CSE/sem 7/data warehousing and data mining/mid/OLD/tcs833_midsem_2019.pdf
+btech/CSE/sem 7/data warehousing and data mining/mid/tcs722_midsem_2024_oct.pdf
+btech/CSE/sem 7/data warehousing and data mining/mid/tcs722_midsem_2025_nov.pdf
+btech/CSE/sem 7/data warehousing and data mining/mid/tcs833_midsem_2021.pdf
+btech/CSE/sem 7/human computer interaction/end/tcs756_endsem_2022_dec.pdf
+btech/CSE/sem 7/human computer interaction/end/tcs756_endsem_2023_dec.pdf
+btech/CSE/sem 7/human computer interaction/end/tcs756_endsem_2024_dec.pdf
+btech/CSE/sem 7/human computer interaction/end/tcs756_endsem_2025_dec_5.pdf
+btech/CSE/sem 7/human computer interaction/mid/tcs756_midsem_2022.pdf
+btech/CSE/sem 7/human computer interaction/mid/tcs756_midsem_2023_oct.pdf
+btech/CSE/sem 7/human computer interaction/mid/tcs756_midsem_2024_oct.pdf
+btech/CSE/sem 7/human computer interaction/mid/tcs756_midsem_2025_dec_4.pdf
+btech/CSE/sem 7/human computer interaction/mid/tcs756_midsem_2025_sep_18.pdf
+btech/CSE/sem 7/human computer interaction/mid/tcs756_midsem_2026_sep.pdf
+btech/CSE/sem 7/organizatioonal behaviour/toe701_midsem_2026_sep.pdf
+btech/CSE/sem 8/disaster management/end/tdm881_endsem_2023_may.pdf
+btech/CSE/sem 8/disaster management/end/tdm881_endsem_2024.pdf
+btech/CSE/sem 8/disaster management/end/tdm881_endsem_2025_may.pdf
+btech/CSE/sem 8/disaster management/end/tdm881_endsem_2026_may_19.pdf
+btech/CSE/sem 8/disaster management/mid/tdm881_midsem_2023_may.pdf
+btech/CSE/sem 8/disaster management/mid/tdm881_midsem_2024_mar.pdf
+btech/CSE/sem 8/disaster management/mid/tdm881_midsem_2025_mar.pdf
+btech/CSE/sem 8/disaster management/mid/tdm881_midsem_2026_mar.pdf
+btech/CSE/sem 8/disaster management/mid/tdm881_midsem_2026_may_19.pdf
+btech/CSE/sem 8/distributed systems/tcs801_endsem_2022_may.pdf
+btech/CSE/sem 8/distributed systems/tcs801_midsem_2019.pdf
+btech/CSE/sem 8/distributed systems/tcs801_midsem_2021.pdf
+btech/CSE/sem 8/mobile application development/end/tcs602_endsem_2018.pdf
+btech/CSE/sem 8/mobile application development/end/tcs602_endsem_2019.pdf
+btech/CSE/sem 8/mobile application development/end/tcs822_endsem_2024.pdf
+btech/CSE/sem 8/mobile application development/end/tcs822_endsem_2025_may.pdf
+btech/CSE/sem 8/mobile application development/end/tcs822_endsem_2026_may.pdf
+btech/CSE/sem 8/mobile application development/mid/tcs602_midsem_2018.pdf
+btech/CSE/sem 8/mobile application development/mid/tcs602_midsem_2019.pdf
+btech/CSE/sem 8/mobile application development/mid/tcs822_midsem_2024_mar.pdf
+btech/CSE/sem 8/mobile application development/mid/tcs822_midsem_2025_mar.pdf
+btech/CSE/sem 8/mobile computing/end/tcs811_endsem_2018.pdf
+btech/CSE/sem 8/mobile computing/end/toe811_endsem_2023_may.pdf
+btech/CSE/sem 8/mobile computing/end/toe811_endsem_2024.pdf
+btech/CSE/sem 8/mobile computing/end/toe811_endsem_2025_may.pdf
+btech/CSE/sem 8/mobile computing/end/toe811_endsem_2026_may.pdf
+btech/CSE/sem 8/mobile computing/mid/tcs811_midsem_2018.pdf
+btech/CSE/sem 8/mobile computing/mid/toe811_midsem_2023_may.pdf
+btech/CSE/sem 8/mobile computing/mid/toe811_midsem_2024_mar.pdf
+btech/CSE/sem 8/mobile computing/mid/toe811_midsem_2025_mar.pdf
+btech/CSE/sem 8/soft computing/end/tcs723_endsem_2017.pdf
+btech/CSE/sem 8/soft computing/end/tcs821_endsem_2023_may.pdf
+btech/CSE/sem 8/soft computing/end/tcs821_endsem_2026_may_14.pdf
+btech/CSE/sem 8/soft computing/mid/tcs723_midsem_2017.pdf
+btech/CSE/sem 8/soft computing/mid/tcs821_midsem_2023_may.pdf
+btech/CSE/sem 8/soft computing/mid/tcs821_midsem_2026_mar.pdf
+btech/CSE/sem 8/soft computing/mid/tcs821_midsem_2026_may_14.pdf
+btech/CSE/sem 8/storage networks/end/tcs710_endsem_2022_dec.pdf
+btech/CSE/sem 8/storage networks/mid/tcs710_midsem_2022.pdf
+btech/CSE/sem 8/storage networks/mid/tcs812_midsem_2019.pdf
+btech/CSE/sem 8/wind and solar energy/end/toe805_endsem_2026_may_16.pdf
+btech/CSE/sem 8/wind and solar energy/mid/toe805_midsem_2026_mar.pdf
+btech/CSE/sem 8/wind and solar energy/mid/toe805_midsem_2026_may_16.pdf
+btech/ECE/sem 3/advance engineering mathematics/bcs301_midsem_2025_sep.pdf
+btech/ECE/sem 3/advance engineering mathematics/bsc301_endsem_2025_dec.pdf
+btech/ECE/sem 3/digitial system design/tec302_endsem_2025_dec.pdf
+btech/ECE/sem 3/digitial system design/tec302_midsem_2025_sep.pdf
+btech/ECE/sem 3/eletronic devices and circuits/tec301_endsem_2025_dec.pdf
+btech/ECE/sem 3/eletronic devices and circuits/tec301_midsem_2025_sep.pdf
+btech/ECE/sem 3/network theory/tec303_endsem_2025_dec.pdf
+btech/ECE/sem 3/network theory/tec303_midsem_2025_sep.pdf
+btech/ECE/sem 3/signal and systems/tec304_endsem_2025_dec.pdf
+btech/ECE/sem 3/signal and systems/tec304_midsem_2025_sep.pdf
+btech/ECE/sem 4/analog circuit/tec402_endsem_2025_may.pdf
+btech/ECE/sem 4/analog circuit/tec402_midsem_2025_mar.pdf
+btech/ECE/sem 4/control system/tec401_endsem_2025_may.pdf
+btech/ECE/sem 4/control system/tec401_midsem_2025_mar.pdf
+btech/ECE/sem 4/microcontroller/tec403_endsem_2025_may.pdf
+btech/ECE/sem 4/microcontroller/tec403_midsem_2025_mar.pdf
+btech/ECE/sem 4/operation research/hsmc401_endsem_2025_may.pdf
+btech/ECE/sem 4/operation research/hsmc401_midsem_2025_mar.pdf
+btech/ECE/sem 5/analog and digital communication/tec501_midsem_2025_sep.pdf
+btech/ECE/sem 5/data communication network/tec504_endsem_2025_dec.pdf
+btech/ECE/sem 5/data communication network/tec504_midsem_2025_sep.pdf
+btech/ECE/sem 5/digital sigal processing/tec502_endsem_2025_dec.pdf
+btech/ECE/sem 5/digital sigal processing/tec502_midsem_2025_sep.pdf
+btech/ECE/sem 5/electromagnetic waves/tec503_endsem_2025_dec.pdf
+btech/ECE/sem 5/electromagnetic waves/tec503_midsem_2025_sep.pdf
+btech/ECE/sem 5/oop using cpp/tec506_endsem_2025_dec.pdf
+btech/ECE/sem 5/oop using cpp/tec506_midsem_2025_sep.pdf
+btech/ECE/sem 5/probablity theory/tec505_endsem_2025_dec.pdf
+btech/ECE/sem 5/probablity theory/tec505_midsem_2025_sep.pdf
+btech/ECE/sem 6/cmos design/tec611_endsem_2025_may.pdf
+btech/ECE/sem 6/cmos design/tec611_midsem_2025_mar.pdf
+btech/ECE/sem 6/digital signal processing/tec602_endsem_2025_may.pdf
+btech/ECE/sem 6/digital signal processing/tec602_midsem_2025_mar.pdf
+btech/ECE/sem 6/electric vehicle technology/toe601_midsem_2025_mar.pdf
+btech/ECE/sem 6/electric vehicle technology/toe602_endsem_2025_may.pdf
+btech/ECE/sem 6/electric vehicle technology/toe602_midsem_2025_mar.pdf
+btech/ECE/sem 6/mircowave engineering/tec601_endsem_2025_may.pdf
+btech/ECE/sem 6/mircowave engineering/tec601_midsem_2025_mar.pdf
+btech/ECE/sem 6/values and ethics/hsmc601_endsem_2025_may.pdf
+btech/ECE/sem 6/values and ethics/hsmc601_midsem_2025_mar.pdf
+btech/ECE/sem 7/digital image processing/tec705_endsem_2025_dec.pdf
+btech/ECE/sem 7/digital image processing/tec705_midsem_2025_sep.pdf
+btech/ECE/sem 7/fundamentals of cybersecurity/tec707_endsem_2025_nov.pdf
+btech/ECE/sem 7/principles of management/hmsc701_midsem_2025_sep.pdf
+btech/ECE/sem 7/principles of management/hsmc701_endsem_2025_nov.pdf
+btech/ECE/sem 7/wireless communication/tec701_endsem_2025_dec.pdf
+btech/ECE/sem 7/wireless communication/tec701_midsem_2025_sep.pdf
+btech/ECE/sem 8/disaster management/hsmc801_midsem_2025_mar.pdf
+btech/ECE/sem 8/optical fibre communication/tec802_endsem_2025_may.pdf
+btech/ECE/sem 8/optical fibre communication/tec802_midsem_2025_mar.pdf
+btech/ECE/sem 8/satellite communications/tec801_endsem_2025_may.pdf
+btech/ECE/sem 8/satellite communications/tec801_midsem_2025_mar.pdf
+btech/ME/sem 3/engineering mathematics 3/tma303_endsem_2025_dec.pdf
+btech/ME/sem 3/engineering mathematics 3/tma303_midsem_2025_sep.pdf
+btech/ME/sem 3/engineering mechanics/tme306_midsem_2025_sep.pdf
+btech/ME/sem 3/entrepreneurship for engineers/tme310_endsem_2025_dec.pdf
+btech/ME/sem 3/entrepreneurship for engineers/tme310_midsem_2025_sep.pdf
+btech/ME/sem 3/material science/tme302_endsem_2025_dec.pdf
+btech/ME/sem 3/material science/tme302_midsem_2025_sep.pdf
+btech/ME/sem 3/production technology/tme309_endsem_2025_dec.pdf
+btech/ME/sem 3/production technology/tme309_midsem_2025_sep.pdf
+btech/ME/sem 3/thermal engineering/tme308_endsem_2025_dec.pdf
+btech/ME/sem 3/thermal engineering/tme308_midsem_2025_sep.pdf
+btech/ME/sem 3/universal human values 2/uhv301_endsem_2025_dec.pdf
+btech/ME/sem 4/additive manufacturing/tme411_endsem_2025_may.pdf
+btech/ME/sem 4/additive manufacturing/tme411_midsem_2025_mar.pdf
+btech/ME/sem 4/automation in production/tme410_endsem_2025_may.pdf
+btech/ME/sem 4/automation in production/tme410_midsem_2025_mar.pdf
+btech/ME/sem 4/fluid mechanics and fluid machines/tme407_endsem_2025_may.pdf
+btech/ME/sem 4/fluid mechanics and fluid machines/tme407_midsem_2025_mar.pdf
+btech/ME/sem 4/mechanics of materials/tme406_endsem_2025_may.pdf
+btech/ME/sem 4/mechanics of materials/tme406_midsem_2025_mar.pdf
+btech/ME/sem 4/mechantronics/tme409_endsem_2025_may.pdf
+btech/ME/sem 4/mechantronics/tme409_midsem_2025_mar.pdf
+btech/ME/sem 5/design of machine elements 1/tme502_endsem_2025_dec.pdf
+btech/ME/sem 5/design of machine elements 1/tme503_midsem_2025_sep.pdf
+btech/ME/sem 5/heat transfer/tme501_endsem_2025_dec.pdf
+btech/ME/sem 5/heat transfer/tme501_midsem_2025_sep.pdf
+btech/ME/sem 5/mechanical measurement and metrology/tme510_endsem_2025_dec.pdf
+btech/ME/sem 5/mechanical measurement and metrology/tme510_midsem_2025_sep.pdf
+btech/ME/sem 5/renewable energy/tme509_endsem_2025_dec.pdf
+btech/ME/sem 5/supply chain management/tme515_endsem_2025_dec.pdf
+btech/ME/sem 5/supply chain management/tme515_midsem_2025_sep.pdf
+btech/ME/sem 5/theory of machines/tme508_endsem_2025_dec.pdf
+btech/ME/sem 5/theory of machines/tme508_midsem_2025_sep.pdf
+btech/ME/sem 6/computer aided manufacturing/tme606_endsem_2025_may.pdf
+btech/ME/sem 6/computer aided manufacturing/tme606_midsem_2025_mar.pdf
+btech/ME/sem 6/design of machine elements 2/tme602_endsem_2025_may.pdf
+btech/ME/sem 6/design of machine elements 2/tme602_midsem_2025_mar.pdf
+btech/ME/sem 6/finite element method/tme614_endsem_2025_may.pdf
+btech/ME/sem 6/fintine element method/tme614_midsem_2025_mar.pdf
+btech/ME/sem 6/industrial engnerring and project management/tme609_endsem_2025_may.pdf
+btech/ME/sem 6/industrial engnerring and project management/tme609_midsem_2025_mar.pdf
+btech/ME/sem 6/mechanical vibrations/tme610_endsem_2025_may.pdf
+btech/ME/sem 6/mechanical vibrations/tme610_midsem_2025_mar.pdf
+btech/ME/sem 7/automobile engineering/tme707_endsem_2025_dec.pdf
+btech/ME/sem 7/automobile engineering/tme707_midsem_2025_sep.pdf
+btech/ME/sem 7/mechantronics/tme708_endsem_2025_dec.pdf
+btech/ME/sem 7/mechantronics/tme708_midsem_2025_sep.pdf
+btech/ME/sem 7/total qulaity management/tme714_endsem_2025_dec.pdf
+btech/ME/sem 7/total qulaity management/tme714_midsem_2025_sep.pdf
+btech/Year 1/common/basic electrical engineering/end/OLD/tee101_endsem_2016.pdf
+btech/Year 1/common/basic electrical engineering/end/OLD/tee101_endsem_2017.pdf
+btech/Year 1/common/basic electrical engineering/end/OLD/tee101_endsem_2018.pdf
+btech/Year 1/common/basic electrical engineering/end/OLD/tee101_endsem_back_2018.pdf
+btech/Year 1/common/basic electrical engineering/end/OLD/tee101_endsem_back_2019.pdf
+btech/Year 1/common/basic electrical engineering/end/OLD/tee201_endsem_2017.pdf
+btech/Year 1/common/basic electrical engineering/end/OLD/tee201_endsem_2018.pdf
+btech/Year 1/common/basic electrical engineering/end/OLD/tee201_endsem_2019.pdf
+btech/Year 1/common/basic electrical engineering/end/OLD/tee201_endsem_back_2019.pdf
+btech/Year 1/common/basic electrical engineering/end/tee101_endsem_2023_dec.pdf
+btech/Year 1/common/basic electrical engineering/end/tee101_endsem_2023_jan.pdf
+btech/Year 1/common/basic electrical engineering/end/tee101_endsem_2024_dec.pdf
+btech/Year 1/common/basic electrical engineering/end/tee101_endsem_2025_dec.pdf
+btech/Year 1/common/basic electrical engineering/end/tee201_endsem_2022_jul.pdf
+btech/Year 1/common/basic electrical engineering/end/tee201_endsem_2023_jun.pdf
+btech/Year 1/common/basic electrical engineering/end/tee201_endsem_2024_jun.pdf
+btech/Year 1/common/basic electrical engineering/end/tee201_endsem_2025_jun.pdf
+btech/Year 1/common/basic electrical engineering/mid/OLD/tee101_midsem_2016.pdf
+btech/Year 1/common/basic electrical engineering/mid/OLD/tee101_midsem_2017.pdf
+btech/Year 1/common/basic electrical engineering/mid/OLD/tee101_midsem_2018.pdf
+btech/Year 1/common/basic electrical engineering/mid/OLD/tee101_midsem_2019.pdf
+btech/Year 1/common/basic electrical engineering/mid/OLD/tee101_midsem_back_2018_nov_11.pdf
+btech/Year 1/common/basic electrical engineering/mid/OLD/tee201_midsem_2018.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee101_midsem_2021.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee101_midsem_2022_nov.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee101_midsem_2023.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee101_midsem_2023_jan.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee101_midsem_2023_oct.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee101_midsem_2024_oct.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee101_midsem_2025_sep.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee201_midsem_2022.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee201_midsem_2023_apr.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee201_midsem_2024.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee201_midsem_2025_mar.pdf
+btech/Year 1/common/basic electrical engineering/mid/tee_midsem_2026_sep.pdf
+btech/Year 1/common/basic electronics engineering/end/OLD/tec101_201_endsem_back_2017.pdf
+btech/Year 1/common/basic electronics engineering/end/OLD/tec101_endsem_2016.pdf
+btech/Year 1/common/basic electronics engineering/end/OLD/tec101_endsem_2017.pdf
+btech/Year 1/common/basic electronics engineering/end/OLD/tec201_endsem_2017.pdf
+btech/Year 1/common/basic electronics engineering/end/OLD/tec201_endsem_2018.pdf
+btech/Year 1/common/basic electronics engineering/end/OLD/tec201_endsem_2019.pdf
+btech/Year 1/common/basic electronics engineering/end/tec101_endsem_2023.pdf
+btech/Year 1/common/basic electronics engineering/end/tec101_endsem_2024_dec_23.pdf
+btech/Year 1/common/basic electronics engineering/end/tec101_endsem_2025_nov.pdf
+btech/Year 1/common/basic electronics engineering/end/tec201_endsem_2022_jul.pdf
+btech/Year 1/common/basic electronics engineering/end/tec201_endsem_2023_jun.pdf
+btech/Year 1/common/basic electronics engineering/end/tec201_endsem_2023_jun_28.pdf
+btech/Year 1/common/basic electronics engineering/end/tec201_endsem_2024_jun.pdf
+btech/Year 1/common/basic electronics engineering/end/tec201_endsem_2025_jun.pdf
+btech/Year 1/common/basic electronics engineering/mid/OLD/tec101_midsem_2016.pdf
+btech/Year 1/common/basic electronics engineering/mid/OLD/tec101_midsem_2017.pdf
+btech/Year 1/common/basic electronics engineering/mid/OLD/tec101_midsem_2018.pdf
+btech/Year 1/common/basic electronics engineering/mid/OLD/tec201_midsem_2017.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec101_midsem_2021.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec101_midsem_2022.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec101_midsem_2023_jan.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec101_midsem_2023_oct.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec101_midsem_2024_oct.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec101_midsem_2025_sep.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec101_midsem_2026_sep.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec201_midsem_2022.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec201_midsem_2023_apr_21.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec201_midsem_2024_apr.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec201_midsem_2025_mar.pdf
+btech/Year 1/common/basic electronics engineering/mid/tec201_midsem_2026_mar.pdf
+btech/Year 1/common/basics of civil engineering/end/tce101_endsem_2023_jan.pdf
+btech/Year 1/common/basics of civil engineering/end/tce101_endsem_2024_dec.pdf
+btech/Year 1/common/basics of civil engineering/end/tce201_endsem_2023_jun.pdf
+btech/Year 1/common/basics of civil engineering/end/tce201_endsem_2024_jun.pdf
+btech/Year 1/common/basics of civil engineering/mid/tce101_midsem_2022_nov.pdf
+btech/Year 1/common/basics of civil engineering/mid/tce101_midsem_2023_jan.pdf
+btech/Year 1/common/basics of civil engineering/mid/tce101_midsem_2023_oct.pdf
+btech/Year 1/common/basics of civil engineering/mid/tce201_midsem_2023_apr.pdf
+btech/Year 1/common/basics of civil engineering/mid/tce201_midsem_2024_mar.pdf
+btech/Year 1/common/engineering chemistry/end/OLD/tch101_201_endsem_back_2019.pdf
+btech/Year 1/common/engineering chemistry/end/OLD/tch101_endsem_2016.pdf
+btech/Year 1/common/engineering chemistry/end/OLD/tch101_endsem_2017.pdf
+btech/Year 1/common/engineering chemistry/end/OLD/tch101_endsem_2018.pdf
+btech/Year 1/common/engineering chemistry/end/OLD/tch101_endsem_2019.pdf
+btech/Year 1/common/engineering chemistry/end/OLD/tch201_endsem_2017.pdf
+btech/Year 1/common/engineering chemistry/end/OLD/tch201_endsem_2018.pdf
+btech/Year 1/common/engineering chemistry/end/OLD/tch201_endsem_2019.pdf
+btech/Year 1/common/engineering chemistry/end/tch101_endsem_2023_dec.pdf
+btech/Year 1/common/engineering chemistry/end/tch101_endsem_2023_jan.pdf
+btech/Year 1/common/engineering chemistry/end/tch101_endsem_2024_dec_20.pdf
+btech/Year 1/common/engineering chemistry/end/tch101_endsem_2025_nov.pdf
+btech/Year 1/common/engineering chemistry/end/tch201_endsem_2022_jul.pdf
+btech/Year 1/common/engineering chemistry/end/tch201_endsem_2023_jun_30.pdf
+btech/Year 1/common/engineering chemistry/end/tch201_endsem_2024.pdf
+btech/Year 1/common/engineering chemistry/end/tch201_endsem_2025_jun.pdf
+btech/Year 1/common/engineering chemistry/end/tch201_endsem_back_2022.pdf
+btech/Year 1/common/engineering chemistry/mid/OLD/tch101_midsem_2016.pdf
+btech/Year 1/common/engineering chemistry/mid/OLD/tch101_midsem_2017.pdf
+btech/Year 1/common/engineering chemistry/mid/OLD/tch101_midsem_2018.pdf
+btech/Year 1/common/engineering chemistry/mid/OLD/tch101_midsem_2019.pdf
+btech/Year 1/common/engineering chemistry/mid/OLD/tch201_midsem_2017.pdf
+btech/Year 1/common/engineering chemistry/mid/OLD/tch201_midsem_2018.pdf
+btech/Year 1/common/engineering chemistry/mid/OLD/tch201_midsem_2019.pdf
+btech/Year 1/common/engineering chemistry/mid/tch101_midsem_2021.pdf
+btech/Year 1/common/engineering chemistry/mid/tch101_midsem_2022_nov.pdf
+btech/Year 1/common/engineering chemistry/mid/tch101_midsem_2023_jan.pdf
+btech/Year 1/common/engineering chemistry/mid/tch101_midsem_2023_oct.pdf
+btech/Year 1/common/engineering chemistry/mid/tch101_midsem_2024_oct.pdf
+btech/Year 1/common/engineering chemistry/mid/tch101_midsem_2025_nov.pdf
+btech/Year 1/common/engineering chemistry/mid/tch101_midsem_2025_sep.pdf
+btech/Year 1/common/engineering chemistry/mid/tch201_midsem_2022.pdf
+btech/Year 1/common/engineering chemistry/mid/tch201_midsem_2023_apr_24.pdf
+btech/Year 1/common/engineering chemistry/mid/tch201_midsem_2024_apr.pdf
+btech/Year 1/common/engineering chemistry/mid/tch201_midsem_2025_mar.pdf
+btech/Year 1/common/engineering chemistry/mid/tch201_midsem_2026_mar.pdf
+btech/Year 1/common/engineering physics/end/OLD/tph101_endsem_2016.pdf
+btech/Year 1/common/engineering physics/end/OLD/tph101_endsem_2017.pdf
+btech/Year 1/common/engineering physics/end/OLD/tph101_endsem_2019.pdf
+btech/Year 1/common/engineering physics/end/OLD/tph101_endsem_back_2018.pdf
+btech/Year 1/common/engineering physics/end/OLD/tph102_endsem_2018.pdf
+btech/Year 1/common/engineering physics/end/OLD/tph201_endsem_2017.pdf
+btech/Year 1/common/engineering physics/end/OLD/tph201_endsem_2018.pdf
+btech/Year 1/common/engineering physics/end/OLD/tph201_endsem_2019.pdf
+btech/Year 1/common/engineering physics/end/OLD/tph202_endsem_2019.pdf
+btech/Year 1/common/engineering physics/end/tph101_endsem_2023_dec.pdf
+btech/Year 1/common/engineering physics/end/tph101_endsem_2023_jan.pdf
+btech/Year 1/common/engineering physics/end/tph101_endsem_2024_dec.pdf
+btech/Year 1/common/engineering physics/end/tph101_endsem_2025_dec.pdf
+btech/Year 1/common/engineering physics/end/tph101_endsem_back_2024_dec.pdf
+btech/Year 1/common/engineering physics/end/tph101_endsem_back_2025_jun_30.pdf
+btech/Year 1/common/engineering physics/end/tph201_endsem_2022_jul.pdf
+btech/Year 1/common/engineering physics/end/tph201_endsem_2023_jun.pdf
+btech/Year 1/common/engineering physics/end/tph201_endsem_2024_jun.pdf
+btech/Year 1/common/engineering physics/end/tph201_endsem_2025_jun.pdf
+btech/Year 1/common/engineering physics/mid/OLD/tph101_midsem_2016.pdf
+btech/Year 1/common/engineering physics/mid/OLD/tph101_midsem_2017.pdf
+btech/Year 1/common/engineering physics/mid/OLD/tph101_midsem_2018.pdf
+btech/Year 1/common/engineering physics/mid/OLD/tph101_midsem_2019.pdf
+btech/Year 1/common/engineering physics/mid/OLD/tph201_midsem_2017.pdf
+btech/Year 1/common/engineering physics/mid/OLD/tph201_midsem_2018.pdf
+btech/Year 1/common/engineering physics/mid/tph101_midsem_2021.pdf
+btech/Year 1/common/engineering physics/mid/tph101_midsem_2022_nov.pdf
+btech/Year 1/common/engineering physics/mid/tph101_midsem_2023_jan.pdf
+btech/Year 1/common/engineering physics/mid/tph101_midsem_2023_oct.pdf
+btech/Year 1/common/engineering physics/mid/tph101_midsem_2024_oct.pdf
+btech/Year 1/common/engineering physics/mid/tph101_midsem_2025_nov.pdf
+btech/Year 1/common/engineering physics/mid/tph101_midsem_2025_sep.pdf
+btech/Year 1/common/engineering physics/mid/tph101_midsem_2026_sep.pdf
+btech/Year 1/common/engineering physics/mid/tph201_midsem_2022.pdf
+btech/Year 1/common/engineering physics/mid/tph201_midsem_2024_mar.pdf
+btech/Year 1/common/engineering physics/mid/tph201_midsem_2025_mar_25.pdf
+btech/Year 1/common/environmental science/end/OLD/tev101_endsem_2016.pdf
+btech/Year 1/common/environmental science/end/OLD/tev101_endsem_2017.pdf
+btech/Year 1/common/environmental science/end/OLD/tev101_endsem_2018.pdf
+btech/Year 1/common/environmental science/end/OLD/tev201_endsem_2017.pdf
+btech/Year 1/common/environmental science/end/tev101_endsem_2023_dec.pdf
+btech/Year 1/common/environmental science/end/tev101_endsem_2023_jan.pdf
+btech/Year 1/common/environmental science/end/tev101_endsem_2024_dec.pdf
+btech/Year 1/common/environmental science/end/tev101_endsem_2025_dec.pdf
+btech/Year 1/common/environmental science/end/tev201_endsem_2022_jul.pdf
+btech/Year 1/common/environmental science/end/tev201_endsem_2023_jun_26.pdf
+btech/Year 1/common/environmental science/end/tev201_endsem_2024_jun.pdf
+btech/Year 1/common/environmental science/end/tev201_endsem_2025_jun_14.pdf
+btech/Year 1/common/environmental science/mid/OLD/tev101_midsem_2016.pdf
+btech/Year 1/common/environmental science/mid/OLD/tev101_midsem_2017.pdf
+btech/Year 1/common/environmental science/mid/OLD/tev101_midsem_2018.pdf
+btech/Year 1/common/environmental science/mid/OLD/tev101_midsem_2019.pdf
+btech/Year 1/common/environmental science/mid/OLD/tev201_midsem_2017.pdf
+btech/Year 1/common/environmental science/mid/OLD/tev201_midsem_2018.pdf
+btech/Year 1/common/environmental science/mid/OLD/tev201_midsem_2019.pdf
+btech/Year 1/common/environmental science/mid/tev101_midsem_2021.pdf
+btech/Year 1/common/environmental science/mid/tev101_midsem_2022.pdf
+btech/Year 1/common/environmental science/mid/tev101_midsem_2023_jan.pdf
+btech/Year 1/common/environmental science/mid/tev101_midsem_2023_oct.pdf
+btech/Year 1/common/environmental science/mid/tev201_midsem_2022.pdf
+btech/Year 1/common/environmental science/mid/tev201_midsem_2023_apr_20.pdf
+btech/Year 1/common/environmental science/mid/tev201_midsem_2024_apr.pdf
+btech/Year 1/common/environmental science/mid/tev201_midsem_2025_mar.pdf
+btech/Year 1/common/healthy living and fitness/OLD/thf101_201_endsem_2016.pdf
+btech/Year 1/common/healthy living and fitness/OLD/thf101_endsem_2017.pdf
+btech/Year 1/common/healthy living and fitness/OLD/thf101_endsem_2018.pdf
+btech/Year 1/common/healthy living and fitness/OLD/thf101_endsem_2019.pdf
+btech/Year 1/common/healthy living and fitness/OLD/thf201_endsem_2017.pdf
+btech/Year 1/common/healthy living and fitness/OLD/thf201_endsem_2018.pdf
+btech/Year 1/common/healthy living and fitness/end/thf101_endsem_2023.pdf
+btech/Year 1/common/healthy living and fitness/end/thf101_endsem_2024_dec.pdf
+btech/Year 1/common/healthy living and fitness/end/thf101_endsem_2025_dec.pdf
+btech/Year 1/common/healthy living and fitness/end/thf201_endsem_2022.pdf
+btech/Year 1/common/healthy living and fitness/end/thf201_endsem_2024_jun.pdf
+btech/Year 1/sem 1/OTHERS/calculus and linear algebra/tma102_endsem_2018.pdf
+btech/Year 1/sem 1/OTHERS/calculus and linear algebra/tma102_midsem_2018.pdf
+btech/Year 1/sem 1/computational thinking/end/tcs102_endsem_2025_dec.pdf
+btech/Year 1/sem 1/computational thinking/mid/tcs102_midsem_2025_nov.pdf
+btech/Year 1/sem 1/computational thinking/mid/tcs102_midsem_2025_sep_20.pdf
+btech/Year 1/sem 1/computational thinking/mid/tcs104_midsem_2026_sep.pdf
+btech/Year 1/sem 1/cs 1/end/OLD/tcs101_endsem_2016.pdf
+btech/Year 1/sem 1/cs 1/end/OLD/tcs101_endsem_2017.pdf
+btech/Year 1/sem 1/cs 1/end/OLD/tcs101_endsem_2018.pdf
+btech/Year 1/sem 1/cs 1/end/OLD/tcs101_endsem_back_2018.pdf
+btech/Year 1/sem 1/cs 1/end/tcs101_endsem_2023_dec.pdf
+btech/Year 1/sem 1/cs 1/end/tcs101_endsem_2023_jan.pdf
+btech/Year 1/sem 1/cs 1/end/tcs101_endsem_2024_dec_18.pdf
+btech/Year 1/sem 1/cs 1/end/tcs101_endsem_2024_jan.pdf
+btech/Year 1/sem 1/cs 1/end/tcs101_endsem_2025_dec.pdf
+btech/Year 1/sem 1/cs 1/end/tcs101_endsem_back_2025_jul.pdf
+btech/Year 1/sem 1/cs 1/mid/OLD/tcs101_midsem_2016.pdf
+btech/Year 1/sem 1/cs 1/mid/OLD/tcs101_midsem_2017.pdf
+btech/Year 1/sem 1/cs 1/mid/OLD/tcs101_midsem_2018.pdf
+btech/Year 1/sem 1/cs 1/mid/OLD/tcs101_midsem_2019.pdf
+btech/Year 1/sem 1/cs 1/mid/tcs101_midsem_2021.pdf
+btech/Year 1/sem 1/cs 1/mid/tcs101_midsem_2022_nov.pdf
+btech/Year 1/sem 1/cs 1/mid/tcs101_midsem_2023_jan.pdf
+btech/Year 1/sem 1/cs 1/mid/tcs101_midsem_2023_oct.pdf
+btech/Year 1/sem 1/cs 1/mid/tcs101_midsem_2024_oct.pdf
+btech/Year 1/sem 1/cs 1/mid/tcs101_midsem_2025_nov.pdf
+btech/Year 1/sem 1/cs 1/mid/tcs101_midsem_2025_sep.pdf
+btech/Year 1/sem 1/cs 1/mid/tcs101_midsem_2026_sep.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/OLD/tma101_endsem_2016.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/OLD/tma101_endsem_2017.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/OLD/tma101_endsem_2018.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/OLD/tma101_endsem_2019_feb_31.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/OLD/tma101_endsem_2019_nov_28.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/OLD/tma101_endsem_back_2017.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/tma101_endsem_2023_dec.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/tma101_endsem_2023_jan.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/tma101_endsem_2024_dec_26.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/tma101_endsem_2025_dec_16.pdf
+btech/Year 1/sem 1/engineering mathematics 1/end/tma101_endsem_back_2023.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/OLD/tma101_midsem_2016.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/OLD/tma101_midsem_2017.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/OLD/tma101_midsem_2018.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/OLD/tma101_midsem_2019.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/OLD/tma101_midsem_back_2018.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/tma101_midsem_2021.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/tma101_midsem_2022_nov.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/tma101_midsem_2023_jan.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/tma101_midsem_2023_oct.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/tma101_midsem_2024_oct.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/tma101_midsem_2025_nov.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/tma101_midsem_2025_sep_18.pdf
+btech/Year 1/sem 1/engineering mathematics 1/mid/tma101_midsem_2026_sep.pdf
+btech/Year 1/sem 1/mathematics for ai 1/end/tma102_endsem_2025_dec.pdf
+btech/Year 1/sem 1/mathematics for ai 1/mid/tma102_midsem_2025_nov.pdf
+btech/Year 1/sem 1/mathematics for ai 1/mid/tma102_midsem_2025_sep.pdf
+btech/Year 1/sem 1/mathematics for ai 1/mid/tma102_midsem_2026_sep.pdf
+btech/Year 1/sem 1/professional communication/end/OLD/thu101_endsem_2016.pdf
+btech/Year 1/sem 1/professional communication/end/OLD/thu101_endsem_2017.pdf
+btech/Year 1/sem 1/professional communication/end/OLD/thu101_endsem_2018.pdf
+btech/Year 1/sem 1/professional communication/end/OLD/thu101_endsem_2019.pdf
+btech/Year 1/sem 1/professional communication/end/thu101_endsem_2023_dec.pdf
+btech/Year 1/sem 1/professional communication/end/thu101_endsem_2023_jan.pdf
+btech/Year 1/sem 1/professional communication/end/thu101_endsem_2024_dec_16.pdf
+btech/Year 1/sem 1/professional communication/end/thu101_endsem_2025_dec.pdf
+btech/Year 1/sem 1/professional communication/mid/OLD/thu101_midsem_2016.pdf
+btech/Year 1/sem 1/professional communication/mid/OLD/thu101_midsem_2017.pdf
+btech/Year 1/sem 1/professional communication/mid/OLD/thu101_midsem_2018.pdf
+btech/Year 1/sem 1/professional communication/mid/OLD/thu101_midsem_2019.pdf
+btech/Year 1/sem 1/professional communication/mid/thu101_midsem_2021.pdf
+btech/Year 1/sem 1/professional communication/mid/thu101_midsem_2022_setA.pdf
+btech/Year 1/sem 1/professional communication/mid/thu101_midsem_2022_setB.pdf
+btech/Year 1/sem 1/professional communication/mid/thu101_midsem_2023.pdf
+btech/Year 1/sem 1/professional communication/mid/thu101_midsem_2023_jan.pdf
+btech/Year 1/sem 1/professional communication/mid/thu101_midsem_2024_oct.pdf
+btech/Year 1/sem 1/professional communication/mid/thu101_midsem_2025_nov.pdf
+btech/Year 1/sem 1/professional communication/mid/thu101_midsem_2025_sep.pdf
+btech/Year 1/sem 1/professional communication/mid/thu101_midsem_2026_sep.pdf
+btech/Year 1/sem 2/OTHERS/probability and differential equation/tma202_endsem_2019.pdf
+btech/Year 1/sem 2/OTHERS/probability and differential equation/tma202_midsem_2019.pdf
+btech/Year 1/sem 2/advanced professional communication/end/OLD/thu201_endsem_2017.pdf
+btech/Year 1/sem 2/advanced professional communication/end/OLD/thu201_endsem_2017_1.pdf
+btech/Year 1/sem 2/advanced professional communication/end/OLD/thu201_endsem_2018.pdf
+btech/Year 1/sem 2/advanced professional communication/end/OLD/thu201_endsem_2019.pdf
+btech/Year 1/sem 2/advanced professional communication/end/thu201_endsem_2022_jul.pdf
+btech/Year 1/sem 2/advanced professional communication/end/thu201_endsem_2023_jun_21.pdf
+btech/Year 1/sem 2/advanced professional communication/end/thu201_endsem_2024.pdf
+btech/Year 1/sem 2/advanced professional communication/end/thu201_endsem_2025_jun.pdf
+btech/Year 1/sem 2/advanced professional communication/end/thu201_endsem_2026_may_19.pdf
+btech/Year 1/sem 2/advanced professional communication/mid/OLD/thu201_midsem_2017.pdf
+btech/Year 1/sem 2/advanced professional communication/mid/OLD/thu201_midsem_2018.pdf
+btech/Year 1/sem 2/advanced professional communication/mid/OLD/thu201_midsem_2019.pdf
+btech/Year 1/sem 2/advanced professional communication/mid/thu201_midsem_2021.pdf
+btech/Year 1/sem 2/advanced professional communication/mid/thu201_midsem_2022.pdf
+btech/Year 1/sem 2/advanced professional communication/mid/thu201_midsem_2023_apr_18.pdf
+btech/Year 1/sem 2/advanced professional communication/mid/thu201_midsem_2024_apr.pdf
+btech/Year 1/sem 2/advanced professional communication/mid/thu201_midsem_2025_mar.pdf
+btech/Year 1/sem 2/advanced professional communication/mid/thu201_midsem_2026_feb.pdf
+btech/Year 1/sem 2/cs 2/end/OLD/tcs201_endsem_2017.pdf
+btech/Year 1/sem 2/cs 2/end/OLD/tcs201_endsem_2018.pdf
+btech/Year 1/sem 2/cs 2/end/OLD/tcs201_endsem_back_2019_jan_01.pdf
+btech/Year 1/sem 2/cs 2/end/OLD/tcs201_endsem_back_2019_jan_12.pdf
+btech/Year 1/sem 2/cs 2/end/tcs201_endsem_2022_jul.pdf
+btech/Year 1/sem 2/cs 2/end/tcs201_endsem_2023_jun_23.pdf
+btech/Year 1/sem 2/cs 2/end/tcs201_endsem_2024_jun.pdf
+btech/Year 1/sem 2/cs 2/end/tcs201_endsem_2025_jun.pdf
+btech/Year 1/sem 2/cs 2/end/tcs201_endsem_2026_may_16.pdf
+btech/Year 1/sem 2/cs 2/end/tcs201_endsem_back_2022_dec.pdf
+btech/Year 1/sem 2/cs 2/end/tcs201_endsem_back_2024.pdf
+btech/Year 1/sem 2/cs 2/end/tcs201_endsem_back_2025.pdf
+btech/Year 1/sem 2/cs 2/mid/OLD/tcs201_midsem_2017.pdf
+btech/Year 1/sem 2/cs 2/mid/OLD/tcs201_midsem_2018.pdf
+btech/Year 1/sem 2/cs 2/mid/tcs201_midsem_2022.pdf
+btech/Year 1/sem 2/cs 2/mid/tcs201_midsem_2023_apr_19.pdf
+btech/Year 1/sem 2/cs 2/mid/tcs201_midsem_2024_apr.pdf
+btech/Year 1/sem 2/cs 2/mid/tcs201_midsem_2025_mar.pdf
+btech/Year 1/sem 2/cs 2/mid/tcs201_midsem_2026_mar.pdf
+btech/Year 1/sem 2/cs 2/mid/tcs202_midsem_2026_mar.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/OLD/tma201_endsem_2017.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/OLD/tma201_endsem_2018.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/OLD/tma201_endsem_2019_jan_10.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/OLD/tma201_endsem_2019_jan_28.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/OLD/tma201_endsem_2019_may_22.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/OLD/tma201_endsem_back_2017.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_2022_jul.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_2023_jun_19.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_2024.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_2025_jun.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_2026_may_14.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_back_2022.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_back_2024.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_back_2024_dec.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_back_2025_jan_15.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_back_2025_jun_2.pdf
+btech/Year 1/sem 2/engineering mathematics 2/end/tma201_endsem_back_2025_jun_8.pdf
+btech/Year 1/sem 2/engineering mathematics 2/mid/OLD/tma201_midsem_2017.pdf
+btech/Year 1/sem 2/engineering mathematics 2/mid/OLD/tma201_midsem_2018.pdf
+btech/Year 1/sem 2/engineering mathematics 2/mid/tma201_midsem_2021.pdf
+btech/Year 1/sem 2/engineering mathematics 2/mid/tma201_midsem_2022.pdf
+btech/Year 1/sem 2/engineering mathematics 2/mid/tma201_midsem_2023_apr_17.pdf
+btech/Year 1/sem 2/engineering mathematics 2/mid/tma201_midsem_2024_apr.pdf
+btech/Year 1/sem 2/engineering mathematics 2/mid/tma201_midsem_2025_mar_24.pdf
+btech/Year 1/sem 2/engineering mathematics 2/mid/tma201_midsem_2026_mar.pdf
+btech/Year 1/sem 2/fundamentals of ai and ml/end/tcs203_endsem_2026_may.pdf
+btech/Year 1/sem 2/fundamentals of ai and ml/end/tcs364_endsem_2024_dec_31.pdf
+btech/Year 1/sem 2/fundamentals of ai and ml/end/tcs364_endsem_2025_dec.pdf
+btech/Year 1/sem 2/fundamentals of ai and ml/mid/tcs203_midsem_2026_mar.pdf
+btech/Year 1/sem 2/fundamentals of ai and ml/mid/tcs364_midsem_2024_oct.pdf
+btech/Year 1/sem 2/fundamentals of ai and ml/mid/tcs364_midsem_2025_nov.pdf
+btech/Year 1/sem 2/fundamentals of ai and ml/mid/tcs364_midsem_2025_sep_24.pdf
+btech/Year 1/sem 2/mathematics for ai 2/OTHERS/mathematical foundation for ai/tcs343_endsem_2023_dec.pdf
+btech/Year 1/sem 2/mathematics for ai 2/OTHERS/mathematical foundation for ai/tcs343_midsem_2023_oct.pdf
+btech/Year 1/sem 2/mathematics for ai 2/mid/tma203_midsem_2026_mar.pdf
+diploma engineering/Year 1/sem 1/applied chemistry 1/dtch103_endsem_2025_nov.pdf
+diploma engineering/Year 1/sem 1/applied chemistry 1/dtch103_midsem_2025_sep.pdf
+diploma engineering/Year 1/sem 1/applied mathematics 1/dtma101_endsem_2025_nov.pdf
+diploma engineering/Year 1/sem 1/applied mathematics 1/dtma101_midsem_2025_sep.pdf
+diploma engineering/Year 1/sem 1/applied physics 1/dtph102_endsem_2025_nov.pdf
+diploma engineering/Year 1/sem 1/applied physics 1/dtph102_midsem_2025_nov.pdf
+diploma engineering/Year 1/sem 1/applied physics 1/dtph102_midsem_2025_sep.pdf
+diploma engineering/Year 1/sem 1/english and communication skills/dten105_endsem_2025_nov.pdf
+diploma engineering/Year 1/sem 1/english and communication skills/dten105_midsem_2025_sep.pdf
+diploma engineering/Year 1/sem 1/fundamental of it/dtit104_endsem_2025_nov.pdf
+diploma engineering/Year 1/sem 1/fundamental of it/dtit104_midsem_2025_nov.pdf
+diploma engineering/Year 1/sem 1/fundamental of it/dtit104_midsem_2025_sep.pdf
+diploma engineering/Year 1/sem 2/applied chemistry 2/dtch302_midsem_2025_mar.pdf
+diploma engineering/Year 1/sem 2/applied mathematics 2/dtma201_endsem_2025_jun.pdf
+diploma engineering/Year 1/sem 2/applied mathematics 2/dtma201_midsem_2025_mar.pdf
+diploma engineering/Year 1/sem 2/applied physics 2/dtph202_endsem_2025_jun.pdf
+diploma engineering/Year 1/sem 2/applied physics 2/dtph202_midsem_2025_mar.pdf
+diploma engineering/Year 1/sem 2/english and communication skills 2/dten205_endsem_2025_jun.pdf
+diploma engineering/Year 1/sem 2/english and communication skills 2/dten205_midsem_2025_mar.pdf
+diploma engineering/Year 1/sem 2/fundamental of information technology 2/dtit204_endsem_2025_jun.pdf
+diploma engineering/Year 1/sem 2/fundamental of information technology 2/dtit204_midsem_2025_mar.pdf
+diploma engineering/ce/sem 3/building construction/dtcs302_endsem_2025_nov.pdf
+diploma engineering/ce/sem 3/building construction/dtcs302_midsem_2025_sep.pdf
+diploma engineering/ce/sem 3/building drwaing/dtce303_endsem_2025_nov.pdf
+diploma engineering/ce/sem 3/building drwaing/dtce303_midsem_2025_sep.pdf
+diploma engineering/ce/sem 3/concrete technology/dtce304_midsem_2025_sep.pdf
+diploma engineering/ce/sem 3/concrete technology/dtcs304_endsem_2025_nov.pdf
+diploma engineering/ce/sem 3/surveying/dtce301_midsem_2025_sep.pdf
+diploma engineering/cs/sem 3/applied mathematics/dtma301_endsem_2025_nov.pdf
+diploma engineering/cs/sem 3/applied mathematics/dtma301_midsem_2025_nov.pdf
+diploma engineering/cs/sem 3/applied mathematics/dtma301_midsem_2025_sep.pdf
+diploma engineering/cs/sem 3/digital logic/dtcs302_endsem_2025_nov.pdf
+diploma engineering/cs/sem 3/digital logic/dtcs302_midsem_2025_sep.pdf
+diploma engineering/cs/sem 3/object oriented programming/dtcs301_endsem_2025_nov.pdf
+diploma engineering/cs/sem 3/object oriented programming/dtcs301_midsem_2023.pdf
+diploma engineering/cs/sem 3/object oriented programming/dtcs301_midsem_2025_sep.pdf
+diploma engineering/cs/sem 3/rdbms/dtcs303_midsem_2025_sep.pdf
+diploma engineering/cs/sem 3/software engineering/dtcs304_endsem_2025_nov.pdf
+diploma engineering/cs/sem 3/software engineering/dtcs304_midsem_2025_sep.pdf
+diploma engineering/cs/sem 4/computer architecture and maintenance/dtcs401_endsem_2025_jun.pdf
+diploma engineering/cs/sem 4/computer architecture and maintenance/dtcs401_midsem_2025_mar.pdf
+diploma engineering/cs/sem 4/computer networks/dtcs403_endsem_2025_jun.pdf
+diploma engineering/cs/sem 4/computer networks/dtcs403_midsem_2025_mar.pdf
+diploma engineering/cs/sem 4/data structures/dtcs404_midsem_2025_mar.pdf
+diploma engineering/cs/sem 4/management informtaion system/dtcs405_endsem_2025_jun.pdf
+diploma engineering/cs/sem 4/management informtaion system/dtcs405_midsem_2025_mar.pdf
+diploma engineering/cs/sem 4/python programming/dtcs402_endsem_2025_jun.pdf
+diploma engineering/cs/sem 4/python programming/dtcs402_midsem_2025_mar.pdf
+diploma engineering/cs/sem 5/java programming/dtcs505_endsem_2025_nov.pdf
+diploma engineering/cs/sem 5/java programming/dtcs505_midsem_2025_sep.pdf
+diploma engineering/cs/sem 5/microprocessor and programming/dtcs501_endsem_2025_nov.pdf
+diploma engineering/cs/sem 5/microprocessor and programming/dtcs501_midsem_2025_sep.pdf
+diploma engineering/cs/sem 5/multimedia and animation techniques/dtcs502_endsem_2025_nov.pdf
+diploma engineering/cs/sem 5/multimedia and animation techniques/dtcs502_midsem_2025_sep.pdf
+diploma engineering/cs/sem 5/network management and adminstration/dtcs503_endsem_2025_nov.pdf
+diploma engineering/cs/sem 5/network management and adminstration/dtcs503_midsem_2025_sep.pdf
+diploma engineering/cs/sem 5/operating system/dtcs504_endsem_2025_nov.pdf
+diploma engineering/cs/sem 5/operating system/dtcs504_midsem_2025_sep.pdf
+diploma engineering/cs/sem 6/computer graphics/dtcs606_endsem_2025_jun.pdf
+diploma engineering/cs/sem 6/computer graphics/dtcs606_midsem_2025_mar.pdf
+diploma engineering/cs/sem 6/entrepreneurship/dtcs601_midsem_2025_mar.pdf
+diploma engineering/cs/sem 6/insformation security/dtcs603_midsem_2025_mar.pdf
+diploma engineering/cs/sem 6/web technology/dtcs602_endsem_2025_jun.pdf
+diploma engineering/cs/sem 6/web technology/dtcs602_midsem_2025_mar.pdf
+mba/sem 1/accounting for managers/mb104_endsem_2023_jan.pdf
+mba/sem 1/accounting for managers/mb104_midsem_2022_nov.pdf
+mba/sem 1/accounting for managers/mb104_midsem_2023_jan.pdf
+mba/sem 1/business analytics/mba107_endsem_2025_nov.pdf
+mba/sem 1/business communication/mb107_endsem_2023_jan.pdf
+mba/sem 1/business communication/mb107_midsem_2021.pdf
+mba/sem 1/business communication/mb107_midsem_2022_nov.pdf
+mba/sem 1/business communication/mb107_midsem_2023_jan.pdf
+mba/sem 1/business environment/mb106_midsem_2021.pdf
+mba/sem 1/business environment/mb106_midsem_2022_nov.pdf
+mba/sem 1/business environment/mb106_midsem_2023_feb.pdf
+mba/sem 1/business environment/mba102_endsem_2025_nov.pdf
+mba/sem 1/business statistics and analytics for decision making/mb104_midsem_2021.pdf
+mba/sem 1/career skills/mb108_midsem_2021.pdf
+mba/sem 1/career skills/mb109_endsem_2023_jan.pdf
+mba/sem 1/career skills/mb109_midsem_2022_nov_setA.pdf
+mba/sem 1/career skills/mb109_midsem_2022_nov_setB.pdf
+mba/sem 1/data driven decision making/mb105_endsem_2023_jan.pdf
+mba/sem 1/data driven decision making/mb105_midsem_2022_nov.pdf
+mba/sem 1/data driven decision making/mb105_midsem_2023_jan.pdf
+mba/sem 1/financial statement analysis and repoting/mb102_midsem_2021.pdf
+mba/sem 1/financial statement analysis and repoting/mba104_endsem_2025_nov.pdf
+mba/sem 1/human resource management/mb103_endsem_2023_jan.pdf
+mba/sem 1/human resource management/mb103_midsem_2022_nov.pdf
+mba/sem 1/human resource management/mb103_midsem_2023_jan.pdf
+mba/sem 1/legal aspects of business/mb105_midsem_2021.pdf
+mba/sem 1/management concepts and organizational behaviour/mba101_endsem_2025_nov.pdf
+mba/sem 1/managerial economics/mb103_midsem_2021.pdf
+mba/sem 1/managerial economics/mb108_endsem_2023_jan.pdf
+mba/sem 1/managerial economics/mb108_midsem_2022_nov.pdf
+mba/sem 1/managerial economics/mb108_midsem_2023_jan.pdf
+mba/sem 1/managerial economics/mba103_endsem_2025_nov.pdf
+mba/sem 1/marketing management/mb102_midsem_2022_nov.pdf
+mba/sem 1/marketing management/mb102_midsem_2023_jan.pdf
+mba/sem 1/marketing management/mba102_endsem_2023_jan.pdf
+mba/sem 1/marketing management/mba105_endsem_2025_nov.pdf
+mba/sem 1/orgazinational design and behaviour/mb101_endsem_2023_jan.pdf
+mba/sem 1/orgazinational design and behaviour/mb101_midsem_2021.pdf
+mba/sem 1/orgazinational design and behaviour/mb101_midsem_2022_nov.pdf
+mba/sem 1/orgazinational design and behaviour/mb101_midsem_2023_jan.pdf
+mba/sem 1/professional communication/mba106_endsem_2025_dec.pdf
+mba/sem 1/professional communication/mba106_endsem_2025_nov.pdf
+mba/sem 2/business analytics and research methods/mba204_endsem_2025_may.pdf
+mba/sem 2/business analytics and research methods/mba204_midsem_2025_mar.pdf
+mba/sem 2/business analytics/mba206_endsem_2026_feb.pdf
+mba/sem 2/business research method/mb201_midsem_2023_apr.pdf
+mba/sem 2/career skills/mb208_endsem_2022.pdf
+mba/sem 2/career skills/mb208_midsem_2022.pdf
+mba/sem 2/career skills/mb209_endsem_2023_jun_setA.pdf
+mba/sem 2/career skills/mb209_endsem_2023_jun_setB.pdf
+mba/sem 2/career skills/mb209_midsem_2023_apr_setA.pdf
+mba/sem 2/career skills/mb209_midsem_2023_apr_setB.pdf
+mba/sem 2/compensation and reward management/mb202_H2_endsem_2023_jun.pdf
+mba/sem 2/compensation and reward management/mb202_H2_midsem_2023_apr.pdf
+mba/sem 2/consumer behaviour and insights/mb202_M2_endsem_2023_jun.pdf
+mba/sem 2/consumer behaviour and insights/mb202_M2_midsem_2023_apr.pdf
+mba/sem 2/corporate finance/mb204_endsem_2022.pdf
+mba/sem 2/corporate finance/mb204_midsem_2022.pdf
+mba/sem 2/corporate tax planning/mb203_F3_endsem_2023_jun.pdf
+mba/sem 2/corporate tax planning/mb203_F3_midsem_2023_apr.pdf
+mba/sem 2/cross cultural management/mb203_H3_endsem_2023_jun.pdf
+mba/sem 2/cross cultural management/mb203_H3_midsem_2023_apr.pdf
+mba/sem 2/data mining/mb203_BA3_endsem_2023_jun.pdf
+mba/sem 2/data mining/mb203_BA3_midsem_2023_apr.pdf
+mba/sem 2/entrepreneureship/mb206_endsem_2022.pdf
+mba/sem 2/entrepreneureship/mb206_midsem_2022.pdf
+mba/sem 2/financial and tax planning/mba205_FN1_endsem_2025_may.pdf
+mba/sem 2/financial institutions and markets/mb202_F2_endsem_2023_jun.pdf
+mba/sem 2/financial institutions and markets/mb202_F2_midsem_2023_apr.pdf
+mba/sem 2/financial management/mb202_endsem_2023_jun.pdf
+mba/sem 2/financial management/mb202_midsem_2023_apr.pdf
+mba/sem 2/financial management/mba202_endsem_2025_may.pdf
+mba/sem 2/financial management/mba202_midsem_2025_mar.pdf
+mba/sem 2/financial management/mba203_endsem_2026_feb.pdf
+mba/sem 2/fundamentals of business analytics/mba205_BA1_endsem_2025_may.pdf
+mba/sem 2/human resource management/mb205_endsem_2022.pdf
+mba/sem 2/human resource management/mb205_midsem_2022.pdf
+mba/sem 2/human resource management/mba201_endsem_2025_may.pdf
+mba/sem 2/human resource management/mba201_endsem_2026_feb.pdf
+mba/sem 2/human resource management/mba201_midsem_2025_mar.pdf
+mba/sem 2/indian ethos and business ethics/mb201_endsem_2022.pdf
+mba/sem 2/indian ethos and business ethics/mb201_midsem_2022.pdf
+mba/sem 2/industrial relation and labour laws/mb201_H1_endsem_2023_jun.pdf
+mba/sem 2/industrial relation and labour laws/mb201_H1_midsem_2023_apr.pdf
+mba/sem 2/integrated market communications/mb203_M2_midsem_2023_apr.pdf
+mba/sem 2/integrated market communications/mb203_M3_endsem_2023_jun.pdf
+mba/sem 2/international business/mba204_endsem_2026_feb.pdf
+mba/sem 2/marketing management/mb203_endsem_2022.pdf
+mba/sem 2/marketing management/mb203_midsem_2022.pdf
+mba/sem 2/operations research/mb201_SC1_endsem_2023_jun.pdf
+mba/sem 2/operations research/mb201_SC1_midsem_2023_apr.pdf
+mba/sem 2/orgazinational behaviour/mb201_endsem_2023_jun.pdf
+mba/sem 2/quantitative techniques/mb202_endsem_2022.pdf
+mba/sem 2/quantitative techniques/mb202_midsem_2022.pdf
+mba/sem 2/research methodology/mb207_endsem_2022.pdf
+mba/sem 2/research methodology/mb207_midsem_2022.pdf
+mba/sem 2/retail and e commerce management/mba205_endsem_2026_feb.pdf
+mba/sem 2/sales force and channel management/mb201_M1_endsem_2023_jun.pdf
+mba/sem 2/sales force and channel management/mb201_M1_midsem_2023_apr.pdf
+mba/sem 2/security analysis and portfolio management/mb201_F1_endsem_2023_jun.pdf
+mba/sem 2/security analysis and portfolio management/mb201_F1_midsem_2023_apr.pdf
+mba/sem 2/services management/mba205_endsem_2025_may.pdf
+mba/sem 2/supply chain management/mb203_SC3_endsem_2023_jun.pdf
+mba/sem 2/supply chain management/mb203_SC3_midsem_2023_apr.pdf
+mba/sem 2/supply chain management/mba202_endsem_2026_feb.pdf
+mba/sem 2/supply chain management/mba203_endsem_2025_may.pdf
+mba/sem 2/supply chain management/mba203_midsem_2025_mar.pdf
+mba/sem 2/warehousing and inventory management/mb202_SC2_endsem_2023_jun.pdf
+mba/sem 2/warehousing and inventory management/mb202_SC2_midsem_2023_apr.pdf
+mba/sem 3/business intelligence/mb202_BA2_endsem_2023_jun.pdf
+mba/sem 3/business intelligence/mb202_BA2_midsem_2023_apr.pdf
+mba/sem 3/business intelligence/mba303_BA3_endsem_2025_dec.pdf
+mba/sem 3/business intelligence/mba303_BA3_midsem_2025_sep.pdf
+mba/sem 3/compensation and benifits management/mb303_H2_endsem_2023_jan.pdf
+mba/sem 3/compensation and benifits management/mb303_H2_midsem_2023_jan.pdf
+mba/sem 3/consumer behaviour/mb302_M1_midsem_2023_jan.pdf
+mba/sem 3/consumer behaviour/mba303_MK3_endsem_2025_nov.pdf
+mba/sem 3/corporate strategy/mb301_endsem_2023_jan.pdf
+mba/sem 3/data mining/mb302_BA1_endsem_2023_jan.pdf
+mba/sem 3/data mining/mb302_BA1_midsem_2023_jan.pdf
+mba/sem 3/data science using r/mb303_BA2_endsem_2023_jan.pdf
+mba/sem 3/data science using r/mb303_BA2_midsem_2023_jan.pdf
+mba/sem 3/data science with python/mba303_BA1_endsem_2025_nov.pdf
+mba/sem 3/data visualization/mba303_BA2_endsem_2025_dec.pdf
+mba/sem 3/data visualization/mba303_BA2_midsem_2025_sep.pdf
+mba/sem 3/employee relations/mb302_H1_endsem_2023_jan.pdf
+mba/sem 3/employee relations/mb302_H1_midsem_2023_jan.pdf
+mba/sem 3/financial derivatives/mba303_FN2_endsem_2025_nov.pdf
+mba/sem 3/financial institution and services/mba303_FN5_endsem_2025_nov.pdf
+mba/sem 3/hr analytics/mba303_HR4_endsem_2025_nov.pdf
+mba/sem 3/integrated marketing communication/mb304_M3_endsem_2023_jan.pdf
+mba/sem 3/integrated marketing communication/mb304_M3_midsem_2023_jan.pdf
+mba/sem 3/integrated marketing communication/mba303_MK2_endsem_2025_nov.pdf
+mba/sem 3/investment analysis and portfolio management/mb302_F1_endsem_2023_jan.pdf
+mba/sem 3/investment analysis and portfolio management/mb302_F1_midsem_2023_jan.pdf
+mba/sem 3/logistics and supply chain management/mb302_LS1_midsem_2022.pdf
+mba/sem 3/managing banks and financial institutions/mb303_F2_endsem_2023_jan.pdf
+mba/sem 3/managing banks and financial institutions/mb303_F2_midsem_2023_jan.pdf
+mba/sem 3/organizational change and development/mba303_HR3_endsem_2025_nov.pdf
+mba/sem 3/organizational change and development/mba303_HR3_midsem_2025_sep.pdf
+mba/sem 3/performance management system/mb304_H3_endsem_2023_jan.pdf
+mba/sem 3/performance management system/mb304_H3_midsem_2023_jan.pdf
+mba/sem 3/retail logistics/mba303_SC2_endsem_2025_nov.pdf
+mba/sem 3/sales and distributed management/mb305_M4_endsem_2023_jan.pdf
+mba/sem 3/sales and distributed management/mb305_M4_midsem_2023_jan.pdf
+mba/sem 3/sales and distributed management/mba303_MK1_endsem_2025_dec.pdf
+mba/sem 3/sales and distributed management/mba303_MK1_midsem_2025_sep.pdf
+mba/sem 3/security analysis and portfolio management/mba303_FN1_endsem_2025_nov.pdf
+mba/sem 3/stratagic management/mba301_endsem_2025_nov.pdf
+mba/sem 3/stratagic supply chain management/mba303_SC3_endsem_2025_nov.pdf
+mba/sem 3/stratagic supply chain management/mba303_SC3_midsem_2025_sep.pdf
+mba/sem 3/training and development/mba303_HR1_endsem_2025_nov.pdf
+mba/sem 3/warehousing and inventory management/mb303_LS2_endsem_2023_jan.pdf
+mba/sem 3/warehousing and inventory management/mb303_LS2_midsem_2023_jan.pdf
+mba/sem 3/working capital management/mb304_F3_endsem_2023_jan.pdf
+mba/sem 3/working capital management/mb304_F3_midsem_2023_jan.pdf
+mba/sem 4/ai and ml for business management/mb401_BA_endsem_2025_may.pdf
+mba/sem 4/ai and ml for business management/mb401_BA_midsem_2025_mar.pdf
+mba/sem 4/corporate governance and ethics/mb401_endsem_2025_may.pdf
+mba/sem 4/corporate governance and ethics/mb401_midsem_2025_mar.pdf
+mba/sem 4/corporate governance and ethics/mb401_midsem_back_2025_may.pdf
+mba/sem 4/corporate taxation/mb404_F3_endsem_2022.pdf
+mba/sem 4/corporate taxation/mb404_F3_endsem_2023_may.pdf
+mba/sem 4/corporate taxation/mb404_F3_midsem_2023_may.pdf
+mba/sem 4/data science using r/mb201_BA1_endsem_2023_jun.pdf
+mba/sem 4/data science using r/mb201_BA1_midsem_2023_apr.pdf
+mba/sem 4/data science using r/mba404_BA1_midsem_2026_mar.pdf
+mba/sem 4/data science with python/mb404_BA3_endsem_2023_may.pdf
+mba/sem 4/data science with python/mb404_BA3_midsem_2023_may.pdf
+mba/sem 4/data visualization for manager/mb402_BA1_endsem_2023_may.pdf
+mba/sem 4/data visualization for manager/mb402_BA1_midsem_2023_may.pdf
+mba/sem 4/digital marketing/mb404_M3_endsem_2022_jun.pdf
+mba/sem 4/digital marketing/mb404_M3_midsem_2022.pdf
+mba/sem 4/entreprenurship and project management/mb402_endsem_2025_may.pdf
+mba/sem 4/entreprenurship and project management/mb402_midsem_2025_mar.pdf
+mba/sem 4/entreprenurship and project management/mb402_midsem_2025_may.pdf
+mba/sem 4/export and trade documentation/mb403_LS2_endsem_2023_may.pdf
+mba/sem 4/export and trade documentation/mb403_LS2_midsem_2023_may.pdf
+mba/sem 4/financial derivatives/mb403_F2_endsem_2023_may.pdf
+mba/sem 4/financial derivatives/mb403_F2_midsem_2022.pdf
+mba/sem 4/financial derivatives/mb403_F2_midsem_2023.pdf
+mba/sem 4/hr analytics/mb401_H_midsem_2025_mar.pdf
+mba/sem 4/hr analytics/mb401_H_midsem_2025_may.pdf
+mba/sem 4/international finance/mb402_F1_endsem_2022.pdf
+mba/sem 4/international finance/mb402_F1_endsem_2023_may.pdf
+mba/sem 4/international finance/mb402_F1_midsem_2022.pdf
+mba/sem 4/international finance/mb402_F1_midsem_2023_may.pdf
+mba/sem 4/international finance/mba404_FN3_midsem_2026_mar.pdf
+mba/sem 4/international marketing/mb402_M1_endsem_2022.pdf
+mba/sem 4/international marketing/mb402_M1_endsem_2023_may.pdf
+mba/sem 4/international marketing/mb402_M1_midsem_2022.pdf
+mba/sem 4/international marketing/mb402_M1_midsem_2023_may.pdf
+mba/sem 4/it application/mb402_LS1_endsem_2023_may.pdf
+mba/sem 4/it application/mb402_LS1_midsem_2023_may.pdf
+mba/sem 4/lean supply chain management/mb401_SC_endsem_2025_may.pdf
+mba/sem 4/lean supply chain management/mb401_SC_midsem_2025_mar.pdf
+mba/sem 4/manpower planning recruitment and selection/mb403_H3_midsem_2022.pdf
+mba/sem 4/manpower planning recruitment and selection/mb404_H3_endsem_2022.pdf
+mba/sem 4/manpower planning recruitment and selection/mb404_H3_endsem_2023_may.pdf
+mba/sem 4/manpower planning recruitment and selection/mb404_H3_midsem_2023_may.pdf
+mba/sem 4/orgazinational change and development/mb402_H1_endsem_2022.pdf
+mba/sem 4/orgazinational change and development/mb402_H1_endsem_2023_may.pdf
+mba/sem 4/orgazinational change and development/mb402_H1_midsem_2022.pdf
+mba/sem 4/orgazinational change and development/mb402_H1_midsem_2023.pdf
+mba/sem 4/product and brand management/mba404_MK1_midsem_2026_mar.pdf
+mba/sem 4/project management/mb401_endsem_2022_may.pdf
+mba/sem 4/project management/mb401_endsem_2023_may.pdf
+mba/sem 4/project management/mb401_midsem_2023_may.pdf
+mba/sem 4/project management/mba401_midsem_2026_mar.pdf
+mba/sem 4/retail management/mb403_M2_endsem_2022_jun.pdf
+mba/sem 4/retail management/mb403_M2_endsem_2023_may.pdf
+mba/sem 4/retail management/mb403_M2_midsem_2023_may.pdf
+mba/sem 4/rural marketing/mb401_M_endsem_2025_may.pdf
+mba/sem 4/rural marketing/mb401_M_midsem_2025_mar.pdf
+mba/sem 4/strategic hrm/mb403_H2_endsem_2022.pdf
+mba/sem 4/strategic hrm/mb403_H2_endsem_2022_may.pdf
+mba/sem 4/strategic hrm/mb403_H2_midsem_2022.pdf
+mba/sem 4/strategic hrm/mb403_H2_midsem_2023_may.pdf
+mba/sem 4/talent management/mba404_H3_midsem_2026_mar.pdf
+mba/sem 4/working capital management/mb401_midsem_2025_mar.pdf
+mca/sem 1/advance dbms/tmc201_midsem_2026_mar.pdf
+mca/sem 1/advance dbms/tmd104_endsem_2025_nov.pdf
+mca/sem 1/advance dbms/tmd104_midsem_2025_nov.pdf
+mca/sem 1/advance dbms/tmd104_midsem_2025_sep.pdf
+mca/sem 1/advance dbms/tmd104_midsem_2026_sep.pdf
+mca/sem 1/advance os/end/tmc103_endsem_2023_jan.pdf
+mca/sem 1/advance os/end/tmc104_endsem_2024_dec.pdf
+mca/sem 1/advance os/end/tmc104_tmd104_endsem_2025_dec.pdf
+mca/sem 1/advance os/mid/tmc103_midsem_2021.pdf
+mca/sem 1/advance os/mid/tmc103_midsem_2022_nov.pdf
+mca/sem 1/advance os/mid/tmc103_midsem_2023_jan.pdf
+mca/sem 1/advance os/mid/tmc104_midsem_2024_oct.pdf
+mca/sem 1/advance os/mid/tmc104_tmd104_midsem_2025_nov.pdf
+mca/sem 1/advance os/mid/tmc104_tmd104_midsem_2025_sep.pdf
+mca/sem 1/advance os/mid/tmc104_tmd104_midsem_2026_sep.pdf
+mca/sem 1/c/end/tmc101_endsem_2023_jan.pdf
+mca/sem 1/c/end/tmc103_tmd103_endsem_2024_dec.pdf
+mca/sem 1/c/end/tmc103_tmd103_endsem_2025_dec.pdf
+mca/sem 1/c/mid/tmc101_midsem_2021.pdf
+mca/sem 1/c/mid/tmc101_midsem_2023_jan.pdf
+mca/sem 1/c/mid/tmc103_midsem_2024_oct.pdf
+mca/sem 1/c/mid/tmc103_tmd103_midsem_2025_sep.pdf
+mca/sem 1/c/mid/tmc103_tmd103_midsem_2026_sep.pdf
+mca/sem 1/career skills/end/tmc107_endsem_2023_jan.pdf
+mca/sem 1/career skills/mid/tmc107_midsem_2021.pdf
+mca/sem 1/career skills/mid/tmc107_midsem_2022_nov_setA.pdf
+mca/sem 1/career skills/mid/tmc107_midsem_2022_nov_setB.pdf
+mca/sem 1/career skills/mid/tmc107_midsem_2023_jan.pdf
+mca/sem 1/cloud computing/end/tmc113_endsem_2024_dec.pdf
+mca/sem 1/cloud computing/mid/tmc113_midsem_2024_oct.pdf
+mca/sem 1/cloud computing/mid/tmc303_2_midsem_2023.pdf
+mca/sem 1/coa/end/tmc102_endsem_2023_jan.pdf
+mca/sem 1/coa/mid/tmc102_midsem_2021.pdf
+mca/sem 1/coa/mid/tmc102_midsem_2022_nov.pdf
+mca/sem 1/coa/mid/tmc102_midsem_2023_jan.pdf
+mca/sem 1/computer networks/end/tmc102_endsem_2024_dec.pdf
+mca/sem 1/computer networks/end/tmc102_endsem_2025_dec.pdf
+mca/sem 1/computer networks/end/tmc203_endsem_2022_jul.pdf
+mca/sem 1/computer networks/end/tmc203_endsem_2023_jun.pdf
+mca/sem 1/computer networks/mid/tmc102_midsem_2024_oct.pdf
+mca/sem 1/computer networks/mid/tmc102_midsem_2025_sep.pdf
+mca/sem 1/computer networks/mid/tmc102_midsem_2026_sep.pdf
+mca/sem 1/computer networks/mid/tmc203_midsem_2022.pdf
+mca/sem 1/computer networks/mid/tmc203_midsem_2023_apr.pdf
+mca/sem 1/computer networks/mid/tmd112_midsem_2025_sep.pdf
+mca/sem 1/discrete structures and combinatrics/mid/tmc104_midsem_2021.pdf
+mca/sem 1/discrete structures and combinatrics/mid/tmc104_midsem_2022_nov.pdf
+mca/sem 1/discrete structures and combinatrics/mid/tmc104_midsem_2023_jan.pdf
+mca/sem 1/discrete structures and combinatrics/mid/tmc105_3_midsem_2023_oct.pdf
+mca/sem 1/full stack development/end/tmc101_endsem_2024_dec.pdf
+mca/sem 1/full stack development/end/tmc101_tmd111_endsem_2025_dec.pdf
+mca/sem 1/full stack development/end/tmc106_endsem_2023_jan.pdf
+mca/sem 1/full stack development/end/tmc304_endsem_2023_dec.pdf
+mca/sem 1/full stack development/end/tmc305_endsem_2022_dec.pdf
+mca/sem 1/full stack development/mid/tmc101_midsem_2024_oct.pdf
+mca/sem 1/full stack development/mid/tmc101_midsem_2025_sep.pdf
+mca/sem 1/full stack development/mid/tmc101_tmd111_midsem_2025_sep.pdf
+mca/sem 1/full stack development/mid/tmc106_midsem_2021.pdf
+mca/sem 1/full stack development/mid/tmc106_midsem_2022_nov.pdf
+mca/sem 1/full stack development/mid/tmc106_midsem_2023_jan.pdf
+mca/sem 1/full stack development/mid/tmc304_midsem_2023_oct.pdf
+mca/sem 1/full stack development/mid/tmc305_midsem_2022.pdf
+mca/sem 1/full stack development/mid/tmc405_midsem_2021.pdf
+mca/sem 1/probablity and statistics/end/tmc111_endsem_2025_dec.pdf
+mca/sem 1/probablity and statistics/end/tmd101_endsem_2025_dec.pdf
+mca/sem 1/probablity and statistics/mid/tmc111_midsem_2024_oct.pdf
+mca/sem 1/probablity and statistics/mid/tmc111_midsem_2025_nov.pdf
+mca/sem 1/probablity and statistics/mid/tmc111_midsem_2025_sep_24.pdf
+mca/sem 1/probablity and statistics/mid/tmc111_tmd101_midsem_2025_sep.pdf
+mca/sem 1/probablity and statistics/mid/tmd101_midsem_2025_nov.pdf
+mca/sem 1/probablity and statistics/mid/tmd101_midsem_2025_sep.pdf
+mca/sem 1/probablity and statistics/mid/tmd101_midsem_2026_sep.pdf
+mca/sem 1/python programming/tmc118_tmd102_midsem_2026_sep.pdf
+mca/sem 1/python programming/tmd102_endsem_2025_dec.pdf
+mca/sem 1/python programming/tmd102_midsem_2025_sep.pdf
+mca/sem 2/ai/tmd201_midsem_2026_mar.pdf
+mca/sem 2/career skills/end/tmc205_endsem_2024_jun_setA.pdf
+mca/sem 2/career skills/end/tmc205_endsem_2024_jun_setB.pdf
+mca/sem 2/career skills/end/xmc201_endsem_2022_jul.pdf
+mca/sem 2/career skills/end/xmc201_endsem_2023_jun_setA.pdf
+mca/sem 2/career skills/end/xmc201_endsem_2023_jun_setB.pdf
+mca/sem 2/career skills/mid/tmc205_midsem_2024_mar_setA.pdf
+mca/sem 2/career skills/mid/tmc205_midsem_2024_mar_setB.pdf
+mca/sem 2/career skills/mid/xmc201_midsem_2022.pdf
+mca/sem 2/career skills/mid/xmc201_midsem_2023_apr_setA.pdf
+mca/sem 2/career skills/mid/xmc201_midsem_2023_apr_setB.pdf
+mca/sem 2/computer network/tmd205_midsem_2026_mar.pdf
+mca/sem 2/data warehousing and mining/end/tmc403_endsem_2022_may.pdf
+mca/sem 2/data warehousing and mining/mid/tmd202_midsem_2026_mar.pdf
+mca/sem 2/dbms/end/tmc201_endsem_2025_jun.pdf
+mca/sem 2/dbms/end/tmc204_endsem_2022_jul.pdf
+mca/sem 2/dbms/end/tmc204_endsem_2023_jun.pdf
+mca/sem 2/dbms/mid/tmc201_midsem_2025_mar.pdf
+mca/sem 2/dbms/mid/tmc204_midsem_2022.pdf
+mca/sem 2/dbms/mid/tmc204_midsem_2023_apr.pdf
+mca/sem 2/ds/end/tmc201_endsem_2022.pdf
+mca/sem 2/ds/end/tmc201_endsem_2023_jun.pdf
+mca/sem 2/ds/end/tmc201_endsem_2024_jun.pdf
+mca/sem 2/ds/end/tmc203_endsem_2024_jun.pdf
+mca/sem 2/ds/mid/tmc201_midsem_2022.pdf
+mca/sem 2/ds/mid/tmc201_midsem_2023_apr.pdf
+mca/sem 2/ds/mid/tmc201_midsem_2024_mar.pdf
+mca/sem 2/ds/mid/tmc203_midsem_2024_mar.pdf
+mca/sem 2/ds/mid/tmc401_midsem_2021.pdf
+mca/sem 2/iot/end/tmc205_endsem_2022_jul.pdf
+mca/sem 2/iot/mid/tmc205A_midsem_2021.pdf
+mca/sem 2/java/end/tmc202_endsem_2022_jul.pdf
+mca/sem 2/java/end/tmc202_endsem_2023_jun.pdf
+mca/sem 2/java/end/tmc202_endsem_2024_jun.pdf
+mca/sem 2/java/end/tmc202_endsem_2025_jun_5.pdf
+mca/sem 2/java/end/tmc203_endsem_2025_jun.pdf
+mca/sem 2/java/mid/tmc202_midsem_2022.pdf
+mca/sem 2/java/mid/tmc202_midsem_2023_apr.pdf
+mca/sem 2/java/mid/tmc202_midsem_2024_mar.pdf
+mca/sem 2/java/mid/tmc202_midsem_2025_mar.pdf
+mca/sem 2/machine learning 1/end/tmc205_endsem_2023_jun.pdf
+mca/sem 2/machine learning 1/end/tmc211_endsem_2025_jun.pdf
+mca/sem 2/machine learning 1/end/tmc302_endsem_2022_dec.pdf
+mca/sem 2/machine learning 1/mid/tmc205_midsem_2023_apr.pdf
+mca/sem 2/machine learning 1/mid/tmc211_midsem_2025_mar.pdf
+mca/sem 2/machine learning 1/mid/tmc211_midsem_2026_mar.pdf
+mca/sem 2/machine learning 1/mid/tmc302_midsem_2022.pdf
+mca/sem 2/machine learning 1/mid/tmc403_midsem_2021.pdf
+mca/sem 2/software engineering/end/tmc303_endsem_2025_dec.pdf
+mca/sem 2/software engineering/mid/tmc202_midsem_2026_mar.pdf
+mca/sem 2/software engineering/mid/tmc303_midsem_2025_sep.pdf
+mca/sem 3/ai and ml/tmc303_endsem_2024_dec.pdf
+mca/sem 3/ai and ml/tmc303_midsem_2024_oct.pdf
+mca/sem 3/career skills/xmc301_xmd301_midsem_2025_nov.pdf
+mca/sem 3/daa/end/tmc301_endsem_2022_dec.pdf
+mca/sem 3/daa/end/tmc301_endsem_2023_dec.pdf
+mca/sem 3/daa/end/tmc301_endsem_2024_dec.pdf
+mca/sem 3/daa/end/tmc301_tmd311_endsem_2025_dec.pdf
+mca/sem 3/daa/end/tmc501_endsem_2022.pdf
+mca/sem 3/daa/mid/tmc301_midsem_2022.pdf
+mca/sem 3/daa/mid/tmc301_midsem_2023_oct.pdf
+mca/sem 3/daa/mid/tmc301_midsem_2024_oct.pdf
+mca/sem 3/daa/mid/tmc301_tdm305_midsem_2026_sep.pdf
+mca/sem 3/daa/mid/tmc501_midsem_2021.pdf
+mca/sem 3/data analytics and visualization/end/tmc307_endsem_2022_dec.pdf
+mca/sem 3/data analytics and visualization/mid/tmc307_midsem_2022.pdf
+mca/sem 3/data analytics and visualization/mid/tmd301_midsem_2026_sep.pdf
+mca/sem 3/image processing and computer vision/end/tmc304_endsem_2022_dec.pdf
+mca/sem 3/image processing and computer vision/mid/tmc304_midsem_2022.pdf
+mca/sem 3/image processing and computer vision/mid/tmc404_midsem_2021.pdf
+mca/sem 3/machine learrning 2/tmc311_endsem_2025_dec.pdf
+mca/sem 3/machine learrning 2/tmc311_midsem_2026_sep.pdf
+mca/sem 3/mobile application development/end/tmc302_endsem_2024_dec.pdf
+mca/sem 3/mobile application development/end/tmc302_endsem_2025_dec.pdf
+mca/sem 3/mobile application development/end/tmc402_endsem_2022_may.pdf
+mca/sem 3/mobile application development/end/tmc502_endsem_2022.pdf
+mca/sem 3/mobile application development/mid/tmc302_midsem_2024_oct.pdf
+mca/sem 3/mobile application development/mid/tmc302_midsem_2025_sep.pdf
+mca/sem 3/mobile application development/mid/tmc302_midsem_2026_sep.pdf
+mca/sem 3/mobile application development/mid/tmc502_midsem_2021.pdf
+mca/sem 3/optimization techniques/tmc303_3_endsem_2023_dec.pdf
+mca/sem 3/optimization techniques/tmc303_3_midsem_2023_oct.pdf
+mca/sem 3/r/end/tmc105_endsem_2023_jan.pdf
+mca/sem 3/r/end/tmc401_endsem_2025_jun.pdf
+mca/sem 3/r/mid/tmc105_midsem_2021.pdf
+mca/sem 3/r/mid/tmc105_midsem_2022_nov.pdf
+mca/sem 3/r/mid/tmc105_midsem_2023_jan.pdf
+mca/sem 3/r/mid/tmc401_midsem_2025_jun.pdf
+mca/sem 3/r/mid/tmc401_midsem_2025_mar.pdf
+mca/sem 3/r/mid/tmc401_midsem_2026_mar.pdf
+mca/sem 3/r/mid/tmd303_midsem_2026_sep.pdf
+mca/sem 3/theory of computation and compiler construction/end/tmc302_endsem_2023_dec.pdf
+mca/sem 3/theory of computation and compiler construction/end/tmc303_endsem_2022_dec.pdf
+mca/sem 3/theory of computation and compiler construction/end/tmc304_endsem_2024_dec.pdf
+mca/sem 3/theory of computation and compiler construction/mid/tmc302_midsem_2023_oct.pdf
+mca/sem 3/theory of computation and compiler construction/mid/tmc303_midsem_2022.pdf
+mca/sem 3/theory of computation and compiler construction/mid/tmc304_midsem_2024_oct.pdf
+mca/sem 3/theory of computation and compiler construction/mid/tmc402_midsem_2021.pdf
+mca/sem 4/advanced software testing/tmc403_3_endsem_2024_jun.pdf
+mca/sem 4/advanced software testing/tmc403_3_midsem_2024_mar.pdf
+mca/sem 4/deep learning/end/tmc402_endsem_2023_may.pdf
+mca/sem 4/deep learning/mid/tmc402_midsem_2023_may.pdf
+mca/sem 4/enterprise architecture using c sharp/mid/tmc306_midsem_2022.pdf
+mca/sem 4/enterprise architecture using c sharp/mid/tmc402_4_endsem_2024_jun.pdf
+mca/sem 4/enterprise architecture using c sharp/mid/tmc402_4_midsem_2024_mar.pdf
+mca/sem 4/graphics and visual computing/end/tmc401_endsem_2022_may.pdf
+mca/sem 4/graphics and visual computing/end/tmc401_endsem_2023_may.pdf
+mca/sem 4/graphics and visual computing/end/tmc401_endsem_2024_jun.pdf
+mca/sem 4/graphics and visual computing/end/tmc401_endsem_back_2022.pdf
+mca/sem 4/graphics and visual computing/end/tmc403_2_endsem_2025_jun.pdf
+mca/sem 4/graphics and visual computing/mid/tmc401_midsem_2022_apr.pdf
+mca/sem 4/graphics and visual computing/mid/tmc401_midsem_2023_may.pdf
+mca/sem 4/graphics and visual computing/mid/tmc401_midsem_2024_mar.pdf
+mca/sem 4/graphics and visual computing/mid/tmc403_2_midsem_2025_mar.pdf
+mca/sem 4/graphics and visual computing/mid/tmc403_2_midsem_2025_may.pdf
+mca/sem 4/network security and cryptography/mid/tmc406_midsem_2021.pdf
+mca/sem 4/soft computing/end/tmc403_4_endsem_2023_may.pdf
+mca/sem 4/soft computing/mid/tmc403_4_midsem_2023_may.pdf
+mca/sem 4/software project management/end/tmc204_3_endsem_2024_jun.pdf
+mca/sem 4/software project management/end/tmc206_endsem_2022_jul.pdf
+mca/sem 4/software project management/end/tmc206_endsem_2023_jun.pdf
+mca/sem 4/software project management/mid/tmc204_3_midsem_2024_mar.pdf
+mca/sem 4/software project management/mid/tmc206_midsem_2021.pdf
+mca/sem 4/software project management/mid/tmc206_midsem_2023_apr.pdf
+mca/sem 4/software project management/mid/tmc414_midsem_2026_mar.pdf
+mtech/sem 1/applied cyber security/mcs132_midsem_2026_sep.pdf
+mtech/sem 1/applied cyber security/mcs232_endsem_2025_jun.pdf
+mtech/sem 1/applied cyber security/mcs232_midsem_2025_mar.pdf
+mtech/sem 1/applied data science/mcs131_midsem_2025_sep.pdf
+mtech/sem 1/artificial intelligence/mcs143_endsem_2025_dec.pdf
+mtech/sem 1/artificial intelligence/mcs143_midem_2026_sep.pdf
+mtech/sem 1/artificial intelligence/mcs143_midsem_2025_sep.pdf
+mtech/sem 1/big data analytics/mcs129_endsem_2025_dec.pdf
+mtech/sem 1/big data analytics/mcs129_midsem_2025_sep.pdf
+mtech/sem 1/cryptography and netowork security/mcs142_endsem_2025_dec.pdf
+mtech/sem 1/cryptography and netowork security/mcs142_midsem_2025_sep.pdf
+mtech/sem 1/data structures and algorithms/mcs141_endsem_2025_dec.pdf
+mtech/sem 1/data structures and algorithms/mcs141_midsem_2025_sep.pdf
+mtech/sem 1/data warehousing & data mining/mcs124_endsem_2025_dec.pdf
+mtech/sem 1/data warehousing & data mining/mcs124_midsem_2024_sep.pdf
+mtech/sem 1/data warehousing & data mining/mcs124_midsem_2026_sep.pdf
+mtech/sem 1/digital image processing/mccs144_midsem_2026_sep.pdf
+mtech/sem 1/internet of things/mcs134_endsem_2025_dec.pdf
+mtech/sem 1/internet of things/mcs134_midsem_2025_sep.pdf
+mtech/sem 2/advanced operating systems/mcs202_midsem_2026_mar.pdf
+mtech/sem 2/cyber security compliance/mcs272_midsem_2026_mar.pdf
+mtech/sem 2/data science and nlp/mcs251_endsem_2025_jun.pdf
+mtech/sem 2/data science and nlp/mcs251_midsem_2025_mar.pdf
+mtech/sem 2/deep learning/mcs201_midsem_2026_mar.pdf
+mtech/sem 2/introduction to research methodology/mrd201_midsem_2026_mar.pdf
+mtech/sem 2/reinforcement learning/mcs203_midsem_2026_mar.pdf
+mtech/sem 2/reinforcement learning/mcs253_endsem_2025_jun.pdf
+mtech/sem 2/reinforcement learning/mcs253_midsem_2025_mar.pdf
+mtech/sem 2/software design and architecture/mcs252_endsem_2025_jun.pdf
+mtech/sem 2/software design and architecture/mcs252_midsem_2025_mar.pdf
+mtech/sem 3/introduction to research methodology/mrd302_endsem_2025_dec.pdf
+mtech/sem 3/introduction to research methodology/mrd302_midsem_2025_sep.pdf
+mtech/sem 3/quantun computing/mcs373_endsem_2025_dec.pdf
+mtech/sem 3/quantun computing/mcs373_midsem_2025_sep.pdf
+mtech/sem 3/soft computing/mcs301_midem_2026_sep.pdf
+mtech/sem 3/soft computing/mcs401_endsem_2025_jun.pdf
+mtech/sem 3/soft computing/mcs401_midsem_2025_mar.pdf
+mtech/sem 4/full stack web development/mcs427_endsem_2025_jun.pdf
+mtech/sem 4/full stack web development/mcs427_midsem_2025_mar.pdf

@@ -1,0 +1,14 @@
+{
+	"name": "@pyqs/jobs",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check": "tsc -p ."
+	},
+	"dependencies": {
+		"@cantoo/pdf-lib": "^2.11.1",
+		"@pyqs/core": "workspace:*",
+		"pdfjs-dist": "catalog:"
+	}
+}
