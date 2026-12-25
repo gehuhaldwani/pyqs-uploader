@@ -1,0 +1,28 @@
+name: Delete old files
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "57 21 * * *"
+
+# Logs are public. Jobs print only ids and counts.
+permissions:
+  contents: read
+
+concurrency:
+  group: cleanup
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bun jobs/cleanup.ts
+        env:
+          REVIEW_URL: ${{ vars.REVIEW_URL }}
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}

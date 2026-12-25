@@ -1,0 +1,29 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "pyqs-uploader",
+	"compatibility_date": "2026-11-01",
+	"compatibility_flags": ["nodejs_als"],
+	"observability": { "enabled": true },
+	// Used locally. The database ids for real deployments go in `env.production`, see docs/setup.md.
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "pyqs",
+			"database_id": "local",
+			"migrations_dir": "../../packages/core/migrations"
+		}
+	],
+	"env": {
+		"production": {
+			"name": "pyqs-uploader",
+			"d1_databases": [
+				{
+					"binding": "DB",
+					"database_name": "pyqs",
+					"database_id": "807d7683-36ca-4a58-8eec-f6a4f9451749",
+					"migrations_dir": "../../packages/core/migrations"
+				}
+			]
+		}
+	}
+}

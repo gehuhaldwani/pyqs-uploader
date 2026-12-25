@@ -1,0 +1,272 @@
+import { strict as assert } from 'node:assert';
+import { join } from 'node:path';
+import { PDFDocument } from '@cantoo/pdf-lib';
+import { type Browser, chromium, type Page } from 'playwright';
+import { makePdf } from '../jobs/tests/helpers';
+import { PAPERS, ROOT, URLS } from './env';
+
+/**
+ * Walks through both apps in a real browser, the way students and maintainers use them.
+ * Start them with `bun run dev` first. Every run makes up its own subject code, so it can be repeated.
+ */
+const FOLDER = 'bca/sem 1/python programming/end';
+const letters = Array.from({ length: 3 }, () => String.fromCharCode(97 + Math.floor(Math.random() * 26))).join('');
+const CODE = `q${letters}${100 + Math.floor(Math.random() * 900)}`;
+const SHOTS = join(ROOT, '.local', 'shots');
+
+const problems: string[] = [];
+let browser: Browser;
+
+async function newPage(phone = false): Promise<Page> {
+	const context = await browser.newContext(
+		phone ? { viewport: { width: 390, height: 844 }, hasTouch: true } : { viewport: { width: 1440, height: 900 } }
+	);
+	const page = await context.newPage();
+	page.setDefaultTimeout(15_000);
+	page.on('pageerror', (error) => problems.push(`${page.url()}: ${error.message}`));
+	return page;
+}
+
+async function step(name: string, work: () => Promise<void>) {
+	const start = performance.now();
+	try {
+		await work();
+		console.log(`ok    ${name} (${((performance.now() - start) / 1000).toFixed(1)} s)`);
+	} catch (error) {
+		console.error(`FAIL  ${name}`);
+		for (const [i, page] of browser
+			.contexts()
+			.flatMap((c) => c.pages())
+			.entries())
+			await page.screenshot({ path: join(SHOTS, `failed-${i}.png`) });
+		throw error;
+	}
+}
+
+/** Uploads a paper whose file name fills in the form. Returns the status page's address. */
+async function upload(page: Page, name: string): Promise<string> {
+	await page.goto(`${URLS.upload}/?path=${encodeURIComponent(`/pyqs/${FOLDER}/`)}`);
+	await page.waitForLoadState('networkidle');
+	const next = page.getByRole('button', { name: /^(next|review)/i });
+	await next.click();
+	await page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/pdf', buffer: Buffer.from(makePdf(name)) });
+	await page.getByRole('checkbox').first().click();
+	const send = page.getByRole('button', { name: 'Upload paper' });
+	for (let i = 0; i < 6 && !(await send.isVisible()); i++) {
+		await next.click();
+		await page.waitForTimeout(400);
+	}
+	await page.screenshot({ path: join(SHOTS, 'upload-review.png'), fullPage: true });
+	await send.click();
+	await page.waitForURL('**/s/*');
+	return page.url().split('?')[0];
+}
+
+const statusIs = async (page: Page, url: string, text: string) => {
+	await page.goto(url);
+	await page.locator('.sticky-note').getByText(text, { exact: true }).waitFor();
+};
+
+async function openExam(page: Page, search: string) {
+	await page.goto(URLS.review);
+	await page.getByRole('searchbox').fill(search);
+	await page.getByRole('listitem').first().getByRole('link').click();
+	await page.waitForURL('**/exam/*');
+	await page.locator('canvas[data-rendered]').first().waitFor();
+}
+
+async function publish(page: Page) {
+	await page.goto(`${URLS.review}/ready`);
+	await page.getByRole('button', { name: /^Publish/ }).click();
+	await page.getByText('Publishing now').waitFor();
+	await page.getByText('Nothing is waiting to be published.').waitFor({ timeout: 60_000 });
+}
+
+async function archiveHas(path: string): Promise<boolean> {
+	const child = Bun.spawn(['git', '--git-dir', PAPERS, 'cat-file', '-e', `main:${path}`], { stderr: 'ignore' });
+	return (await child.exited) === 0;
+}
+
+browser = await chromium.launch();
+try {
+	const student = await newPage(true);
+	const one = await newPage();
+	const two = await newPage();
+	const undated = `${CODE}_endsem_2026_dec.pdf`;
+	const dated = `${CODE}_endsem_2026_dec_14.pdf`;
+	let first = '';
+	let second = '';
+
+	await step('every private route refuses people who are not signed in', async () => {
+		const routes = [...new Bun.Glob('**/+{server,page}.{ts,svelte}').scanSync(join(ROOT, 'apps/review/src/routes'))]
+			.map((f) => `/${f.replaceAll('\\', '/').replace(/\/?\+(server|page)\.(ts|svelte)$/, '')}`)
+			.filter((r) => !['/login', '/auth/login', '/auth/callback', '/auth/dev'].includes(r));
+		assert(routes.length >= 25, `only ${routes.length} routes found`);
+		for (const route of routes) {
+			const url = URLS.review + route.replace(/\[(\.\.\.)?\w+\]/g, 'x');
+			for (const method of ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']) {
+				const response = await fetch(url, {
+					method,
+					redirect: 'manual',
+					headers: { origin: URLS.review },
+					body: method === 'GET' ? undefined : '{}'
+				});
+				const toLogin = response.status === 303 && response.headers.get('location') === '/login';
+				assert(response.status === 401 || toLogin, `${method} ${route} answered ${response.status}`);
+			}
+		}
+		const wrongSecret = await fetch(`${URLS.review}/api/jobs/archive`, { headers: { authorization: 'Bearer nope' } });
+		assert.equal(wrongSecret.status, 401);
+	});
+
+	await step('signing in goes to GitHub', async () => {
+		const response = await fetch(`${URLS.review}/auth/login`, { redirect: 'manual' });
+		assert.equal(response.status, 303);
+		const target = new URL(response.headers.get('location') ?? '');
+		assert.equal(target.origin, 'https://github.com');
+		assert.equal(target.searchParams.get('redirect_uri'), `${URLS.review}/auth/callback`);
+	});
+
+	await step('the upload API refuses bad requests', async () => {
+		const send = (path: string, body: unknown) =>
+			fetch(`${URLS.upload}/api/submissions${path}`, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json', origin: URLS.upload },
+				body: JSON.stringify(body)
+			});
+		assert.equal((await send('', {})).status, 400);
+		assert.equal((await send('/00000000-0000-0000-0000-000000000000/complete', { ticket: 'x'.repeat(43) })).status, 403);
+	});
+
+	await step('a student uploads a paper from a phone', async () => {
+		first = await upload(student, undated);
+		await statusIs(student, first, 'Received');
+		await student.screenshot({ path: join(SHOTS, 'status.png') });
+	});
+
+	await step('two maintainers see who is reviewing', async () => {
+		await one.goto(`${URLS.review}/auth/dev`);
+		await two.goto(`${URLS.review}/auth/dev?as=2`);
+		await openExam(one, CODE);
+		await one.waitForTimeout(500);
+		await openExam(two, CODE);
+		await two.getByText('dev-maintainer-1 is reviewing this').waitFor();
+	});
+
+	await step('only one of two decisions counts', async () => {
+		await Promise.all([one.keyboard.press('a'), two.keyboard.press('a')]);
+		await one.waitForTimeout(1500);
+		const refused = (await one.getByText(/already decided|already uses/).count()) + (await two.getByText(/already decided|already uses/).count());
+		assert(refused >= 1, 'nobody was told');
+		await statusIs(student, first, 'Approved');
+	});
+
+	await step('publishing puts it in the archive', async () => {
+		await publish(one);
+		assert(await archiveHas(`${FOLDER}/${undated}`));
+		await statusIs(student, first, 'Added');
+	});
+
+	await step('a second copy only adds its date', async () => {
+		second = await upload(student, dated);
+		await openExam(one, CODE);
+		await one.getByText('Adds the day (14)').waitFor();
+		await one.screenshot({ path: join(SHOTS, 'compare.png') });
+		await one.getByRole('button', { name: 'Use details only' }).click();
+		await one.getByText('Paper will be renamed').waitFor();
+		await publish(one);
+		assert(await archiveHas(`${FOLDER}/${dated}`));
+		assert(!(await archiveHas(`${FOLDER}/${undated}`)));
+		await statusIs(student, second, 'Already in the archive');
+	});
+
+	await step('a rejected paper can come back', async () => {
+		const third = await upload(student, `${CODE}_midsem_2026_sep.pdf`);
+		await openExam(two, CODE);
+		await two.getByLabel('Reason for rejecting').selectOption('unreadable');
+		await two.getByRole('button', { name: /^Reject/ }).click();
+		await two.getByText('Paper rejected').waitFor();
+		await statusIs(student, third, 'Not added');
+		await student.getByText('Reason: Unreadable').waitFor();
+		await two.goto(`${URLS.review}/history`);
+		await two
+			.getByRole('listitem')
+			.filter({ hasText: `${CODE}_midsem` })
+			.first()
+			.getByRole('button', { name: 'Undo' })
+			.click();
+		await two.getByText('Back in the queue').waitFor();
+		await statusIs(student, third, 'Received');
+		await two.screenshot({ path: join(SHOTS, 'history.png') });
+	});
+
+	await step('edited pages are what gets published', async () => {
+		const code = `w${CODE.slice(1)}`;
+		const name = `${code}_endsem_2026_dec.pdf`;
+		await upload(student, name);
+		await openExam(one, code);
+		const viewer = one.getByRole('region', { name: 'Waiting copy', exact: true });
+		await viewer.getByRole('button', { name: 'Edit pages' }).click();
+		await viewer.getByRole('button', { name: 'Rotate page 1' }).click();
+		await viewer.getByRole('button', { name: 'Split page 1' }).click();
+		await viewer.getByText('2 pages, changed').waitFor();
+		await viewer.getByRole('button', { name: 'Move page 2 earlier' }).click();
+		await viewer.getByRole('button', { name: 'Remove page 2' }).click();
+		await viewer.getByText('1 page, changed').waitFor();
+		await one.getByRole('button', { name: 'Save details for later' }).click();
+		await one.getByText('Details saved').waitFor();
+		await openExam(one, code);
+		await viewer.getByText('1 page, changed').waitFor();
+		await one.screenshot({ path: join(SHOTS, 'pages.png') });
+		await one.getByRole('button', { name: /^Add as a new paper/ }).click();
+		await one.getByText('Paper added').waitFor();
+		await one.goto(`${URLS.review}/ready`);
+		await one.getByText('Pages edited').waitFor();
+		await publish(one);
+		const blob = Bun.spawn(['git', '--git-dir', PAPERS, 'cat-file', 'blob', `main:${FOLDER}/${name}`], { stderr: 'ignore' });
+		const pdf = await PDFDocument.load(await new Response(blob.stdout).arrayBuffer());
+		// The right half of a portrait page turned clockwise is the top half of the original.
+		const pages = pdf.getPages().map((p) => ({ turn: p.getRotation().angle, box: p.getCropBox() }));
+		assert.deepEqual(pages, [{ turn: 90, box: { x: 0, y: 421, width: 595, height: 421 } }]);
+	});
+
+	await step('changing the details to a known exam opens it side by side', async () => {
+		await openExam(two, CODE);
+		await two.getByLabel('Exam', { exact: true }).selectOption('endsem');
+		await two.getByLabel('Month').selectOption('11');
+		const archived = two.locator('section[aria-label="Archive copy"]').first();
+		await archived.getByText(dated).first().waitFor();
+		await archived.locator('canvas[data-rendered]').first().waitFor();
+		assert.equal(await two.getByLabel('Month').inputValue(), '11', 'the edit was lost');
+		await two.getByText('The archive has a paper for this exam').waitFor();
+		await two.getByLabel('Month').selectOption('12');
+		await two.getByLabel('Day', { exact: true }).fill('14');
+		await two.getByText('The archive already has this paper').waitFor();
+		assert.equal(await two.getByRole('button', { name: /^Add as a new paper/ }).count(), 0);
+		await two.getByRole('button', { name: /^Replace file/ }).waitFor();
+		await two.screenshot({ path: join(SHOTS, 'clash.png') });
+	});
+
+	await step('the home screen starts a pile and lists it', async () => {
+		await two.goto(URLS.review);
+		await two.getByRole('link', { name: 'See list: From students' }).click();
+		await two.waitForURL('**/papers/students');
+		await two.getByRole('listitem').first().waitFor();
+		await two.goto(URLS.review);
+		await two.getByRole('link', { name: 'Review: From students' }).click();
+		await two.waitForURL('**/exam/*');
+		await two.getByRole('navigation', { name: 'Papers in the queue' }).getByRole('link', { name: 'From students' }).waitFor();
+	});
+
+	await step('signing out closes the door', async () => {
+		await two.getByRole('button', { name: 'Sign out' }).click();
+		await two.waitForURL('**/login');
+		await two.goto(`${URLS.review}/settings`);
+		await two.waitForURL('**/login');
+	});
+
+	assert.deepEqual(problems, []);
+	console.log('Everything works.');
+} finally {
+	await browser.close();
+}

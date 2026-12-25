@@ -1,0 +1,27 @@
+name: Import old pull requests
+
+on:
+  workflow_dispatch:
+
+# Logs are public. Jobs print only ids and counts.
+permissions:
+  contents: read
+
+concurrency:
+  group: import-prs
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile
+      - run: bun jobs/import-prs.ts
+        env:
+          REVIEW_URL: ${{ vars.REVIEW_URL }}
+          JOB_SECRET: ${{ secrets.JOB_SECRET }}
+          GITHUB_TOKEN: ${{ github.token }}

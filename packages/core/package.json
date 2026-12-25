@@ -1,0 +1,16 @@
+{
+	"name": "@pyqs/core",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check": "tsc -p ."
+	},
+	"exports": {
+		"./*": "./src/*.ts"
+	},
+	"dependencies": {
+		"aws4fetch": "^1.0.20",
+		"zod": "catalog:"
+	}
+}

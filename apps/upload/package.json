@@ -1,0 +1,38 @@
+{
+	"name": "@pyqs/upload",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "bun --bun vite dev --port 5173 --strictPort",
+		"build": "bun --bun vite build",
+		"deploy": "CLOUDFLARE_ENV=production bun --bun vite build && wrangler deploy",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+	},
+	"dependencies": {
+		"@pyqs/core": "workspace:*",
+		"@pyqs/ui": "workspace:*"
+	},
+	"devDependencies": {
+		"@internationalized/date": "catalog:",
+		"@lucide/svelte": "catalog:",
+		"@sveltejs/adapter-cloudflare": "catalog:",
+		"@sveltejs/kit": "catalog:",
+		"@sveltejs/vite-plugin-svelte": "catalog:",
+		"@tailwindcss/vite": "catalog:",
+		"idb-keyval": "^6.3.0",
+		"mode-watcher": "catalog:",
+		"svelte": "catalog:",
+		"svelte-check": "catalog:",
+		"sveltekit-superforms": "catalog:",
+		"tailwindcss": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"wrangler": "catalog:",
+		"zod": "catalog:"
+	}
+}
