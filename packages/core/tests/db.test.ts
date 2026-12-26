@@ -227,6 +227,15 @@ describe('decisions', () => {
 	});
 });
 
+describe('the queue', () => {
+	test('each page reads only its own papers', () => {
+		const plan = db.raw
+			.query("EXPLAIN QUERY PLAN SELECT id FROM submissions WHERE status = 'pending' AND id > ?1 ORDER BY id LIMIT ?2")
+			.all('', 300) as { detail: string }[];
+		expect(plan.map((step) => step.detail)).toEqual(['SEARCH submissions USING COVERING INDEX submissions_queue (status=? AND id>?)']);
+	});
+});
+
 describe('editing a decision', () => {
 	const queued = async (id: string) => (await listQueue(db)).submissions.find((s) => s.id === id);
 

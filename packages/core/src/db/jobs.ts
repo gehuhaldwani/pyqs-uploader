@@ -19,14 +19,18 @@ export interface JobRun {
 	summary: string;
 }
 
+export async function listRuns(db: Database): Promise<JobRun[]> {
+	return (await db.prepare('SELECT job, finished_at, ok, summary FROM job_runs ORDER BY job').all<JobRun>()).results;
+}
+
 export async function getOverview(db: Database) {
 	const [runs, storage] = await Promise.all([
-		db.prepare('SELECT job, finished_at, ok, summary FROM job_runs ORDER BY job').all<JobRun>(),
+		listRuns(db),
 		db
 			.prepare('SELECT COUNT(*) AS files, COALESCE(SUM(size), 0) AS bytes FROM submissions WHERE file_key IS NOT NULL')
 			.first<{ files: number; bytes: number }>()
 	]);
-	return { runs: runs.results, storage: { files: storage?.files ?? 0, bytes: storage?.bytes ?? 0, limit: MAX_INBOX_BYTES } };
+	return { runs, storage: { files: storage?.files ?? 0, bytes: storage?.bytes ?? 0, limit: MAX_INBOX_BYTES } };
 }
 
 /** Each deleted file is a request, and a Worker on the free plan may make 50. */

@@ -35,10 +35,13 @@ class Queue {
 	});
 
 	#round = 0;
+	/** Papers decided while a load is running, because its answer may still have them. */
+	#decided = new Set<string>();
 	#newest: Promise<void> = Promise.resolve();
 
 	/** Asks the server again. Of several loads at once, only the newest counts, and the others wait for it. */
 	load(): Promise<void> {
+		this.#decided.clear();
 		this.#newest = this.#fetch(++this.#round);
 		return this.#newest;
 	}
@@ -51,7 +54,10 @@ class Queue {
 			if (round !== this.#round) return this.#newest;
 			this.data = {
 				...first,
-				submissions: pages.flatMap((p) => p.submissions).sort((a, b) => a.created_at - b.created_at),
+				submissions: pages
+					.flatMap((p) => p.submissions)
+					.filter((s) => !this.#decided.has(s.id))
+					.sort((a, b) => a.created_at - b.created_at),
 				matches: pages.flatMap((p) => p.matches)
 			};
 			this.problem = null;
@@ -61,10 +67,10 @@ class Queue {
 		}
 	}
 
-	/** Hides decided papers right away, and loads again so an answer from before the decision can't bring them back. */
+	/** Hides decided papers without loading again, because a full load reads thousands of rows of the free daily limit. */
 	drop(ids: string[]): void {
+		for (const id of ids) this.#decided.add(id);
 		if (this.data) this.data = { ...this.data, submissions: this.data.submissions.filter((s) => !ids.includes(s.id)) };
-		void this.load();
 	}
 
 	/** The group a paper is in now, whichever copy the address names. */

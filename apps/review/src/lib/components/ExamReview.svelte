@@ -267,7 +267,7 @@ async function run(work: () => Promise<void>) {
 	}
 }
 
-/** Goes to the next paper straight away, and refreshes the queue behind it. */
+/** Goes to the next paper straight away. */
 async function moveOn(done: string, id: string, submission: string, rejected: string[] = []) {
 	const decided = [submission, ...rejected];
 	settled = true;
@@ -283,6 +283,8 @@ async function moveOn(done: string, id: string, submission: string, rejected: st
 	if (!next) view.search = '';
 	await goto(next ? `/exam/${next.id}` : '/');
 	queue.drop(decided);
+	// A copy that is left may have been corrected by someone else.
+	if (rest) void queue.load();
 }
 
 const saveDetails = () =>

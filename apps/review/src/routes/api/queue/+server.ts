@@ -1,4 +1,4 @@
-import { getOverview } from '@pyqs/core/db/jobs';
+import { listRuns } from '@pyqs/core/db/jobs';
 import { listMaintainers } from '@pyqs/core/db/maintainers';
 import { listQueue } from '@pyqs/core/db/submissions';
 import { nowSeconds } from '@pyqs/core/db/types';
@@ -12,6 +12,6 @@ export const GET: RequestHandler = ({ locals, url }) =>
 	answer(async () => {
 		const after = url.searchParams.get('after');
 		if (after) return listQueue(db(), after);
-		const [queue, maintainers, overview] = await Promise.all([listQueue(db()), listMaintainers(db()), getOverview(db())]);
-		return { ...queue, maintainers, runs: overview.runs, me: locals.maintainer, canReadDrive: Boolean(DRIVE_API_KEY), now: nowSeconds() };
+		const [queue, maintainers, runs] = await Promise.all([listQueue(db()), listMaintainers(db()), listRuns(db())]);
+		return { ...queue, maintainers, runs, me: locals.maintainer, canReadDrive: Boolean(DRIVE_API_KEY), now: nowSeconds() };
 	});
