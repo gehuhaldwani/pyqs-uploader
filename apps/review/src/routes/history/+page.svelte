@@ -51,7 +51,7 @@ async function undo(id: string) {
 			{#each history.batches as batch (batch.id)}
 				<article class="paper-card overflow-hidden">
 					<p class="bg-muted px-5 py-2 text-sm">
-						{agoText(batch.created_at)} by {batch.created_by}, {batch.status}
+						{agoText(batch.created_at)} by {batch.created_by}, {batch.status}{batch.skip_ci ? ', CI skipped' : ''}
 						{#if batch.commit_sha}
 							· <a class="font-mono underline" href="{REPO_URL}/commit/{batch.commit_sha}" target="_blank" rel="noopener">{batch.commit_sha.slice(0, 7)}</a>
 						{/if}

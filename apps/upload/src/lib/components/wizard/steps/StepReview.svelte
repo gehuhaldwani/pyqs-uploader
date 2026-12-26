@@ -7,6 +7,7 @@ import { EXAM_TYPE_LABELS, MONTHS } from '@pyqs/core/naming/scheme';
 import * as Alert from '@pyqs/ui/alert';
 import { Button } from '@pyqs/ui/button';
 import { Checkbox } from '@pyqs/ui/checkbox';
+import DateWarning from '@pyqs/ui/date-warning';
 import Doodle from '@pyqs/ui/doodle';
 import * as Form from '@pyqs/ui/form';
 import Turnstile from '#lib/components/Turnstile.svelte';
@@ -63,6 +64,8 @@ const credit = $derived([$formData.contributor.name, $formData.contributor.cours
 		{@render row('Set', $formData.set, STEP.exam)}
 		{@render row('Credit', credit, STEP.credits)}
 	</dl>
+
+	<DateWarning day={$formData} hint="Exams are rarely held then. Check the date, or leave the day out if you're not sure." />
 
 	{#if wizard.sameExam.length && !wizard.isDuplicate}
 		<div class="sticky-note bg-sticky-orange flex gap-3 p-4">

@@ -117,9 +117,17 @@ describe('publish', () => {
 		const message = await git(remote, 'log', '-1', '--format=%an%n%B', 'main');
 		expect(message).toStartWith('gehu-pyqs-bot[bot]\nAdd 1 paper, replace 1 file, rename 1 paper\n');
 		expect(message).toContain('Thanks to A Student.');
+		expect(message).not.toContain('skip ci');
 		expect(statuses().every((s) => (s as { status: string }).status === 'done')).toBe(true);
 		expect(await listRedirects(db)).toEqual([{ old_path: OLD, new_path: renamed }]);
 		expect(await git(remote, 'fsck', '--full')).not.toContain('error');
+	});
+
+	test('marks the commit when CI should be skipped', async () => {
+		await decided('add', 'bca/sem 1/maths/end/tbc106_endsem_2026_dec.pdf');
+		await createBatch(db, ME, NOW, true);
+		expect(await run()).toBe('Published 1 paper.');
+		expect(await git(remote, 'log', '-1', '--format=%s', 'main')).toBe('Add 1 paper [skip ci]');
 	});
 
 	test('publishes the page changes, and fails only the paper whose changes are impossible', async () => {
@@ -289,6 +297,7 @@ describe('commit message', () => {
 		['@everyone #12 <script>', 'everyone 12 script'],
 		['श्रेया O’Neil', 'श्रेया O Neil'],
 		['Closes #1', 'Closes 1'],
+		['Me [skip ci]', 'Me skip ci'],
 		['   ', null]
 	])('cleans the name %p', (name, clean) => {
 		expect(cleanName(JSON.stringify({ name }))).toBe(clean);

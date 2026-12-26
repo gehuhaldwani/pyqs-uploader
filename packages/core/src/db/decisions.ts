@@ -1,5 +1,7 @@
-import { type PaperDetails, targetPath } from '../naming/details';
+import { type PaperDetails, splitPath, targetPath } from '../naming/details';
+import { parsePyqName } from '../naming/scheme';
 import type { PageEdit } from '../pages';
+import { updateDetails } from './submissions';
 import {
 	type Action,
 	type Database,
@@ -144,6 +146,23 @@ export async function undo(db: Database, decisionId: string, now: number): Promi
 	if (!undone.meta.changes) throw new RequestError(409, "This can't be undone any more.");
 }
 
+/** Undoes a decision, and keeps its folder, name and page changes so they can be corrected. */
+export async function reopen(db: Database, decisionId: string, now: number): Promise<{ submission: string; archive: string | null }> {
+	const row = await db
+		.prepare(
+			`SELECT d.submission_id, d.archive_path, d.target_path, s.pages FROM decisions AS d JOIN submissions AS s ON s.id = d.submission_id
+			WHERE d.id = ? AND d.status IN ('ready', 'failed')`
+		)
+		.bind(decisionId)
+		.first<{ submission_id: string; archive_path: string | null; target_path: string; pages: string | null }>();
+	if (!row) throw new RequestError(409, "This can't be edited any more.");
+	const { folder, name } = splitPath(row.target_path);
+	const details = parsePyqName(name.replace(/\.pdf$/, ''));
+	await undo(db, decisionId, now);
+	if (details) await updateDetails(db, row.submission_id, { folder, details, pages: row.pages ? JSON.parse(row.pages) : null }, now);
+	return { submission: row.submission_id, archive: row.archive_path };
+}
+
 /** Queues a failed decision again. */
 export async function retry(db: Database, decisionId: string): Promise<void> {
 	try {
@@ -199,13 +218,14 @@ export interface BatchRow {
 	created_at: number;
 	finished_at: number | null;
 	commit_sha: string | null;
+	skip_ci: number;
 }
 
 export async function listHistory(db: Database): Promise<{ batches: BatchRow[]; decisions: DecisionRow[] }> {
 	const [batches, decisions] = await Promise.all([
 		db
 			.prepare(
-				`SELECT b.id, b.status, m.login AS created_by, b.created_at, b.finished_at, b.commit_sha
+				`SELECT b.id, b.status, m.login AS created_by, b.created_at, b.finished_at, b.commit_sha, b.skip_ci
 				FROM batches AS b JOIN maintainers AS m ON m.github_id = b.created_by ORDER BY b.created_at DESC LIMIT 50`
 			)
 			.all<BatchRow>(),
@@ -218,17 +238,17 @@ export async function listHistory(db: Database): Promise<{ batches: BatchRow[]; 
 	return { batches: batches.results, decisions: decisions.results };
 }
 
-/** Collects every ready decision into one batch. */
-export async function createBatch(db: Database, by: number, now: number): Promise<{ id: string; count: number }> {
+/** Collects every ready decision into one batch. With `skipCi`, its commit won't start the papers repo's workflows. */
+export async function createBatch(db: Database, by: number, now: number, skipCi = false): Promise<{ id: string; count: number }> {
 	const id = crypto.randomUUID();
 	try {
 		const [batch, decisions] = await db.batch([
 			db
 				.prepare(
-					`INSERT INTO batches (id, status, created_by, created_at)
-					SELECT ?1, 'queued', ?2, ?3 WHERE EXISTS (SELECT 1 FROM decisions WHERE status = 'ready')`
+					`INSERT INTO batches (id, status, created_by, created_at, skip_ci)
+					SELECT ?1, 'queued', ?2, ?3, ?4 WHERE EXISTS (SELECT 1 FROM decisions WHERE status = 'ready')`
 				)
-				.bind(id, by, now),
+				.bind(id, by, now, skipCi ? 1 : 0),
 			db
 				.prepare("UPDATE decisions SET status = 'publishing', batch_id = ?1 WHERE status = 'ready' AND EXISTS (SELECT 1 FROM batches WHERE id = ?1)")
 				.bind(id)
@@ -255,9 +275,15 @@ export interface PublishItem {
 	pages: string | null;
 }
 
+export interface Batch {
+	id: string;
+	skip_ci: number;
+	items: PublishItem[];
+}
+
 /** The batch to publish now, including one that an earlier run left unfinished. */
-export async function startBatch(db: Database): Promise<{ id: string; items: PublishItem[] } | null> {
-	const batch = await db.prepare("SELECT id FROM batches WHERE status IN ('queued', 'running')").first<{ id: string }>();
+export async function startBatch(db: Database): Promise<Batch | null> {
+	const batch = await db.prepare("SELECT id, skip_ci FROM batches WHERE status IN ('queued', 'running')").first<Omit<Batch, 'items'>>();
 	if (!batch) return null;
 	await db.prepare("UPDATE batches SET status = 'running' WHERE id = ?").bind(batch.id).run();
 	const { results } = await db
@@ -268,7 +294,7 @@ export async function startBatch(db: Database): Promise<{ id: string; items: Pub
 		)
 		.bind(batch.id)
 		.all<PublishItem>();
-	return { id: batch.id, items: results };
+	return { ...batch, items: results };
 }
 
 export interface BatchResult {

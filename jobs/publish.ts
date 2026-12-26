@@ -72,7 +72,7 @@ export function cleanName(contributor: string | null): string | null {
 	return name || null;
 }
 
-export function commitMessage(batchId: string, items: PublishItem[]): string {
+export function commitMessage(batchId: string, items: PublishItem[], skipCi = false): string {
 	const of = (action: PublishItem['action']) => items.filter((i) => i.action === action).length;
 	const parts = [
 		of('add') ? `add ${count(of('add'), 'paper')}` : null,
@@ -87,7 +87,8 @@ export function commitMessage(batchId: string, items: PublishItem[]): string {
 		return `- ${i.action === 'replace' ? 'Replace' : 'Rename'} ${from}${i.target_path}`;
 	});
 	return [
-		title,
+		// GitHub starts no push workflows for a commit with this text.
+		skipCi ? `${title} [skip ci]` : title,
 		'',
 		...lines,
 		'',
@@ -154,7 +155,7 @@ export async function publish({ api, repo, download, dryRun, log = console.log, 
 		const changes = new Map<string, string | null>();
 		for (const path of before.keys()) if (!files.has(path)) changes.set(path, null);
 		for (const [path, { sha }] of files) if (before.get(path)?.sha !== sha) changes.set(path, sha);
-		const commit = await repo.commit(base, changes, commitMessage(batch.id, done), AUTHOR);
+		const commit = await repo.commit(base, changes, commitMessage(batch.id, done, batch.skip_ci === 1), AUTHOR);
 		if (dryRun) return `Dry run: ${count(done.length, 'paper')} would be published, ${failed} would fail.`;
 
 		await beforePush?.();

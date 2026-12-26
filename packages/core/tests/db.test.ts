@@ -1,7 +1,18 @@
 import { beforeEach, describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { findArchive, listArchive, removeArchiveFiles, saveArchiveFiles, saveTree } from '../src/db/archive';
-import { createBatch, decide, finishBatch, listHistory, listOpenDecisions, listRedirects, retry, startBatch, undo } from '../src/db/decisions';
+import {
+	createBatch,
+	decide,
+	finishBatch,
+	listHistory,
+	listOpenDecisions,
+	listRedirects,
+	reopen,
+	retry,
+	startBatch,
+	undo
+} from '../src/db/decisions';
 import { cleanup, listClosablePullRequests } from '../src/db/jobs';
 import { addMaintainer, createSession, getSession, removeMaintainer } from '../src/db/maintainers';
 import { createSqlite } from '../src/db/sqlite';
@@ -171,6 +182,40 @@ describe('decisions', () => {
 	});
 });
 
+describe('editing a decision', () => {
+	const queued = async (id: string) => (await listQueue(db)).submissions.find((s) => s.id === id);
+
+	test('puts the paper back with the details, folder and pages it was decided with', async () => {
+		const id = await addPending();
+		const pages = [{ page: 1, half: null, turn: 90 as const }];
+		await decide(db, 1, add(id, 'tcs102_endsem_back_2026_dec_7_setA.pdf', { folder: 'bca', pages }), NOW);
+		const [decision] = await listOpenDecisions(db);
+		expect(await reopen(db, decision.id, NOW)).toEqual({ submission: id, archive: null });
+		const row = await queued(id);
+		expect(row?.folder).toBe('bca');
+		expect(JSON.parse(row?.pages ?? '')).toEqual(pages);
+		expect(JSON.parse(row?.details ?? '')).toMatchObject({
+			subjects: [{ code: 'tcs102' }],
+			type: 'endsem',
+			back: true,
+			month: 12,
+			date: 7,
+			set: 'A'
+		});
+		expect(await listOpenDecisions(db)).toEqual([]);
+		await fails(reopen(db, decision.id, NOW), 409);
+	});
+
+	test('a paper that is being published stays as it is', async () => {
+		const id = await addPending();
+		await decide(db, 1, add(id), NOW);
+		const [decision] = await listOpenDecisions(db);
+		await createBatch(db, 1, NOW);
+		await fails(reopen(db, decision.id, NOW), 409);
+		expect(statusOf(id)).toBe('decided');
+	});
+});
+
 describe('publishing', () => {
 	async function publish(results: (ids: string[]) => { id: string; error: string | null }[]) {
 		await createBatch(db, 1, NOW);
@@ -192,6 +237,14 @@ describe('publishing', () => {
 		expect((await listHistory(db)).batches[0]).toMatchObject({ status: 'done', commit_sha: 'abc' });
 		expect(await getPublicStatus(db, id)).toMatchObject({ state: 'have_it', filename: 'tcs101_midsem_2026_sep_3.pdf' });
 		expect(await startBatch(db)).toBeNull();
+	});
+
+	test('a batch keeps the choice to skip CI, also when its job starts again', async () => {
+		await decide(db, 1, add(await addPending()), NOW);
+		await createBatch(db, 1, NOW, true);
+		expect(await startBatch(db)).toMatchObject({ skip_ci: 1 });
+		expect(await startBatch(db)).toMatchObject({ skip_ci: 1 });
+		expect((await listHistory(db)).batches[0].skip_ci).toBe(1);
 	});
 
 	test('one batch at a time, and nothing to publish is an error', async () => {

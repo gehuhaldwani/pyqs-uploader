@@ -1,16 +1,20 @@
 import { createBatch, listHistory } from '@pyqs/core/db/decisions';
 import { nowSeconds, RequestError } from '@pyqs/core/db/types';
-import { answer } from '@pyqs/core/http';
+import { answer, readJson } from '@pyqs/core/http';
+import { z } from 'zod';
 import { db } from '#lib/server/index.js';
 import { startJob } from '#lib/server/workflows.js';
 import type { RequestHandler } from './$types';
 
+const schema = z.object({ skipCi: z.boolean() });
+
 export const GET: RequestHandler = () => answer(() => listHistory(db()));
 
 /** Queues every ready decision and starts the publish job. If the job can't start, the batch waits for another try. */
-export const POST: RequestHandler = ({ locals }) =>
+export const POST: RequestHandler = ({ locals, request }) =>
 	answer(async () => {
-		const batch = await createBatch(db(), locals.maintainer.github_id, nowSeconds());
+		const { skipCi } = await readJson(request, schema);
+		const batch = await createBatch(db(), locals.maintainer.github_id, nowSeconds(), skipCi);
 		try {
 			await startJob('publish');
 			return { ...batch, problem: null };

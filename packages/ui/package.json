@@ -10,6 +10,7 @@
 	"exports": {
 		"./theme.css": "./src/lib/theme.css",
 		"./utils": "./src/lib/utils.ts",
+		"./date-warning": "./src/lib/components/DateWarning.svelte",
 		"./doodle": "./src/lib/components/Doodle.svelte",
 		"./pdf-pages": "./src/lib/components/PdfPages.svelte",
 		"./pdf-viewer": "./src/lib/components/PdfViewer.svelte",

@@ -19,6 +19,7 @@ import { agoText, dateText, examText, SOURCE_LABELS, sizeText, subjectsText } fr
 import { queue } from '#lib/queue.svelte.js';
 import { view } from '#lib/view.svelte.js';
 import { goto } from '$app/navigation';
+import { page } from '$app/state';
 import DetailsEditor from './DetailsEditor.svelte';
 
 interface Props {
@@ -30,13 +31,18 @@ let { group }: Props = $props();
 const tree = new RepoTree();
 const sync = new ScrollSync();
 
+/** Set when a decision was opened again from the Publish page. */
+const editing = untrack(() => group.candidates.find((c) => c.id === page.url.searchParams.get('edit')));
+const editingArchive = untrack(() => (editing ? page.url.searchParams.get('archive') : null));
+
 /** The copy to show first: one that adds a date to the archive paper, or else the best scan. */
 const firstChoice = untrack(() => {
+	if (editing) return editing;
 	const dated = group.candidates.find((c) => group.archive.some((a) => a.details && addsDate(c.details, a.details)));
 	return dated ?? group.candidates[0];
 });
 let candidateId = $state(firstChoice.id);
-let archivePath = $state<string | null>(untrack(() => group.archive[0]?.path ?? null));
+let archivePath = $state<string | null>(untrack(() => editingArchive ?? group.archive[0]?.path ?? null));
 /** An archive paper the maintainer picked by hand from the related list. */
 let picked = $state.raw<ArchiveCopy | null>(null);
 let related = $state.raw<ArchiveCopy[]>([]);
@@ -65,7 +71,9 @@ function startingPoint(c: Candidate, a: ArchiveCopy | null) {
 	};
 }
 
-const initial = untrack(() => startingPoint(candidate, group.archive[0] ?? null));
+const initial = untrack(() =>
+	editing ? { details: copyOf(editing.details), fromCopies: false, folder: editing.folder ?? '' } : startingPoint(candidate, group.archive[0] ?? null)
+);
 let details = $state<PaperDetails>(initial.details);
 let fromCopies = $state(initial.fromCopies);
 let folder = $state(initial.folder);
@@ -185,6 +193,11 @@ async function moveOn(done: string, decided: string[]) {
 	const rest = group.candidates.find((c) => !decided.includes(c.id));
 	const next = rest ?? position.next ?? position.previous;
 	toast.success(done);
+	if (editing) {
+		queue.drop(decided);
+		void queue.load();
+		return goto('/ready');
+	}
 	if (!next) view.search = '';
 	await goto(next ? `/exam/${next.id}` : '/');
 	queue.drop(decided);

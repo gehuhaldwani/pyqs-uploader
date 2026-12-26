@@ -1,14 +1,19 @@
 <script lang="ts">
 import type { DecisionRow } from '@pyqs/core/db/decisions';
 import { Button } from '@pyqs/ui/button';
+import { Checkbox } from '@pyqs/ui/checkbox';
+import { Label } from '@pyqs/ui/label';
 import { Spinner } from '@pyqs/ui/spinner';
 import { toast } from 'svelte-sonner';
 import { api, messageOf } from '#lib/api.js';
 import DecisionLine from '#lib/components/DecisionLine.svelte';
+import { queue } from '#lib/queue.svelte.js';
+import { goto } from '$app/navigation';
 
 let decisions = $state.raw<DecisionRow[] | null>(null);
 let problem = $state<string | null>(null);
 let busy = $state(false);
+let skipCi = $state(false);
 
 const ready = $derived(decisions?.filter((d) => d.status === 'ready') ?? []);
 const publishing = $derived(decisions?.filter((d) => d.status === 'publishing') ?? []);
@@ -46,9 +51,19 @@ async function act(work: () => Promise<unknown>) {
 	}
 }
 
+/** Opens the paper again with the details it was decided with. */
+const edit = (id: string) =>
+	act(async () => {
+		const { submission, archive } = await api<{ submission: string; archive: string | null }>(`/api/decisions/${id}/edit`, 'POST');
+		await queue.load();
+		const query = new URLSearchParams({ edit: submission, ...(archive ? { archive } : {}) });
+		await goto(`/exam/${submission}?${query}`);
+	});
+
 const publish = () =>
 	act(async () => {
-		const batch = await api<{ count: number; problem: string | null }>('/api/batches', 'POST');
+		const batch = await api<{ count: number; problem: string | null }>('/api/batches', 'POST', { skipCi });
+		skipCi = false;
 		if (batch.problem) toast.warning(`${batch.problem} The papers are queued.`);
 		else toast.success(`Publishing ${batch.count} paper${batch.count === 1 ? '' : 's'}`);
 	});
@@ -56,7 +71,8 @@ const publish = () =>
 
 <svelte:head><title>Ready to publish · PYQ Review</title></svelte:head>
 
-{#snippet undo(decision: DecisionRow)}
+{#snippet editOrUndo(decision: DecisionRow)}
+	<Button variant="outline" size="xs" disabled={busy} onclick={() => edit(decision.id)}>Edit</Button>
 	<Button variant="outline" size="xs" disabled={busy} onclick={() => act(() => api(`/api/decisions/${decision.id}`, 'DELETE'))}>Undo</Button>
 {/snippet}
 
@@ -68,6 +84,16 @@ const publish = () =>
 		</div>
 		<Button size="lg" disabled={busy || !ready.length || publishing.length > 0} onclick={publish}>Publish {ready.length || ''}</Button>
 	</div>
+
+	{#if ready.length && !publishing.length}
+		<div class="flex items-start gap-2">
+			<Checkbox id="skip-ci" bind:checked={skipCi} disabled={busy} class="mt-0.5" aria-describedby="skip-ci-help" />
+			<div>
+				<Label for="skip-ci">Skip CI</Label>
+				<p id="skip-ci-help" class="text-muted-foreground text-sm">Papers are saved to the archive, but appear on the site only after its next build.</p>
+			</div>
+		</div>
+	{/if}
 
 	{#if problem}<p class="text-destructive" role="alert">{problem}</p>{/if}
 	{#if !decisions && !problem}<p class="text-muted-foreground flex items-center gap-2"><Spinner /> Loading…</p>{/if}
@@ -90,7 +116,7 @@ const publish = () =>
 					<DecisionLine {decision}>
 						{#snippet actions()}
 							<Button variant="outline" size="xs" disabled={busy} onclick={() => act(() => api(`/api/decisions/${decision.id}/retry`, 'POST'))}>Try again</Button>
-							{@render undo(decision)}
+							{@render editOrUndo(decision)}
 						{/snippet}
 					</DecisionLine>
 				{/each}
@@ -104,7 +130,7 @@ const publish = () =>
 		<ul class="paper-card divide-y">
 			{#each ready as decision (decision.id)}
 				<DecisionLine {decision}>
-					{#snippet actions()}{@render undo(decision)}{/snippet}
+					{#snippet actions()}{@render editOrUndo(decision)}{/snippet}
 				</DecisionLine>
 			{/each}
 		</ul>

@@ -1,5 +1,5 @@
 import type { ArchiveFileRow, TreeSummary } from '@pyqs/core/db/archive';
-import type { BatchResult, PublishItem } from '@pyqs/core/db/decisions';
+import type { Batch, BatchResult } from '@pyqs/core/db/decisions';
 import type { ClosablePullRequest, Job } from '@pyqs/core/db/jobs';
 import type { ImportRow } from '@pyqs/core/db/submissions';
 import type { SignedUpload } from '@pyqs/core/storage';
@@ -19,7 +19,7 @@ export function createApi(url = setting('REVIEW_URL'), secret = setting('JOB_SEC
 	}
 
 	return {
-		startBatch: () => call<{ batch: { id: string; items: PublishItem[] } | null }>('POST', 'batch').then((r) => r.batch),
+		startBatch: () => call<{ batch: Batch | null }>('POST', 'batch').then((r) => r.batch),
 		finishBatch: (id: string, result: BatchResult) => call<void>('PUT', 'batch', { id, ...result }),
 		fileUrl: (key: string) => call<{ url: string }>('GET', `files/${key}`).then((r) => r.url),
 		listArchive: () => call<{ path: string; blob_sha: string }[]>('GET', 'archive'),
