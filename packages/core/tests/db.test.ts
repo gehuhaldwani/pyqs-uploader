@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test';
+import { beforeEach, describe, expect, spyOn, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { findArchive, listArchive, removeArchiveFiles, saveArchiveFiles, saveTree } from '../src/db/archive';
 import {
@@ -77,6 +77,18 @@ beforeEach(async () => {
 	await saveTree(db, { sha: 'x', folders: ['bca', FOLDER], files: {} }, NOW);
 });
 
+/** Publishes everything that is ready, as pressing Publish on an up-to-date list does. */
+const publishAll = async (to: typeof db, by: number, now: number, skipCi = false) => {
+	const ready = (await listOpenDecisions(to)).filter((d) => d.status === 'ready');
+	return createBatch(
+		to,
+		by,
+		ready.map((d) => d.id),
+		now,
+		skipCi
+	);
+};
+
 const status = (code: number) => expect.objectContaining({ status: code });
 const fails = async (promise: Promise<unknown>, code: number) => {
 	const error = await promise.then(
@@ -104,6 +116,11 @@ describe('uploads', () => {
 		await fails(completeUpload(db, store, a.id, a.ticket, NOW + 3600), 410);
 		files.set(`pdf/${a.id}`, { size: 99, isPdf: true });
 		await fails(completeUpload(db, store, a.id, a.ticket, NOW), 400);
+		await fails(completeUpload(db, store, a.id, a.ticket, NOW), 400);
+		expect(files.size).toBe(1);
+		expect(statusOf(a.id)).toBe('awaiting_file');
+		expect(await cleanup(db, store, NOW + 600)).toEqual({ files: 0, more: false });
+		await cleanup(db, store, NOW + 3601);
 		expect(files.size).toBe(0);
 		expect(statusOf(a.id)).toBeUndefined();
 		const b = await createUpload(db, store, input(), NOW);
@@ -168,6 +185,34 @@ describe('decisions', () => {
 		await decide(db, 1, { ...add(id), action: 'replace', archive: { path, sha: `sha-${path}` } }, NOW);
 	});
 
+	test('a copy that was corrected to another exam is not rejected along', async () => {
+		const names = [
+			'tcs101_midsem_2026_sep_3.pdf',
+			'tcs999_midsem_2026_sep_3.pdf',
+			'tcs101_midsem_2_2026_sep_3.pdf',
+			'tcs101_midsem_1_2026_sep_3.pdf'
+		];
+		const [a, same, otherCode, otherNumber] = [await addPending(), await addPending(), await addPending(), await addPending()];
+		await updateDetails(db, otherCode, { folder: FOLDER, details: details(names[1]) }, NOW);
+		await updateDetails(db, otherNumber, { folder: FOLDER, details: details(names[2]) }, NOW);
+		const decided = await decide(db, 1, add(a, names[3], { rejectOthers: [same, otherCode, otherNumber] }), NOW);
+		expect(decided.rejected).toEqual([same]);
+		expect([a, same, otherCode, otherNumber].map(statusOf)).toEqual(['decided', 'rejected', 'pending', 'pending']);
+	});
+
+	test('only the papers on the confirmed list are published', async () => {
+		const [a, b] = [await addPending(), await addPending()];
+		const first = await decide(db, 1, add(a), NOW);
+		const later = await decide(db, 2, add(b, 'tcs102_midsem_2026_sep_3.pdf'), NOW);
+		await undo(db, first.id, NOW);
+		await fails(createBatch(db, 1, [first.id, later.id], NOW), 409);
+		await fails(createBatch(db, 1, ['unknown'], NOW), 409);
+		await fails(createBatch(db, 1, [], NOW), 409);
+		const again = await decide(db, 1, add(a), NOW);
+		expect((await createBatch(db, 1, [again.id], NOW)).count).toBe(1);
+		expect((await listOpenDecisions(db)).find((d) => d.id === later.id)?.status).toBe('ready');
+	});
+
 	test('choosing one copy rejects the others, and undo brings papers back', async () => {
 		const [a, b] = [await addPending(), await addPending()];
 		await decide(db, 1, add(a, undefined, { rejectOthers: [a, b] }), NOW);
@@ -210,7 +255,7 @@ describe('editing a decision', () => {
 		const id = await addPending();
 		await decide(db, 1, add(id), NOW);
 		const [decision] = await listOpenDecisions(db);
-		await createBatch(db, 1, NOW);
+		await publishAll(db, 1, NOW);
 		await fails(reopen(db, decision.id, NOW), 409);
 		expect(statusOf(id)).toBe('decided');
 	});
@@ -218,7 +263,7 @@ describe('editing a decision', () => {
 
 describe('publishing', () => {
 	async function publish(results: (ids: string[]) => { id: string; error: string | null }[]) {
-		await createBatch(db, 1, NOW);
+		await publishAll(db, 1, NOW);
 		const batch = await startBatch(db);
 		if (!batch) throw new Error('no batch');
 		await finishBatch(db, batch.id, { commit: 'abc', results: results(batch.items.map((i) => i.id)) }, NOW);
@@ -241,18 +286,18 @@ describe('publishing', () => {
 
 	test('a batch keeps the choice to skip CI, also when its job starts again', async () => {
 		await decide(db, 1, add(await addPending()), NOW);
-		await createBatch(db, 1, NOW, true);
+		await publishAll(db, 1, NOW, true);
 		expect(await startBatch(db)).toMatchObject({ skip_ci: 1 });
 		expect(await startBatch(db)).toMatchObject({ skip_ci: 1 });
 		expect((await listHistory(db)).batches[0].skip_ci).toBe(1);
 	});
 
 	test('one batch at a time, and nothing to publish is an error', async () => {
-		await fails(createBatch(db, 1, NOW), 409);
+		await fails(publishAll(db, 1, NOW), 409);
 		await decide(db, 1, add(await addPending()), NOW);
-		await createBatch(db, 1, NOW);
+		await publishAll(db, 1, NOW);
 		await decide(db, 1, add(await addPending('tcs102_midsem_2026.pdf'), 'tcs102_midsem_2026.pdf'), NOW);
-		await fails(createBatch(db, 2, NOW), 409);
+		await fails(publishAll(db, 2, NOW), 409);
 		expect((await listOpenDecisions(db)).map((d) => d.status).sort()).toEqual(['publishing', 'ready']);
 	});
 
@@ -343,7 +388,8 @@ test('cleanup removes published, abandoned and old rejected files only', async (
 	const abandoned = (await createUpload(db, store, input('tcs104_midsem_2026.pdf'), NOW)).id;
 	db.raw.run("UPDATE submissions SET status = 'published' WHERE id = ?", [published]);
 	await decide(db, 1, { submissionId: rejected, action: 'reject', reason: 'other' }, NOW);
-	expect(await cleanup(db, store, NOW + 60)).toEqual({ files: 1, more: false });
+	expect(await cleanup(db, store, NOW + 60)).toEqual({ files: 0, more: false });
+	expect(await cleanup(db, store, NOW + 601)).toEqual({ files: 1, more: false });
 	await cleanup(db, store, NOW + 31 * 86400);
 	expect([...files.keys()]).toEqual([`pdf/${waiting}`]);
 	expect(statusOf(abandoned)).toBeUndefined();
@@ -384,4 +430,146 @@ test('the queue comes in pages that together hold everything once', async () => 
 	}
 	expect(pages).toBe(3);
 	expect(seen.sort()).toEqual(rows.map((r) => r.source_ref));
+});
+
+test('parallel reservations enforce the network, daily and byte limits', async () => {
+	const reserve = (networkHash: string) => createUpload(db, store, input(undefined, { networkHash }), NOW);
+	const attempts = await Promise.allSettled(Array.from({ length: 60 }, () => reserve('same')));
+	expect(attempts.filter((a) => a.status === 'fulfilled')).toHaveLength(30);
+	expect(attempts.filter((a) => a.status === 'rejected' && a.reason.status === 429)).toHaveLength(30);
+	expect(row('SELECT count(*) AS n FROM submission_keys')).toEqual({ n: 30 });
+	db.raw.run('UPDATE submissions SET size=? WHERE id=(SELECT id FROM submissions LIMIT 1)', [MAX_INBOX_BYTES - 3000]);
+	expect((await Promise.allSettled([reserve('b'), reserve('c')])).filter((a) => a.status === 'fulfilled')).toHaveLength(1);
+	await cleanup(db, store, NOW + 3601);
+	db.raw.run('WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<269) INSERT INTO abandoned_uploads SELECT ? FROM n', [NOW]);
+	await fails(createUpload(db, store, input(), NOW + 3602), 503);
+});
+
+test('undo clears page edits and returns the original name, edit rolls back on a key failure', async () => {
+	const submission = await addPending();
+	const { id, target } = await decide(
+		db,
+		1,
+		add(submission, 'tcs999_midsem_2026.pdf', { folder: 'bca', pages: [{ page: 1, half: 'left', turn: 0 }] }),
+		NOW
+	);
+	expect(target).toBe('bca/tcs999_midsem_2026.pdf');
+	db.raw.exec("CREATE TRIGGER fail_keys BEFORE INSERT ON submission_keys BEGIN SELECT RAISE(ABORT,'key failure'); END;");
+	await expect(reopen(db, id, NOW)).rejects.toThrow('key failure');
+	expect(statusOf(submission)).toBe('decided');
+	await undo(db, id, NOW);
+	expect((await listQueue(db)).submissions[0]).toMatchObject({ folder: FOLDER, pages: null, details: JSON.stringify(input().details) });
+});
+
+test('cleanup claims a rejection before storage and retries after failure', async () => {
+	const submissionId = await addPending();
+	const { id, target } = await decide(db, 1, { submissionId, action: 'reject', reason: 'other' }, NOW);
+	expect(target).toBeNull();
+	const later = NOW + 31 * 86400;
+	await expect(
+		cleanup(
+			db,
+			{
+				...store,
+				remove: async () => {
+					await fails(undo(db, id, later), 409);
+					throw new Error('offline');
+				}
+			},
+			later
+		)
+	).rejects.toThrow('offline');
+	expect((await listHistory(db)).decisions[0].can_undo).toBe(0);
+	expect(files.size).toBe(1);
+	await cleanup(db, store, later);
+	expect(files.size).toBe(0);
+});
+
+test('maintainers cannot remove each other simultaneously', async () => {
+	const results = await Promise.allSettled([removeMaintainer(db, 1, 2), removeMaintainer(db, 2, 1)]);
+	expect(results.filter((r) => r.status === 'rejected' && r.reason.status === 409)).toHaveLength(1);
+	expect(row('SELECT sum(active) AS n FROM maintainers')).toEqual({ n: 1 });
+});
+
+test('history breaks ties by id and includes old batches', async () => {
+	const submission = await addPending();
+	for (let i = 0; i < 305; i++) {
+		const { id } = await decide(db, 1, add(submission), NOW);
+		await undo(db, id, NOW);
+	}
+	db.raw.run(
+		"WITH RECURSIVE n(i) AS (VALUES(1) UNION ALL SELECT i+1 FROM n WHERE i<55) INSERT INTO batches(id,status,created_at,created_by) SELECT i,'done',i,1 FROM n"
+	);
+	db.raw.run("UPDATE decisions SET batch_id='1'");
+	const first = await listHistory(db);
+	expect(first.decisions).toHaveLength(200);
+	expect(first.batches).toHaveLength(51);
+	const second = await listHistory(db, first.next);
+	expect(second.batches.map((b) => b.id)).toEqual(['1']);
+	expect(second.next).toBeNull();
+	const ids = [...first.decisions, ...second.decisions].map((d) => d.id);
+	expect(ids).toEqual([...new Set(ids)].sort().reverse());
+	expect(ids).toHaveLength(305);
+	await fails(listHistory(db, 'bogus'), 400);
+});
+
+test('an old PR gets an hour from import', async () => {
+	const result = await importSubmissions(
+		db,
+		'github_pr',
+		[
+			{
+				source_ref: '1',
+				source_path: null,
+				folder: FOLDER,
+				details: input().details,
+				original_name: 'x',
+				size: 100,
+				contributor: null,
+				created_at: 1
+			}
+		],
+		NOW
+	);
+	await cleanup(db, store, NOW + 10);
+	expect(statusOf(result.waiting[0].id)).toBe('awaiting_file');
+});
+
+test('Drive approval requires a checksum when configured', async () => {
+	const id = await addPending();
+	db.raw.run("UPDATE submissions SET source='drive',source_ref='abc'");
+	const config = { url: 'https://drive.test', key: 'test' };
+	const mock = spyOn(globalThis, 'fetch').mockResolvedValue(new Response(null, { status: 503 }));
+	try {
+		await fails(decide(db, 1, add(id), NOW, config), 503);
+		expect(statusOf(id)).toBe('pending');
+		mock.mockResolvedValue(Response.json({ md5Checksum: 'a'.repeat(32) }));
+		// Not looked at, or changed by the library since it was opened.
+		for (const seenMd5 of [undefined, 'b'.repeat(32)]) {
+			mock.mockResolvedValue(Response.json({ md5Checksum: 'a'.repeat(32) }));
+			await fails(decide(db, 1, add(id, undefined, { seenMd5 }), NOW, config), 409);
+			expect(statusOf(id)).toBe('pending');
+		}
+		mock.mockResolvedValue(Response.json({ md5Checksum: 'a'.repeat(32) }));
+		await decide(db, 1, add(id, undefined, { seenMd5: 'a'.repeat(32) }), NOW, config);
+		expect(mock).toHaveBeenCalledTimes(4);
+		await publishAll(db, 1, NOW);
+		expect((await startBatch(db))?.items[0].drive_md5).toBe('a'.repeat(32));
+	} finally {
+		mock.mockRestore();
+	}
+});
+
+test('finishBatch scans the result array once even with missing decisions', async () => {
+	await decide(db, 1, add(await addPending()), NOW);
+	const batch = await publishAll(db, 1, NOW);
+	const prepare = spyOn(db, 'prepare');
+	await finishBatch(db, batch.id, { commit: null, results: [] }, NOW);
+	expect(
+		prepare.mock.calls
+			.flat()
+			.join(' ')
+			.match(/json_each/g)
+	).toHaveLength(1);
+	expect((await listOpenDecisions(db))[0].error).toBe('The publish job stopped early.');
 });

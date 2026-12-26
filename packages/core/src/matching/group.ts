@@ -1,7 +1,6 @@
-import { missingDetails, type PaperDetails, splitPath } from '../naming/details';
-import { parsePyqName, parseUploadedFilename } from '../naming/scheme';
+import { missingDetails, type PaperDetails } from '../naming/details';
 import type { PageEdit } from '../pages';
-import { addsDate, examKeys } from './keys';
+import { addsDate, archiveDetails, compareDetails, examKeys, hasOtherNumber } from './keys';
 
 export interface Candidate {
 	id: string;
@@ -39,8 +38,7 @@ export interface ExamGroup {
 }
 
 export function archiveCopy(file: { path: string; blob_sha: string; size: number }): ArchiveCopy {
-	const name = splitPath(file.path).name.replace(/\.pdf$/i, '');
-	return { ...file, details: parsePyqName(name) ?? parseUploadedFilename(name) };
+	return { ...file, details: archiveDetails(file.path) };
 }
 
 const SOURCE_ORDER = { drive: 0, upload: 1, github_pr: 2 };
@@ -76,8 +74,8 @@ export function groupExams(candidates: Candidate[], matches: { submission_id: st
 	for (const c of candidates) parent.set(c.id, c.id);
 	const firstWithKey = new Map<string, string>();
 	for (const c of candidates) {
-		// A sessional 1 and a sessional 2 are separate exams.
-		for (const key of examKeys(c.details).map((k) => `${k}|${c.details.type === 'sessional' ? (c.details.no ?? '') : ''}`)) {
+		// Sessional 1 and sessional 2 are separate exams, and so are mid sem 1 and mid sem 2.
+		for (const key of examKeys(c.details).map((k) => `${k}|${c.details.no ?? ''}`)) {
 			const other = firstWithKey.get(key);
 			if (other) parent.set(find(c.id), find(other));
 			else firstWithKey.set(key, c.id);
@@ -97,8 +95,13 @@ export function groupExams(candidates: Candidate[], matches: { submission_id: st
 		const files = new Map(
 			sorted.flatMap((c) => archiveBySubmission.get(c.id) ?? []).map((m) => [m.path, { path: m.path, blob_sha: m.blob_sha, size: m.size }])
 		);
-		const archive = [...files.values()].map(archiveCopy).sort((a, b) => a.path.localeCompare(b.path));
 		const first = sorted[0];
+		// The closest copy comes first, because the review screen starts by comparing with it.
+		const conflicts = (a: ArchiveCopy) => (a.details ? compareDetails(first.details, a.details).filter((d) => d.level === 'warning').length : 9);
+		const archive = [...files.values()]
+			.map(archiveCopy)
+			.filter(({ details }) => !details || sorted.some((c) => !hasOtherNumber(c.details, details)))
+			.sort((a, b) => conflicts(a) - conflicts(b) || a.path.localeCompare(b.path));
 		const missing = missingDetails(first.details);
 		const dated = archive.some((a) => a.details && sorted.some((c) => addsDate(c.details, a.details as PaperDetails)));
 		return {

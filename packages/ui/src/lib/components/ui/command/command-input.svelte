@@ -8,8 +8,12 @@
 		ref = $bindable(null),
 		class: className,
 		value = $bindable(""),
+		listId,
 		...restProps
-	}: CommandPrimitive.InputProps = $props();
+	}: CommandPrimitive.InputProps & {
+		/** The id of the list this field filters. */
+		listId?: string;
+	} = $props();
 </script>
 
 <div data-slot="command-input-wrapper" class="p-1 pb-0">
@@ -24,7 +28,7 @@
 			{...restProps}
 		>
 			{#snippet child({ props })}
-				<InputGroup.Input {...props} bind:value bind:ref />
+				<InputGroup.Input {...props} aria-controls={listId} bind:value bind:ref />
 			{/snippet}
 		</CommandPrimitive.Input>
 		<InputGroup.Addon>

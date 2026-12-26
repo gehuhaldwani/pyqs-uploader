@@ -4,7 +4,8 @@ import { STEP, STEPS, type Step } from '@pyqs/core/naming/schema';
 import { REPO_URL, SITE_URL, siteFolderUrl } from '@pyqs/core/site';
 import * as Card from '@pyqs/ui/card';
 import Doodle from '@pyqs/ui/doodle';
-import { untrack } from 'svelte';
+import { tick, untrack } from 'svelte';
+import { SvelteSet } from 'svelte/reactivity';
 import SiteHeader from '#lib/components/SiteHeader.svelte';
 import DraftBanner from '#lib/components/wizard/DraftBanner.svelte';
 import Stepper from '#lib/components/wizard/Stepper.svelte';
@@ -45,6 +46,23 @@ const steps = [
 	{ step: STEP.credits, Component: StepCredits },
 	{ step: STEP.review, Component: StepReview }
 ] as const;
+
+/** Steps are built when they are first shown, which keeps the page quick to start on slow phones. */
+const opened = new SvelteSet<Step>([untrack(() => wizard.step)]);
+let heading = $state<HTMLElement | null>(null);
+let last: Step = untrack(() => wizard.step);
+
+$effect.pre(() => {
+	opened.add(wizard.step);
+});
+
+// Moving the focus to the new step's title makes screen readers say it, and keeps Tab in the right place.
+$effect(() => {
+	const step = wizard.step;
+	if (step === last) return;
+	last = step;
+	void tick().then(() => heading?.focus());
+});
 </script>
 
 <svelte:head>
@@ -53,7 +71,7 @@ const steps = [
 
 <SiteHeader backHref={siteFolderUrl(wizard.data.folder)} />
 
-<main class="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pt-8 pb-10">
+<main id="main" tabindex="-1" class="outline-none mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pt-8 pb-10">
 	<section class="animate-rise relative pr-0 sm:pr-24">
 		<Doodle name="papers" class="text-foreground animate-bob absolute top-0 right-0 hidden size-20 rotate-6 sm:block" />
 		<p class="scribble text-lg">Got a paper we're missing?</p>
@@ -86,15 +104,17 @@ const steps = [
 	<form enctype="multipart/form-data" method="POST" novalidate use:enhance>
 		<Card.Root>
 			<Card.Header>
-				<p class="scribble text-sm">step {wizard.step} of {STEPS.length}</p>
-				<Card.Title>{STEPS[wizard.step - 1].title}</Card.Title>
+				<p class="scribble text-sm" aria-hidden="true">step {wizard.step} of {STEPS.length}</p>
+				<Card.Title tag="h2" bind:ref={heading} tabindex={-1} class="outline-none">
+					<span class="sr-only">Step {wizard.step} of {STEPS.length}: </span>{STEPS[wizard.step - 1].title}
+				</Card.Title>
 				<Card.Description>{DESCRIPTIONS[wizard.step]}</Card.Description>
 			</Card.Header>
 			<Card.Content>
-				<!-- Every step stays mounted (keeps file inputs and proxies alive); only the current one is shown. -->
+				<!-- A step that was opened stays mounted (keeps file inputs and proxies alive); only the current one is shown. -->
 				{#each steps as { step, Component } (step)}
 					<section hidden={wizard.step !== step} aria-label={STEPS[step - 1].title}>
-						<Component />
+						{#if opened.has(step)}<Component />{/if}
 					</section>
 				{/each}
 			</Card.Content>

@@ -21,15 +21,18 @@ export const EMPTY_DETAILS: PaperDetails = {
 	set: ''
 };
 
+export const MAX_CODE = 20;
+export const MAX_SET = 10;
+export const MAX_FILENAME = 255;
 export const paperDetailsSchema = z.object({
-	subjects: z.array(z.object({ code: z.string().max(20), specialization: z.string().max(20) })).max(6),
+	subjects: z.array(z.object({ code: z.string().max(MAX_CODE), specialization: z.string().max(MAX_CODE) })).max(6),
 	type: z.enum(EXAM_TYPES).nullable(),
 	no: z.number().int().min(0).max(9).nullable(),
 	back: z.boolean(),
 	year: z.number().int().min(2000).max(2099).nullable(),
 	month: z.number().int().min(1).max(12).nullable(),
 	date: z.number().int().min(1).max(31).nullable(),
-	set: z.string().max(10),
+	set: z.string().max(MAX_SET),
 	notes: z.array(z.string().max(200)).max(10).optional()
 });
 
@@ -74,6 +77,7 @@ export function targetPath(folder: string | null, details: PaperDetails): PathRe
 		return { ok: false, problem: "That month doesn't have that day." };
 	}
 	const name = buildPyqName(full);
+	if (name.length + 4 > MAX_FILENAME) return { ok: false, problem: 'The file name is too long. Shorten the subject details.' };
 	if (!isValidPyqName(name)) return { ok: false, problem: "These details don't make a valid file name." };
 	return { ok: true, path: `${folder}/${name}.pdf` };
 }

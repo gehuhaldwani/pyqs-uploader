@@ -36,17 +36,24 @@ const FILES_PER_CALL = 30;
 export async function cleanup(db: Database, store: FileStore, now: number): Promise<{ files: number; more: boolean }> {
 	const { results } = await db
 		.prepare(
-			`SELECT id, file_key, status FROM submissions WHERE file_key IS NOT NULL AND (
+			`UPDATE submissions SET deleting = 1 WHERE id IN (
+				SELECT id FROM submissions WHERE file_key IS NOT NULL AND coalesce(ticket_expires_at,0) < ?4 AND (
 				status = 'published'
 				OR (status = 'rejected' AND updated_at < ?1)
-				OR (status = 'awaiting_file' AND created_at < ?2)
-			) LIMIT ?3`
+				OR (status = 'awaiting_file' AND updated_at < ?2)
+			) LIMIT ?3) RETURNING id,file_key`
 		)
-		.bind(now - REJECTED_FILE_SECONDS, now - ABANDONED_UPLOAD_SECONDS, FILES_PER_CALL)
-		.all<{ id: string; file_key: string; status: string }>();
+		.bind(now - REJECTED_FILE_SECONDS, now - ABANDONED_UPLOAD_SECONDS, FILES_PER_CALL, now)
+		.all<{ id: string; file_key: string }>();
 	await Promise.all(results.map((row) => store.remove(row.file_key)));
 	const ids = JSON.stringify(results.map((r) => r.id));
 	await db.batch([
+		db.prepare('DELETE FROM abandoned_uploads WHERE created_at <= ?').bind(now - 86400),
+		db
+			.prepare(
+				"INSERT INTO abandoned_uploads SELECT created_at FROM submissions WHERE source = 'upload' AND status = 'awaiting_file' AND id IN (SELECT value FROM json_each(?)) AND created_at > ?"
+			)
+			.bind(ids, now - 86400),
 		db.prepare("DELETE FROM submissions WHERE status = 'awaiting_file' AND id IN (SELECT value FROM json_each(?))").bind(ids),
 		db.prepare('UPDATE submissions SET file_key = NULL WHERE id IN (SELECT value FROM json_each(?))').bind(ids),
 		db.prepare('UPDATE submissions SET network_hash = NULL WHERE network_hash IS NOT NULL AND created_at < ?').bind(now - NETWORK_HASH_SECONDS),

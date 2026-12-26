@@ -151,6 +151,10 @@ Other changes:
 - 30 submissions an hour per network. It is this high because many students share the campus IP address.
 - 300 submissions a day in total, and none once waiting files reach 4 GB of the 5 GB. The form then says the inbox is full and keeps the student's draft.
 
+Reservations check all three limits in the same insert. Invalid and unfinished uploads hold their space until cleanup, and count for the whole day even after deletion. A signed link must expire before cleanup can delete its file.
+
+Subject codes and specializations allow 20 characters each, sets 10 and file names 255 including the extension. JSON requests allow 64 KiB, or 8 MiB for archive, submission and batch jobs.
+
 All these numbers live in [`limits.ts`](../packages/core/src/limits.ts).
 
 ## 7. Review app
@@ -171,7 +175,7 @@ GitHub App sign-in with `state` and PKCE. The server looks up the user's numeric
 
 - Archive copies on the left, candidates on the right, pages scrolling together. Zoom and rotate.
 - Editable details: subjects, type, number, back, date, set, folder. The final path updates live.
-- Actions, each with a keyboard shortcut:
+- Actions, each with a keyboard shortcut that can be turned off in Settings. After each one a message offers **Undo** for 10 seconds, which puts the paper back as it was sent. Shortcuts that decide do nothing while a button has keyboard focus:
 
 | Action | Result |
 | --- | --- |
@@ -181,17 +185,19 @@ GitHub App sign-in with `state` and PKCE. The server looks up the user's numeric
 | **Reject** | Reasons: already have it, unreadable, wrong paper, not a question paper, other |
 
 - **Edit pages** rotates, splits, reorders and removes pages of the candidate. The browser only shows the result. `submissions.pages` keeps the list of pages, and the publish job makes the new PDF, so no edited copy is stored and the original stays as it is. **Use details only** ignores these changes.
-- Library papers open in the same viewer. The Worker passes the file through from Google Drive without reading it. Without `DRIVE_API_KEY` they open in Google's viewer, which has no page tools.
-- Choosing one candidate offers to reject the others as "already have it".
+- Library papers open in the same viewer. The Worker passes the file through from Google Drive without reading it. A library file can only be added or used as a replacement once the viewer has opened it. The decision carries that file's checksum, and is refused if the library has changed the file since. Without `DRIVE_API_KEY` they open in Google's viewer, which has no page tools.
+- Choosing one candidate offers to reject the others as "already have it". If the details were corrected to another exam, the other copies stay in the queue. The server checks this again, because someone may have corrected another copy in the meantime.
+- Corrections that are neither saved nor decided on stay in the browser tab, so going to another paper and back keeps them.
+- Replacing or renaming an archive copy with a different exam number asks first.
 - A copy that adds a date to the archive paper is shown first. Otherwise the library scan is.
 - When the chosen file has no month or day but another copy does, the date is filled in from that copy.
 - If edited details match an archive paper, it opens beside the candidate straight away and the edits stay. When the names are identical, **Add** is hidden.
 
-**Ready to publish.** Every decision waiting to go out, as a plain list of files added, replaced and renamed, with **Edit** and **Undo** on each and one **Publish** button. **Edit** opens the paper again with the details and page changes it was decided with. **Undo** puts it back as it was sent. **Skip CI** saves the papers to the archive without starting a site build. It is off for every new publish.
+**Ready to publish.** Every decision waiting to go out, as a plain list of files added, replaced and renamed, with **Edit** and **Undo** on each and one **Publish** button. **Edit** opens the paper again with the details and page changes it was decided with. **Undo** puts it back as it was sent. Publishing asks first and says what will change. Only the papers on the list are published, so one approved in the meantime waits for the next time. Clearing **Update the site right away** (skip CI) saves the papers to the archive without starting a site build. It is on for every new publish.
 
-**History.** Past batches with their commit, who decided, and any failures with **Try again**.
+**History.** The newest 200 decisions appear first, and **Show older decisions** adds more. In the API, pass the returned `next` as `before` for older decisions. Each page includes the batches it mentions, plus the newest 50 batches on the first page. Past batches with their commit, who decided, and any failures with **Try again**.
 
-**Settings.** Maintainers, storage used, last run of each job, and **Scan Drive now**.
+**Settings.** At least one maintainer must stay active. Maintainers, storage used, last run of each job, and **Scan Drive now**.
 
 ### Working together
 
@@ -206,8 +212,9 @@ Opening an exam claims its submissions for 10 minutes, renewed while the page is
 | `GET /api/archive?code=` or `?folder=` | Related archive papers |
 | `PATCH /api/submissions/:id` | Correct details or folder |
 | `POST /api/claims` | Claim, renew or take over |
-| `POST /api/decisions`, `DELETE /api/decisions/:id`, `POST /api/decisions/:id/retry` | Decide, undo, try again |
-| `POST /api/batches`, `GET /api/batches` | Publish all ready decisions, and history |
+| `GET /api/submissions/:id/version` | Checksum of a library paper, sent back as `seenMd5` when deciding |
+| `POST /api/decisions`, `DELETE /api/decisions/:id`, `POST /api/decisions/:id/retry` | Decide (returns `{ id, target, rejected }`, with a null target for rejection and the ids of the other copies rejected), undo, try again |
+| `POST /api/batches`, `GET /api/batches` | Publish the listed decisions, and history |
 | `POST /api/run/:job` | Start a job |
 | `/api/settings`, `/api/maintainers`, `/api/redirects` | Settings |
 | `/api/jobs/*` | Used by Actions only |
@@ -224,14 +231,16 @@ Archive PDFs load from `raw.githubusercontent.com`. Drive PDFs use Google's embe
    - the target does not exist, unless it is the file being replaced;
    - the target doesn't clash with a name or folder that differs only in case;
    - the archive file still has the blob the maintainer saw.
-3. Get new files from the review app or Drive, and check that they are readable PDFs under 25 MiB.
+3. For Drive additions and replacements the review app saves the Drive MD5 at approval when configured. If metadata is unavailable the decision waits for another try. Publishing compares the original bytes before editing and asks for a new review if they changed. Older decisions without a checksum still work. Get new files from the review app or Drive, and check that they are readable PDFs under 25 MiB.
 4. Apply everything, then make **one commit** as the bot, with contributor credits a `Pyqs-Batch: <id>` line and one `Pyqs-Decision: <id>` line per paper. Names lose every character that could mean something to Git or GitHub.
 5. Push normally, never with force. If `main` moved, fetch and start again from step 2, up to three times.
 6. Report results. The app marks decisions done, then the cleanup job deletes the published PDFs from the bucket.
 
+If only part of a sheet is kept, the job renders the chosen pages into a fresh PDF so shared resources cannot reveal removed content. These pages lose selectable text. Rendering targets 200 dpi and reduces resolution to fit the size limit. Complete sheets can keep their original images and text.
+
 One bad file fails only its own decision. If a run dies after pushing, the next run finds these lines and marks the papers done instead of publishing twice.
 
-With **Skip CI**, the commit title ends in `[skip ci]`, so GitHub starts neither the deploy nor the thumbnail workflow. The choice is stored with the batch and survives a retry. Nothing is lost: both workflows compare the whole archive, so the next push, or a manual run, catches up.
+Without a site update, the commit title ends in `[skip ci]`, so GitHub starts neither the deploy nor the thumbnail workflow. The choice is stored with the batch and survives a retry. Nothing is lost: both workflows compare the whole archive, so the next push, or a manual run, catches up.
 
 The push uses the App's token, not the default `GITHUB_TOKEN`, whose pushes would not trigger the papers repo's deploy and thumbnail workflows.
 
@@ -248,6 +257,10 @@ Workflow logs are public, so jobs print IDs and counts, never contributor names 
 | `cleanup` | Daily | Deletes rejected files after 30 days, abandoned uploads after 1 hour, old sessions and network hashes |
 | `import-prs` | Once | Copies open bot PRs into the inbox. It only reads from GitHub |
 | `close-prs` | After each publish | Comments on the old PR of each decided paper, closes it and deletes its branch |
+
+Cleanup claims files in D1 before deleting them. Undo stops at that point and a failed deletion is retried. The hour for PR imports starts from import or the latest upload link, regardless of PR age. A closed PR whose branch deletion failed is retried without commenting again.
+
+Publish calls the same serialized archive workflow as the daily schedule. Only sync jobs share that queue, so a scheduled sync cannot displace a waiting publish.
 
 Jobs send changes in chunks of about 200 rows, so no request comes near the CPU limit. They are Actions rather than Cloudflare cron triggers because SvelteKit's adapter owns the Worker and has no scheduled handler.
 

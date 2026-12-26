@@ -2,7 +2,7 @@
 import { REJECT_REASONS, type RejectReason } from '@pyqs/core/db/types';
 import { CLAIM_SECONDS } from '@pyqs/core/limits';
 import { type ArchiveCopy, archiveCopy, type Candidate, type ExamGroup } from '@pyqs/core/matching/group';
-import { addsDate, compareDetails, examCodes, examKeys, fillDate, isSameExam, mergeDetails } from '@pyqs/core/matching/keys';
+import { addsDate, compareDetails, describeSameExam, examCodes, fillDate, hasOtherNumber, isSameExam, mergeDetails } from '@pyqs/core/matching/keys';
 import { type PaperDetails, splitPath, targetPath } from '@pyqs/core/naming/details';
 import type { PageEdit } from '@pyqs/core/pages';
 import { Button } from '@pyqs/ui/button';
@@ -17,9 +17,13 @@ import { ApiError, api, messageOf } from '#lib/api.js';
 import { PILES, viewGroups } from '#lib/filters.js';
 import { agoText, dateText, examText, SOURCE_LABELS, sizeText, subjectsText } from '#lib/format.js';
 import { queue } from '#lib/queue.svelte.js';
+import { shortcuts } from '#lib/shortcuts.svelte.js';
+import { toastDecision } from '#lib/take-back.js';
+import { editKey, type PageEdits, unsaved } from '#lib/unsaved.js';
 import { view } from '#lib/view.svelte.js';
 import { goto } from '$app/navigation';
 import { page } from '$app/state';
+import ConfirmDialog from './ConfirmDialog.svelte';
 import DetailsEditor from './DetailsEditor.svelte';
 
 interface Props {
@@ -41,8 +45,13 @@ const firstChoice = untrack(() => {
 	const dated = group.candidates.find((c) => group.archive.some((a) => a.details && addsDate(c.details, a.details)));
 	return dated ?? group.candidates[0];
 });
-let candidateId = $state(firstChoice.id);
-let archivePath = $state<string | null>(untrack(() => editingArchive ?? group.archive[0]?.path ?? null));
+const copyIds = untrack(() => group.candidates.map((c) => c.id));
+/** Corrections from an earlier visit in this tab. */
+const { key: keptKey, form: kept, pages: keptPages } = unsaved.get(copyIds, editing ? editKey(editing.id) : undefined);
+/** One key for the whole visit. Corrections to another copy, made before the two were one exam, then stay as they are. */
+const formKey = keptKey ?? (editing ? editKey(editing.id) : crypto.randomUUID());
+let candidateId = $state(kept?.candidateId ?? firstChoice.id);
+let archivePath = $state<string | null>(untrack(() => kept?.archivePath ?? editingArchive ?? group.archive[0]?.path ?? null));
 /** An archive paper the maintainer picked by hand from the related list. */
 let picked = $state.raw<ArchiveCopy | null>(null);
 let related = $state.raw<ArchiveCopy[]>([]);
@@ -52,10 +61,9 @@ let busy = $state(false);
 
 const candidate = $derived(group.candidates.find((c) => c.id === candidateId) ?? group.candidates[0]);
 /** Page changes made here, kept while switching between copies. */
-let pageEdits = $state.raw<Record<string, PageEdit[] | null>>({});
+let pageEdits = $state.raw<PageEdits>(keptPages);
 const pages = $derived(candidate.id in pageEdits ? pageEdits[candidate.id] : candidate.pages);
 const setPages = (next: PageEdit[] | null) => (pageEdits = { ...pageEdits, [candidate.id]: next });
-const others = $derived(group.candidates.filter((c) => c.id !== candidate.id));
 const reviewer = $derived(queue.reviewerOf(group.candidates));
 
 const copyOf = (details: PaperDetails): PaperDetails => JSON.parse(JSON.stringify(details));
@@ -72,23 +80,67 @@ function startingPoint(c: Candidate, a: ArchiveCopy | null) {
 }
 
 const initial = untrack(() =>
-	editing ? { details: copyOf(editing.details), fromCopies: false, folder: editing.folder ?? '' } : startingPoint(candidate, group.archive[0] ?? null)
+	editing
+		? { details: copyOf(editing.details), fromCopies: false, folder: editing.folder ?? '' }
+		: startingPoint(candidate, group.archive.find((a) => a.path === archivePath) ?? group.archive[0] ?? null)
 );
-let details = $state<PaperDetails>(initial.details);
+let details = $state<PaperDetails>(kept?.details ?? initial.details);
 let fromCopies = $state(initial.fromCopies);
-let folder = $state(initial.folder);
+let folder = $state(kept?.folder ?? initial.folder);
+
+const others = $derived(group.candidates.filter((c) => c.id !== candidate.id));
+/** Corrected details can describe another exam. Copies of the old one then have to stay in the queue. */
+const sameOthers = $derived(others.filter((c) => describeSameExam(c.details, details)));
+
+const written = $derived(JSON.stringify([details, folder]));
+/** What the form was filled with, to notice corrections. */
+let filledWith = $state(JSON.stringify([initial.details, initial.folder]));
+const corrected = $derived(written !== filledWith);
+const changed = $derived(corrected || Object.keys(pageEdits).length > 0);
+/** Set while saving or after deciding, when the screen still shows what is no longer unsaved. */
+let settled = $state(false);
+const pageEditsWithout = (ids: string[]) => Object.fromEntries(Object.entries(pageEdits).filter(([id]) => !ids.includes(id)));
+
+$effect(() => {
+	if (settled) return;
+	const own = corrected ? { details: $state.snapshot(details), folder } : { details: null, folder: null };
+	unsaved.set(formKey, changed ? { candidateId, archivePath, ...own } : null, pageEdits, copyIds);
+});
 
 const isFoundByEdit = (path: string) => path !== picked?.path && !group.archive.some((a) => a.path === path);
 
 function choose(next: { candidate?: string; archive?: string | null }) {
 	if (next.candidate !== undefined) candidateId = next.candidate;
 	if (next.archive !== undefined) archivePath = next.archive;
-	// Copies found through an edit are only shown. Taking their details would undo the edit.
-	if (next.candidate !== undefined || !isFoundByEdit(archivePath ?? '')) {
-		const chosen = [...group.archive, ...(picked ? [picked] : [])].find((a) => a.path === archivePath) ?? group.archive[0] ?? null;
-		({ details, folder, fromCopies } = startingPoint(candidate, chosen));
-	}
+	// Taking the copy's details would undo corrections, so those stay until they are discarded.
+	if (!corrected && (next.candidate !== undefined || !isFoundByEdit(archivePath ?? ''))) fillIn();
 	chosenAt = target.ok ? target.path : null;
+}
+
+/** Fills the form from the chosen copies. */
+function fillIn() {
+	const chosen = [...group.archive, ...(picked ? [picked] : [])].find((a) => a.path === archivePath) ?? group.archive[0] ?? null;
+	({ details, folder, fromCopies } = startingPoint(candidate, chosen));
+	filledWith = JSON.stringify([details, folder]);
+}
+
+const savedAs = (c: Candidate) => JSON.stringify([c.id, c.details, c.folder]);
+let lastSaved = untrack(() => savedAs(candidate));
+
+// Someone else can save other details while this is open. Without corrections here, the form follows them.
+$effect(() => {
+	const now = savedAs(candidate);
+	const { id } = candidate;
+	untrack(() => {
+		const same = JSON.parse(lastSaved)[0] === id;
+		if (same && now !== lastSaved && !corrected && !settled) fillIn();
+		lastSaved = now;
+	});
+});
+
+function discard() {
+	pageEdits = {};
+	fillIn();
 }
 
 const target = $derived(targetPath(folder || null, details));
@@ -111,7 +163,9 @@ const shownPath = $derived(archive?.path ?? '');
 const foundByEdit = $derived(archive !== null && isFoundByEdit(shownPath));
 const differences = $derived(archive?.details ? compareDetails(foundByEdit ? details : candidate.details, archive.details) : []);
 const sameName = $derived(target.ok && archive !== null && target.path === archive.path);
-const nameTaken = $derived(target.ok && !sameName && tree.papersFor(examKeys(details)).includes(target.path));
+const nameTaken = $derived(target.ok && !sameName && tree.papersFor(details).includes(target.path));
+/** The archive copy is another exam, such as sessional 1 when this is sessional 2. */
+const separate = $derived(archive?.details ? hasOtherNumber(details, archive.details) : false);
 
 const position = $derived.by(() => {
 	const list = viewGroups(queue.groups, view);
@@ -140,7 +194,8 @@ $effect(() => {
 	const timer = setTimeout(async () => {
 		try {
 			const found = await Promise.all(queries.map((query) => api<{ path: string; blob_sha: string; size: number }[]>(`/api/archive?${query}`)));
-			if (!stale) related = found.flat().map(archiveCopy);
+			// A paper with two codes is found once for each.
+			if (!stale) related = [...new Map(found.flat().map((a) => [a.path, archiveCopy(a)])).values()];
 		} catch (error) {
 			if (!stale) toast.error(`Couldn't look for copies in the archive. ${messageOf(error)}`);
 		}
@@ -164,9 +219,33 @@ async function takeOver() {
 	await queue.load();
 }
 
+/** The address of the waiting file that is open in the viewer. */
+let opened = $state<string | null>(null);
+/** Checksums of library files by the address they are shown from, and the last one for each paper. */
+const checksums: Record<string, { id: string; md5: string }> = {};
+const lastChecksum: Record<string, string> = {};
+
+function onopened(url: string | null) {
+	opened = url;
+	const file = url ? checksums[url] : undefined;
+	if (!file) return;
+	const last = lastChecksum[file.id];
+	if (last && last !== file.md5) {
+		toast.warning('The library changed this file', { description: 'Look at it again, and check any page changes you made.' });
+	}
+	lastChecksum[file.id] = file.md5;
+}
+
 const waitingFile = $derived.by(() => {
 	const id = candidate.id;
-	if (candidate.source === 'drive') return async () => `/api/submissions/${id}/drive`;
+	if (candidate.source === 'drive')
+		return async () => {
+			const { md5 } = await api<{ md5: string }>(`/api/submissions/${id}/version`);
+			// The browser keeps library files for a while, so each version needs its own address.
+			const url = `/api/submissions/${id}/drive?version=${md5}`;
+			checksums[url] = { id, md5 };
+			return url;
+		};
 	return async () => (await api<{ url: string }>(`/api/submissions/${id}/file`)).url;
 });
 const archiveFile = $derived.by(() => {
@@ -189,67 +268,100 @@ async function run(work: () => Promise<void>) {
 }
 
 /** Goes to the next paper straight away, and refreshes the queue behind it. */
-async function moveOn(done: string, decided: string[]) {
+async function moveOn(done: string, id: string, submission: string, rejected: string[] = []) {
+	const decided = [submission, ...rejected];
+	settled = true;
+	unsaved.set(formKey, null, pageEditsWithout(decided), copyIds);
+	unsaved.forget(decided);
 	const rest = group.candidates.find((c) => !decided.includes(c.id));
 	const next = rest ?? position.next ?? position.previous;
-	toast.success(done);
+	toastDecision(done, { id, submission, others: rejected.length });
 	if (editing) {
 		queue.drop(decided);
-		void queue.load();
 		return goto('/ready');
 	}
 	if (!next) view.search = '';
 	await goto(next ? `/exam/${next.id}` : '/');
 	queue.drop(decided);
-	void queue.load();
 }
 
 const saveDetails = () =>
 	run(async () => {
-		await api(`/api/submissions/${candidate.id}`, 'PATCH', { folder: folder || null, details, pages });
+		const sent = written;
+		const { id } = candidate;
+		const sentPages = pageEdits[id];
+		await api(`/api/submissions/${id}`, 'PATCH', { folder: folder || null, details, pages });
+		// Page changes to the other copies, or made while this was saving, are still unsaved.
+		const left = () => (pageEdits[id] === sentPages ? pageEditsWithout([id]) : pageEdits);
+		settled = true;
+		unsaved.set(formKey, null, left(), copyIds);
 		await queue.load();
+		filledWith = sent;
+		pageEdits = left();
+		settled = false;
 		toast.success('Details saved');
 	});
 
-const decide = (action: 'add' | 'replace' | 'use_details') =>
+type Approval = 'add' | 'replace' | 'use_details';
+let asking = $state<Approval>('replace');
+let askingOpen = $state(false);
+
+function decide(action: Approval) {
+	if (action === 'add' || !separate) return approve(action);
+	asking = action;
+	askingOpen = true;
+}
+
+const approve = (action: Approval) =>
 	run(async () => {
 		if (!target.ok) throw new Error(target.problem);
 		if (action === 'add') {
 			// Corrected details can turn out to be an exam we already have, so look again first.
-			const known = tree.papersFor(examKeys(details)).filter((path) => !copies.some((c) => c.path === path));
+			const known = tree.papersFor(details).filter((path) => !copies.some((c) => c.path === path));
 			if (known.length) {
 				await api(`/api/submissions/${candidate.id}`, 'PATCH', { folder: folder || null, details, pages });
 				await queue.load();
 				throw new Error('The archive already has this exam. Compare the two before you decide.');
 			}
 		}
-		await api('/api/decisions', 'POST', {
+		const submissionId = candidate.id;
+		const { id, rejected } = await api<{ id: string; rejected: string[] }>('/api/decisions', 'POST', {
 			action,
-			submissionId: candidate.id,
+			submissionId,
 			folder,
 			details,
 			pages,
 			archive: action === 'add' || !archive ? undefined : { path: archive.path, sha: archive.blob_sha },
-			rejectOthers: rejectOthers ? others.map((c) => c.id) : []
+			rejectOthers: rejectOthers ? sameOthers.map((c) => c.id) : [],
+			seenMd5
 		});
-		const decided = [candidate.id, ...(rejectOthers ? others.map((c) => c.id) : [])];
-		await moveOn(action === 'add' ? 'Paper added' : action === 'replace' ? 'File will be replaced' : 'Paper will be renamed', decided);
+		const done = action === 'add' ? 'Paper added' : action === 'replace' ? 'File will be replaced' : 'Paper will be renamed';
+		await moveOn(done, id, submissionId, rejected);
 	});
 
 const reject = () =>
 	run(async () => {
-		await api('/api/decisions', 'POST', { action: 'reject', submissionId: candidate.id, reason });
-		await moveOn('Paper rejected', [candidate.id]);
+		const submissionId = candidate.id;
+		const { id } = await api<{ id: string }>('/api/decisions', 'POST', { action: 'reject', submissionId, reason });
+		await moveOn('Paper rejected', id, submissionId);
 	});
 
-const canAdd = $derived(target.ok && !sameName && !nameTaken);
-const canReplace = $derived(target.ok && archive !== null && !nameTaken);
+const showPart = (id: string, block: ScrollLogicalPosition = 'start') => document.getElementById(id)?.scrollIntoView({ block });
+
+/** A library file can change at any time, so only the version open in the viewer can be used. */
+const seenMd5 = $derived(opened ? checksums[opened]?.md5 : undefined);
+const unseen = $derived(candidate.source === 'drive' && queue.data?.canReadDrive === true && !seenMd5);
+const canAdd = $derived(!unseen && target.ok && !sameName && !nameTaken);
+const canReplace = $derived(!unseen && target.ok && archive !== null && !nameTaken);
 const canUseDetails = $derived(target.ok && archive !== null && !sameName && !nameTaken);
 
 function onkeydown(event: KeyboardEvent) {
 	const element = event.target as HTMLElement;
-	if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || element.closest('input, select, textarea, [role="combobox"]')) return;
+	if (busy || !shortcuts.on || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+	if (element.closest('input, select, textarea, [role="combobox"], [role="dialog"]')) return;
 	const key = event.key.toLowerCase();
+	// Someone moving through the buttons by keyboard shouldn't decide a paper with a stray letter.
+	if ('ardx'.includes(key) && element.closest('button, a, summary')?.matches(':focus-visible')) return;
 	if (key === 'a' && canAdd) void decide('add');
 	else if (key === 'r' && canReplace) void decide('replace');
 	else if (key === 'd' && canUseDetails) void decide('use_details');
@@ -264,10 +376,20 @@ function onkeydown(event: KeyboardEvent) {
 <svelte:window {onkeydown} />
 
 {#snippet key(letter: string)}
-	<kbd class="hidden rounded border border-current/30 px-1 font-mono text-xs opacity-70 sm:inline">{letter}</kbd>
+	{#if shortcuts.on}<kbd class="hidden rounded border border-current/30 px-1 font-mono text-xs opacity-70 sm:inline" aria-hidden="true">{letter}</kbd>{/if}
 {/snippet}
 
-<main class="flex flex-col gap-3 p-4 xl:h-[calc(100dvh-3.6rem)]">
+<ConfirmDialog
+	bind:open={askingOpen}
+	title="These look like different exams"
+	action={asking === 'replace' ? 'Replace it anyway' : 'Rename it anyway'}
+	onconfirm={() => void approve(asking)}
+>
+	This paper is {examText(details)}, but the archive copy is {archive?.details ? examText(archive.details) : 'something else'}.
+	{asking === 'replace' ? 'Replacing removes the archive copy.' : 'The archive copy would get this name.'}
+</ConfirmDialog>
+
+<main id="main" tabindex="-1" class="outline-none flex flex-col gap-3 p-4 xl:h-[calc(100dvh-3.6rem)]">
 	<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
 		<h1 class="text-xl font-extrabold tracking-tight">{subjectsText(details) || candidate.original_name}</h1>
 		<p class="text-muted-foreground text-sm">{examText(details)}, {dateText(details)}</p>
@@ -287,7 +409,7 @@ function onkeydown(event: KeyboardEvent) {
 
 	<div class={cn('grid min-h-0 flex-1 gap-4', archive ? 'xl:grid-cols-[1fr_1fr_22rem]' : 'xl:grid-cols-[1fr_22rem]')}>
 		{#if archive}
-			<section class="paper-card flex h-[75dvh] min-h-0 min-w-0 flex-col p-4 xl:h-auto" aria-label="Archive copy">
+			<section id="archive-copy" class="paper-card flex h-[75dvh] min-h-0 min-w-0 scroll-mt-28 flex-col p-4 xl:h-auto" aria-label="Archive copy">
 				<h2 class="text-sm font-bold">In the archive</h2>
 				{#if copies.length > 1}
 					<div class="flex flex-wrap gap-1 pt-1" role="group" aria-label="Archive copies">
@@ -308,7 +430,7 @@ function onkeydown(event: KeyboardEvent) {
 			</section>
 		{/if}
 
-		<section class="paper-card flex h-[75dvh] min-h-0 min-w-0 flex-col p-4 xl:h-auto" aria-label="Candidate">
+		<section id="waiting-copy" class="paper-card flex h-[75dvh] min-h-0 min-w-0 scroll-mt-28 flex-col p-4 xl:h-auto" aria-label="Candidate">
 			<h2 class="text-sm font-bold">{group.candidates.length === 1 ? 'Waiting for review' : `${group.candidates.length} copies waiting`}</h2>
 			{#if group.candidates.length > 1}
 				<div class="flex flex-wrap gap-1 pt-1" role="group" aria-label="Copies">
@@ -317,6 +439,7 @@ function onkeydown(event: KeyboardEvent) {
 							size="xs"
 							variant={c.id === candidate.id ? 'default' : 'outline'}
 							aria-pressed={c.id === candidate.id}
+							disabled={busy}
 							onclick={() => choose({ candidate: c.id })}
 						>
 							{i + 1}. {SOURCE_LABELS[c.source]}{c.details.date ? `, ${dateText(c.details)}` : ''}
@@ -353,7 +476,7 @@ function onkeydown(event: KeyboardEvent) {
 					src="https://drive.google.com/file/d/{encodeURIComponent(candidate.source_ref ?? '')}/preview"
 				></iframe>
 			{:else}
-				<PdfViewer class="flex-1" source={waitingFile} label="Waiting copy" {sync} editable bind:pages={() => pages, setPages} />
+				<PdfViewer class="flex-1" source={waitingFile} {onopened} label="Waiting copy" {sync} editable bind:pages={() => pages, setPages} />
 			{/if}
 		</section>
 
@@ -365,7 +488,7 @@ function onkeydown(event: KeyboardEvent) {
 							<li class="text-sticky-ink rounded-xl px-2 py-1 text-xs font-medium {DIFFERENCE_COLOURS[difference.level]}">{difference.text}</li>
 						{/each}
 						{#if fromCopies}<li class="bg-sticky-mint text-sticky-ink rounded-xl px-2 py-1 text-xs font-medium">Date taken from another copy</li>{/if}
-					{#each candidate.details.notes ?? [] as note (note)}
+						{#each candidate.details.notes ?? [] as note (note)}
 							<li class="bg-sticky-orange text-sticky-ink rounded-xl px-2 py-1 text-xs font-medium">{note}</li>
 						{/each}
 					</ul>
@@ -373,7 +496,13 @@ function onkeydown(event: KeyboardEvent) {
 
 				<DetailsEditor bind:details bind:folder {tree} />
 
-				<Button variant="ghost" size="sm" disabled={busy} onclick={saveDetails}>Save details for later</Button>
+				<div class="space-y-1">
+					<div class="flex flex-wrap gap-1">
+						<Button variant="ghost" size="sm" disabled={busy} onclick={saveDetails}>Save details for later</Button>
+						{#if changed}<Button variant="ghost" size="sm" disabled={busy} onclick={discard}>Discard changes</Button>{/if}
+					</div>
+					<p class="text-muted-foreground text-xs" role="status">{changed ? 'Your changes are kept in this tab until you save or decide.' : ''}</p>
+				</div>
 
 				{#if related.length}
 					<details class="text-sm">
@@ -405,6 +534,7 @@ function onkeydown(event: KeyboardEvent) {
 						<p class="font-excalifont text-sticky-ink/70">will be saved as</p>
 						<p class="font-mono text-xs break-all">{target.path}</p>
 						{#if pages}<p class="mt-1 font-medium">With your page changes.</p>{/if}
+						{#if unseen}<p class="mt-1 font-medium">You can use this file once it has opened.</p>{/if}
 						{#if sameName}
 							<p class="mt-1 font-medium">The archive already has this paper. Compare the two, then replace the file or reject this copy.</p>
 						{:else if nameTaken}
@@ -415,16 +545,20 @@ function onkeydown(event: KeyboardEvent) {
 					{/if}
 				</div>
 
-				{#if others.length}
+				{#if sameOthers.length}
 					<div class="flex items-start gap-2">
 						<Checkbox id="reject-others" bind:checked={rejectOthers} class="mt-0.5" />
 						<Label for="reject-others" class="leading-snug font-normal">
-							Also reject the other {others.length === 1 ? 'copy' : `${others.length} copies`} as "already have it"
+							Also reject the other {sameOthers.length === 1 ? 'copy' : `${sameOthers.length} copies`} as "already have it"
 						</Label>
 					</div>
 				{/if}
 
-				<div class="grid grid-cols-2 gap-2">
+				{#if sameOthers.length < others.length}
+					<p class="text-muted-foreground text-sm">Your details describe a different exam, so the other copies stay in the queue.</p>
+				{/if}
+
+				<div id="decision" class="grid scroll-mt-28 grid-cols-2 gap-2">
 					{#if !sameName}
 						<Button class="col-span-2" variant={archive ? 'outline' : 'default'} disabled={busy || !canAdd} onclick={() => decide('add')}>Add as a new paper {@render key('A')}</Button>
 					{/if}
@@ -439,7 +573,7 @@ function onkeydown(event: KeyboardEvent) {
 				</div>
 				<div class="flex gap-2">
 					<select
-						class="border-input bg-card focus-visible:outline-ring h-9 min-w-0 flex-1 rounded-xl border px-3 text-sm focus-visible:outline-2"
+						class="border-field bg-card focus-visible:outline-ring h-9 min-w-0 flex-1 rounded-xl border px-3 text-sm focus-visible:outline-2"
 						aria-label="Reason for rejecting"
 						bind:value={reason}
 					>
@@ -447,8 +581,13 @@ function onkeydown(event: KeyboardEvent) {
 					</select>
 					<Button variant="destructive" size="sm" disabled={busy} onclick={reject}>Reject {@render key('X')}</Button>
 				</div>
-
 			</div>
 		</aside>
 	</div>
+
+	<nav class="bg-card shadow-lift sticky bottom-3 z-30 flex justify-center gap-1 self-center rounded-full border p-1 xl:hidden" aria-label="Parts of this page">
+		{#if archive}<Button variant="ghost" size="sm" onclick={() => showPart('archive-copy')}>Archive</Button>{/if}
+		<Button variant="ghost" size="sm" onclick={() => showPart('waiting-copy')}>Waiting</Button>
+		<Button size="sm" onclick={() => showPart('decision', 'center')}>Decide</Button>
+	</nav>
 </main>

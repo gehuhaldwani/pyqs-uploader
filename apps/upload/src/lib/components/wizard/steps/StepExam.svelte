@@ -100,6 +100,7 @@ function pickDate(value: DateValue | undefined) {
 						bind:value={$formData.set}
 						onblur={() => ($formData.set = normalizeUpperCode($formData.set))}
 						placeholder="e.g. A"
+						maxlength={10}
 						autocapitalize="characters"
 					/>
 				{/snippet}
@@ -173,7 +174,7 @@ function pickDate(value: DateValue | undefined) {
 								? `${exactDate.day} ${monthName(exactDate.month)} ${exactDate.year}`
 								: 'Pick a date'}
 						</Popover.Trigger>
-						<Popover.Content class="w-auto p-0" align="start">
+						<Popover.Content class="w-auto p-0" align="start" aria-label="Pick the exam date">
 							<Calendar
 								type="single"
 								value={exactDate}

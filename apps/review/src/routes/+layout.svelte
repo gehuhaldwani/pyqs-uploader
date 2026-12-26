@@ -7,7 +7,7 @@ import { ModeWatcher } from 'mode-watcher';
 import { api } from '#lib/api.js';
 import favicon from '#lib/assets/favicon.svg';
 import { queue } from '#lib/queue.svelte.js';
-import { view } from '#lib/view.svelte.js';
+import { keepView, view } from '#lib/view.svelte.js';
 import { page } from '$app/state';
 import type { LayoutProps } from './$types';
 
@@ -21,6 +21,8 @@ const LINKS = [
 ];
 const isCurrent = (href: string) => (href === '/' ? /^\/($|exam\/|papers\/)/.test(page.url.pathname) : page.url.pathname === href);
 
+keepView();
+
 async function signOut() {
 	await api('/auth/logout', 'POST');
 	location.assign('/login');
@@ -32,9 +34,11 @@ async function signOut() {
 </svelte:head>
 
 <ModeWatcher />
-<Toaster position="bottom-right" />
+<!-- Above the page parts bar on phones. -->
+<Toaster position="top-center" />
 
 {#if page.url.pathname !== '/login'}
+	<a href="#main" class="skip-link">Skip to content</a>
 	<header class="bg-card/90 sticky top-0 z-40 border-b backdrop-blur-md">
 		<div class="flex min-h-14 flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2">
 			<a href="/" onclick={() => (view.search = '')} class="flex items-center gap-2 font-extrabold tracking-tight">

@@ -55,7 +55,7 @@ export type PdfStatus = { state: 'idle' } | { state: 'loading' } | { state: 'rea
 					message:
 						name === 'PasswordException'
 							? 'This PDF is password-protected. Save a copy without a password and upload that.'
-							: "This PDF couldn't be opened. It may be damaged — try exporting it again."
+							: "This PDF couldn't be opened. It may be damaged, so try exporting it again."
 				};
 			}
 		})();
@@ -121,20 +121,22 @@ export type PdfStatus = { state: 'idle' } | { state: 'loading' } | { state: 'rea
 	{@const pdf = doc}
 	<div class="space-y-2">
 		<p class="text-muted-foreground text-sm">
-			{pdf.numPages} page{pdf.numPages === 1 ? '' : 's'} · {size} — scroll through and check each one.
+			{pdf.numPages} page{pdf.numPages === 1 ? '' : 's'} · {size}. Scroll through and check each one.
 		</p>
-		<ScrollArea class="bg-muted/60 h-[min(60vh,36rem)] rounded-2xl border">
+		<ScrollArea label="Pages" class="bg-muted/60 h-[min(60vh,36rem)] rounded-2xl border">
 			<ol class="space-y-4 p-3">
 				{#each { length: pdf.numPages } as _, i (i)}
 					<li>
+						<!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (a drawn page is a picture) -->
 						<canvas
 							{@attach renderPage(pdf, i + 1)}
 							width={1000}
 							height={Math.round(1000 * ratio)}
 							class="shadow-soft w-full rounded-md bg-white not-data-rendered:animate-pulse"
+							role="img"
 							aria-label="Page {i + 1} of {pdf.numPages}"
 						></canvas>
-						<p class="scribble mt-1 text-center text-sm">page {i + 1} of {pdf.numPages}</p>
+						<p class="scribble mt-1 text-center text-sm" aria-hidden="true">page {i + 1} of {pdf.numPages}</p>
 					</li>
 				{/each}
 			</ol>

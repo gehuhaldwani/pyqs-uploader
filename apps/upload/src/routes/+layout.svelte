@@ -17,5 +17,6 @@ let { children }: LayoutProps = $props();
 
 <!-- Follows the system light/dark setting; there's no toggle. -->
 <ModeWatcher />
+<a href="#main" class="skip-link">Skip to content</a>
 
 {@render children()}

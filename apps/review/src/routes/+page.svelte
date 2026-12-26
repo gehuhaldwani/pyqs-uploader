@@ -6,6 +6,7 @@ import { Input } from '@pyqs/ui/input';
 import { Spinner } from '@pyqs/ui/spinner';
 import { api } from '#lib/api.js';
 import ExamList from '#lib/components/ExamList.svelte';
+import LoadProblem from '#lib/components/LoadProblem.svelte';
 import { PILE_NAMES, PILES, viewGroups } from '#lib/filters.js';
 import { queue } from '#lib/queue.svelte.js';
 import { view } from '#lib/view.svelte.js';
@@ -48,14 +49,14 @@ const staleJobs = $derived.by(() => {
 
 <svelte:head><title>PYQ Review</title></svelte:head>
 
-<main class="mx-auto w-full max-w-3xl space-y-5 px-4 py-8">
+<main id="main" tabindex="-1" class="outline-none mx-auto w-full max-w-3xl space-y-5 px-4 py-8">
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		<h1 class="text-2xl font-extrabold tracking-tight">Papers to review</h1>
 		<Input class="sm:w-64" type="search" aria-label="Search papers" placeholder="Find a paper" bind:value={view.search} />
 	</div>
 
 	{#if queue.problem}
-		<p class="text-destructive" role="alert">{queue.problem}</p>
+		<LoadProblem problem={queue.problem} retry={() => queue.load()} />
 	{:else if !queue.data}
 		<p class="text-muted-foreground flex items-center gap-2"><Spinner /> Loading…</p>
 	{:else if searching}
@@ -64,6 +65,7 @@ const staleJobs = $derived.by(() => {
 		{:else}
 			<p class="paper-card text-muted-foreground p-8 text-center">No waiting paper matches. Try a subject code, such as TCS101.</p>
 		{/if}
+		<Button variant="outline" onclick={() => (view.search = '')}>Show all papers</Button>
 	{:else}
 		<ul class="paper-card divide-y overflow-hidden">
 			{#each piles as pile (pile.name)}

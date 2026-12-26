@@ -27,10 +27,12 @@ const credit = $derived([$formData.contributor.name, $formData.contributor.cours
 </script>
 
 {#snippet row(label: string, value: string, step: Step)}
-	<div class="flex items-baseline justify-between gap-4 py-2">
-		<dt class="scribble w-24 shrink-0">{label.toLowerCase()}</dt>
-		<dd class="min-w-0 flex-1 truncate text-sm font-medium">{value || '—'}</dd>
-		<Button type="button" variant="link" size="xs" onclick={() => wizard.goTo(step)}>Edit</Button>
+	<div class="flex items-baseline gap-4 py-2">
+		<dt class="scribble w-20 shrink-0 sm:w-24">{label.toLowerCase()}</dt>
+		<dd class="flex min-w-0 flex-1 items-baseline justify-between gap-2 text-sm font-medium">
+			<span class={['min-w-0 break-words', !value && 'text-muted-foreground font-normal']}>{value || 'Not given'}</span>
+			<Button type="button" variant="link" size="xs" aria-label="Edit {label.toLowerCase()}" onclick={() => wizard.goTo(step)}>Edit</Button>
+		</dd>
 	</div>
 {/snippet}
 
@@ -108,5 +110,8 @@ const credit = $derived([$formData.contributor.name, $formData.contributor.cours
 		{#key wizard.turnstileRound}
 			<Turnstile siteKey={wizard.turnstileSiteKey} bind:token={wizard.turnstileToken} />
 		{/key}
+		<p class="text-sm font-medium" role="status">
+			{wizard.sendWaiting ? "Your paper is sent as soon as the check that you're a person is done." : ''}
+		</p>
 	{/if}
 </div>

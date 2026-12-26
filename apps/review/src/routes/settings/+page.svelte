@@ -2,13 +2,16 @@
 import type { JobRun } from '@pyqs/core/db/jobs';
 import type { Maintainer } from '@pyqs/core/db/maintainers';
 import { Button } from '@pyqs/ui/button';
+import { Checkbox } from '@pyqs/ui/checkbox';
 import { Input } from '@pyqs/ui/input';
 import { Label } from '@pyqs/ui/label';
 import { Progress } from '@pyqs/ui/progress';
 import { Spinner } from '@pyqs/ui/spinner';
 import { toast } from 'svelte-sonner';
 import { api, messageOf } from '#lib/api.js';
+import LoadProblem from '#lib/components/LoadProblem.svelte';
 import { agoText, sizeText } from '#lib/format.js';
+import { shortcuts } from '#lib/shortcuts.svelte.js';
 
 interface Settings {
 	runs: JobRun[];
@@ -33,6 +36,7 @@ let busy = $state(false);
 async function load() {
 	try {
 		settings = await api<Settings>('/api/settings');
+		problem = null;
 	} catch (error) {
 		problem = messageOf(error);
 	}
@@ -71,10 +75,10 @@ function addMaintainer(event: SubmitEvent) {
 
 <svelte:head><title>Settings · PYQ Review</title></svelte:head>
 
-<main class="mx-auto w-full max-w-3xl space-y-8 px-4 py-6">
+<main id="main" tabindex="-1" class="outline-none mx-auto w-full max-w-3xl space-y-8 px-4 py-6">
 	<h1 class="text-2xl font-extrabold tracking-tight">Settings</h1>
 	{#if problem}
-		<p class="text-destructive" role="alert">{problem}</p>
+		<LoadProblem {problem} retry={load} />
 	{:else if !settings}
 		<p class="text-muted-foreground flex items-center gap-2"><Spinner /> Loading…</p>
 	{:else}
@@ -96,6 +100,19 @@ function addMaintainer(event: SubmitEvent) {
 					</li>
 				{/each}
 			</ul>
+		</section>
+
+		<section class="space-y-3">
+			<h2 class="text-lg font-bold">Reviewing</h2>
+			<div class="paper-card flex items-start gap-2 p-5">
+				<Checkbox id="shortcuts" bind:checked={shortcuts.on} class="mt-0.5" aria-describedby="shortcuts-help" />
+				<div>
+					<Label for="shortcuts">Single-letter shortcuts</Label>
+					<p id="shortcuts-help" class="text-muted-foreground text-sm">
+						A adds, R replaces, D uses the details only, X rejects, J and K move between papers. Saved on this device.
+					</p>
+				</div>
+			</div>
 		</section>
 
 		<section class="space-y-3">

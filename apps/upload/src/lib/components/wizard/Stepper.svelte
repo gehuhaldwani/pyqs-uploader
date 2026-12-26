@@ -23,6 +23,7 @@ const wizard = getWizard();
 						!reachable && 'opacity-60'
 					)}
 					disabled={!reachable || current}
+					aria-label={done ? `${title}, done` : undefined}
 					aria-current={current ? 'step' : undefined}
 					onclick={() => wizard.goTo(step)}
 				>
@@ -31,14 +32,12 @@ const wizard = getWizard();
 							'flex size-8 shrink-0 items-center justify-center rounded-full border text-sm font-bold transition-[background-color,rotate]',
 							current && 'bg-foreground text-background border-transparent',
 							done && 'bg-sticky-mint text-sticky-ink shadow-soft border-transparent -rotate-6',
-							!current && !done && 'bg-card text-muted-foreground border-dashed border-input'
+							!current && !done && 'bg-card text-muted-foreground border-dashed border-field'
 						)}
 					>
-						{#if done}<CheckIcon class="size-4" strokeWidth={3} />{:else}{step}{/if}
+						{#if done}<CheckIcon class="size-4" strokeWidth={3} aria-hidden="true" />{:else}{step}{/if}
 					</span>
-					{#if current}
-						<span class="hidden truncate font-semibold sm:inline">{title}</span>
-					{/if}
+					<span class={current ? 'truncate pr-1 font-semibold' : 'sr-only'}>{title}</span>
 				</button>
 				{#if step < STEPS.length}
 					<span

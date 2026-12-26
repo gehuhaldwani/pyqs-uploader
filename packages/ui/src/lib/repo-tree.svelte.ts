@@ -1,5 +1,6 @@
 import type { TreeSummary } from '@pyqs/core/db/archive';
-import { archiveKeys } from '@pyqs/core/matching/keys';
+import { archiveKeys, examKeys, isSameExam } from '@pyqs/core/matching/keys';
+import type { PaperDetails } from '@pyqs/core/naming/details';
 
 /**
  * The archive's folders and file names, fetched once from `/api/tree` when first needed.
@@ -64,9 +65,10 @@ export class RepoTree {
 		return map;
 	});
 
-	/** Papers in the archive for any of these exams, in every folder. */
-	papersFor(keys: string[]): string[] {
-		return [...new Set(keys.flatMap((key) => this.#byKey.get(key) ?? []))];
+	/** Papers in the archive for the same exam, in every folder. */
+	papersFor(details: PaperDetails): string[] {
+		const found = examKeys(details).flatMap((key) => this.#byKey.get(key) ?? []);
+		return [...new Set(found)].filter((path) => isSameExam(path, details));
 	}
 
 	files(folder: string): string[] {

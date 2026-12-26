@@ -44,7 +44,7 @@ async function next() {
 				<ArrowRightIcon />
 			</Button>
 		{:else}
-			<Form.Button size="lg" disabled={$submitting || waiting}>
+			<Form.Button size="lg" disabled={$submitting} aria-describedby={waiting ? 'send-hint' : undefined}>
 				{#if $delayed}
 					<Spinner />
 					{wizard.progress !== null && wizard.progress > 0 && wizard.progress < 1
@@ -57,6 +57,9 @@ async function next() {
 			</Form.Button>
 		{/if}
 	</div>
+	{#if waiting && !$submitting}
+		<p id="send-hint" class="text-muted-foreground text-right text-xs">The check above shows that you're a person. It may need a tap.</p>
+	{/if}
 	{#if $timeout}
 		<p class="text-muted-foreground text-right text-xs" role="status">
 			Still uploading. Big scans can take a minute on mobile data, so keep this page open.

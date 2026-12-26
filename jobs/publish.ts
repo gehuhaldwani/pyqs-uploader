@@ -177,6 +177,8 @@ async function prepare(repo: Repo, item: PublishItem, download: Download): Promi
 	let bytes: Uint8Array;
 	try {
 		bytes = await download(item);
+		if (item.drive_md5 && new Bun.CryptoHasher('md5').update(bytes).digest('hex') !== item.drive_md5)
+			return { problem: 'The library changed this file after it was approved. Undo and look at it again.' };
 	} catch (error) {
 		// A missing file is this paper's problem. Anything else stops the run, so the batch can be tried again.
 		if (error instanceof HttpError && (error.status === 404 || error.status === 403)) return { problem: "The file couldn't be downloaded." };

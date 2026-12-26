@@ -16,6 +16,9 @@
 	"env": {
 		"production": {
 			"name": "pyqs-uploader",
+			// Uploads only work from uploadpyqs.gehu.in, which is attached in the dashboard.
+			"workers_dev": false,
+			"preview_urls": false,
 			"d1_databases": [
 				{
 					"binding": "DB",

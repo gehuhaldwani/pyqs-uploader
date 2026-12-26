@@ -36,11 +36,6 @@ jobs:
           JOB_SECRET: ${{ secrets.JOB_SECRET }}
           DRIVE_API_KEY: ${{ secrets.DRIVE_API_KEY }}
           GITHUB_TOKEN: ${{ steps.papers.outputs.token }}
-      - run: bun jobs/sync-archive.ts
-        env:
-          REVIEW_URL: ${{ vars.REVIEW_URL }}
-          JOB_SECRET: ${{ secrets.JOB_SECRET }}
-          GITHUB_TOKEN: ${{ steps.papers.outputs.token }}
       - run: bun jobs/cleanup.ts
         env:
           REVIEW_URL: ${{ vars.REVIEW_URL }}
@@ -50,3 +45,9 @@ jobs:
           REVIEW_URL: ${{ vars.REVIEW_URL }}
           JOB_SECRET: ${{ secrets.JOB_SECRET }}
           GITHUB_TOKEN: ${{ steps.papers.outputs.token }}
+
+  sync:
+    needs: run
+    if: ${{ !cancelled() }}
+    uses: ./.github/workflows/sync-archive.yml
+    secrets: inherit

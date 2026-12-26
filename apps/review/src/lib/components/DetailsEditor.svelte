@@ -23,7 +23,7 @@ let { details = $bindable(), folder = $bindable(), tree }: Props = $props();
 let picking = $state(false);
 const uid = $props.id();
 const isNewFolder = $derived(folder !== '' && tree.hasFolder(folder) === false);
-const fieldClass = 'border-input bg-card focus-visible:outline-ring h-10 w-full rounded-xl border px-3 text-sm focus-visible:outline-2';
+const fieldClass = 'border-field bg-card focus-visible:outline-ring h-11 w-full rounded-xl border px-3 text-sm focus-visible:outline-2';
 
 const toNumber = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text) : null);
 </script>
@@ -36,12 +36,14 @@ const toNumber = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text) : n
 				<Input
 					aria-label="Subject code {i + 1}"
 					placeholder="tcs101"
+					maxlength={20}
 					bind:value={subject.code}
 					onblur={() => (subject.code = normalizeSubjectCode(subject.code))}
 				/>
 				<Input
 					aria-label="Specialization {i + 1}"
 					placeholder="F1"
+					maxlength={20}
 					class="w-24"
 					bind:value={subject.specialization}
 					onblur={() => (subject.specialization = normalizeUpperCode(subject.specialization))}
@@ -91,7 +93,7 @@ const toNumber = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text) : n
 		</div>
 		<div class="space-y-1">
 			<Label for="{uid}-set">Set</Label>
-			<Input id="{uid}-set" bind:value={details.set} onblur={() => (details.set = normalizeUpperCode(details.set))} />
+			<Input id="{uid}-set" maxlength={10} bind:value={details.set} onblur={() => (details.set = normalizeUpperCode(details.set))} />
 		</div>
 	</div>
 	<DateWarning day={details} hint="Check the day, or clear it if you're not sure." />

@@ -3,6 +3,7 @@ import { REJECT_REASONS, type RejectReason } from '@pyqs/core/db/types';
 import { isBotPullRequest, type PullRequest } from './import-prs';
 import { type Api, createApi } from './lib/api';
 import { papersRepo } from './lib/config';
+import { HttpError } from './lib/fetch';
 import { createGitHub, type GitHubClient } from './lib/github';
 
 export function closingComment(paper: ClosablePullRequest): string {
@@ -20,16 +21,28 @@ export async function closePullRequests(
 ): Promise<number> {
 	const repo = papersRepo();
 	const papers = await api.closablePullRequests();
+	const failed: string[] = [];
 	for (const paper of papers) {
-		const pr = await github.get<PullRequest & { state: string }>(`/repos/${repo}/pulls/${Number(paper.number)}`);
-		if (pr.state === 'open') {
+		try {
+			const pr = await github.get<PullRequest & { state: string }>(`/repos/${repo}/pulls/${Number(paper.number)}`);
+
 			if (!isBotPullRequest(pr, repo)) throw new Error(`Pull request ${paper.number} isn't from the uploader.`);
-			await github.send('POST', `/repos/${repo}/issues/${pr.number}/comments`, { body: closingComment(paper) });
-			await github.send('PATCH', `/repos/${repo}/pulls/${pr.number}`, { state: 'closed' });
-			await github.send('DELETE', `/repos/${repo}/git/refs/heads/${pr.head.ref}`);
+			if (pr.state === 'open') {
+				await github.send('POST', `/repos/${repo}/issues/${pr.number}/comments`, { body: closingComment(paper) });
+				await github.send('PATCH', `/repos/${repo}/pulls/${pr.number}`, { state: 'closed' });
+			}
+			try {
+				await github.send('DELETE', `/repos/${repo}/git/refs/heads/${pr.head.ref}`);
+			} catch (error) {
+				if (!(error instanceof HttpError && (error.status === 404 || (error.status === 422 && /reference does not exist/i.test(error.message)))))
+					throw error;
+			}
+			await api.pullRequestClosed(paper.id);
+		} catch {
+			failed.push(paper.number);
 		}
-		await api.pullRequestClosed(paper.id);
 	}
+	if (failed.length) throw new Error(`Could not finish pull requests ${failed.join(', ')}.`);
 	return papers.length;
 }
 

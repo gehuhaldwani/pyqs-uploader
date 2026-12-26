@@ -15,6 +15,7 @@ let { tree, current, onselect }: Props = $props();
 
 const LIMIT = 50;
 let query = $state('');
+const uid = $props.id();
 
 /** Every word must appear somewhere in the path: "cse 4 algo" finds btech/CSE/sem 4/design and analysis of algorithms. */
 const matches = $derived.by(() => {
@@ -33,9 +34,9 @@ function split(folder: string) {
 }
 </script>
 
-<Command.Root shouldFilter={false} class="rounded-lg border">
-	<Command.Input bind:value={query} placeholder="Search, e.g. bca sem 5 or computer networks" />
-	<Command.List class="max-h-[min(50vh,22rem)]">
+<Command.Root shouldFilter={false} label="Find a folder" class="rounded-lg border">
+	<Command.Input listId="{uid}-list" aria-label="Find a folder" bind:value={query} placeholder="Search, e.g. bca sem 5 or computer networks" />
+	<Command.List id="{uid}-list" aria-label="Folders" class="max-h-[min(50vh,22rem)]">
 		{#if tree.status === 'loading' || tree.status === 'idle'}
 			<Command.Loading>
 				<div class="text-muted-foreground flex items-center justify-center gap-2 py-6 text-sm">
@@ -66,7 +67,7 @@ function split(folder: string) {
 			</Command.Group>
 			{#if matches.length > LIMIT}
 				<p class="text-muted-foreground px-3 py-2 text-center text-xs">
-					{matches.length - LIMIT} more — keep typing to narrow it down.
+					{matches.length - LIMIT} more. Keep typing to narrow it down.
 				</p>
 			{/if}
 		{/if}

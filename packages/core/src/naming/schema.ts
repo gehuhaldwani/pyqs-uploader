@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { MAX_FILE_BYTES } from '../limits';
+import { MAX_CODE, MAX_FILENAME, MAX_SET } from './details';
 import { isSafeFolder } from './path';
 import { buildPyqName, daysInMonth, EXAM_TYPES, isValidPyqName, type PyqName, SUBJECT_CODE_PATTERN, UPPER_CODE_PATTERN } from './scheme';
 
@@ -12,8 +13,14 @@ const subjectSchema = z.object({
 		.string()
 		.trim()
 		.min(1, { error: 'Enter the subject code.', abort: true })
+		.max(MAX_CODE, 'Use at most 20 characters for the subject code.')
 		.regex(SUBJECT_CODE_PATTERN, 'Use the code as printed, e.g. tcs101 or bjmcVA2.'),
-	specialization: z.string().trim().regex(UPPER_CODE_PATTERN, 'Capital letters or digits only, e.g. F1, M2, ACCA.').or(z.literal(''))
+	specialization: z
+		.string()
+		.trim()
+		.max(MAX_CODE, 'Use at most 20 characters for the specialization.')
+		.regex(UPPER_CODE_PATTERN, 'Capital letters or digits only, e.g. F1, M2, ACCA.')
+		.or(z.literal(''))
 });
 
 /** Every field of the wizard, without cross-field checks (so steps can `.pick()` from it). */
@@ -54,7 +61,12 @@ export const pyqFields = z.object({
 	month: z.number().int().min(1).max(12).nullable(),
 	// The upper bound depends on the month; checkDate() handles it.
 	date: z.number({ error: 'Enter the day of the month.' }).int('Enter the day of the month.').min(1, 'Enter the day of the month.').nullable(),
-	set: z.string().trim().regex(UPPER_CODE_PATTERN, 'Capital letters or digits only, e.g. A or B.').or(z.literal('')),
+	set: z
+		.string()
+		.trim()
+		.max(MAX_SET, 'Use at most 10 characters for the set.')
+		.regex(UPPER_CODE_PATTERN, 'Capital letters or digits only, e.g. A or B.')
+		.or(z.literal('')),
 
 	// Credits step (optional)
 	contributor: z.object({
@@ -111,7 +123,9 @@ export function pyqFilename(data: Parameters<typeof toPyqName>[0]): string {
 /** The full schema used for the final submit, on the client and the server. */
 export const pyqSchema = pyqFields.superRefine((data, ctx) => {
 	checkDate(data, ctx);
-	if (!isValidPyqName(buildPyqName(toPyqName(data)))) {
+	if (pyqFilename(data).length > MAX_FILENAME)
+		ctx.addIssue({ code: 'custom', path: ['subjects'], message: 'The file name is too long. Shorten the subject details.' });
+	else if (!isValidPyqName(buildPyqName(toPyqName(data)))) {
 		ctx.addIssue({
 			code: 'custom',
 			path: ['subjects'],
@@ -130,7 +144,9 @@ export const submissionSchema = pyqFields
 	})
 	.superRefine((data, ctx) => {
 		checkDate(data, ctx);
-		if (!isValidPyqName(buildPyqName(toPyqName(data)))) {
+		if (pyqFilename(data).length > MAX_FILENAME)
+			ctx.addIssue({ code: 'custom', path: ['subjects'], message: 'The file name is too long. Shorten the subject details.' });
+		else if (!isValidPyqName(buildPyqName(toPyqName(data)))) {
 			ctx.addIssue({ code: 'custom', path: ['subjects'], message: "These details don't make a valid file name." });
 		}
 	});

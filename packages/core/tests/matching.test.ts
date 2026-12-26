@@ -1,6 +1,16 @@
 import { describe, expect, test } from 'bun:test';
 import { type ArchiveCopy, archiveCopy, type Candidate, groupExams, isBeforeCutoff } from '../src/matching/group';
-import { addsDate, archiveKeys, compareDetails, examKeys, fillDate, isSameExam, mergeDetails, parseLoosely } from '../src/matching/keys';
+import {
+	addsDate,
+	archiveKeys,
+	compareDetails,
+	describeSameExam,
+	examKeys,
+	fillDate,
+	isSameExam,
+	mergeDetails,
+	parseLoosely
+} from '../src/matching/keys';
 import { parseLibraryName } from '../src/matching/library';
 import { indexArchive, suggestFolder } from '../src/matching/suggest';
 import { missingDetails, type PaperDetails, splitPath, targetPath } from '../src/naming/details';
@@ -84,6 +94,35 @@ describe('grouping', () => {
 	test('sessional 1 and 2 stay apart', () => {
 		const groups = groupExams([candidate('a', 'bp105_sessional_1_2026.pdf'), candidate('b', 'bp105_sessional_2_2026.pdf')], []);
 		expect(groups).toHaveLength(2);
+	});
+
+	test('mid sem 1 and 2 stay apart, and neither takes the date of the other', () => {
+		const [one, two] = ['tcs101_midsem_1_2026_sep_3.pdf', 'tcs101_midsem_2_2026.pdf'];
+		expect(groupExams([candidate('a', one), candidate('b', two)], [])).toHaveLength(2);
+		expect(fillDate(read(two), read(one))).toEqual(read(two));
+	});
+
+	test('a sessional 2 paper is never matched with sessional 1', () => {
+		const one = 'b pharm/sem 1/bp101_T_sessional_1_2025_sep.pdf';
+		const two = 'b pharm/sem 1/bp101_T_sessional_2_2025_oct.pdf';
+		for (const name of ['bp101_T_sessional_2_2025_oct.pdf', 'bp101_T_sessional_2_2025.pdf']) {
+			const [group] = groupExams([candidate('a', name)], [match('a', one), match('a', two)]);
+			expect(group.archive.map((a) => a.path)).toEqual([two]);
+			expect(mergeDetails(group.archive[0].details as PaperDetails, read(name)).no).toBe(2);
+		}
+		const [fresh] = groupExams([candidate('a', 'bp101_T_sessional_2_2025_oct.pdf')], [match('a', one)]);
+		expect(fresh).toMatchObject({ archive: [], suggestion: 'add' });
+		const [unknown] = groupExams([candidate('a', 'bp101_T_sessional_2025.pdf')], [match('a', one), match('a', two)]);
+		expect(unknown.archive).toHaveLength(2);
+		expect(isSameExam(one, read('bp101_T_sessional_2_2025_oct.pdf'))).toBe(false);
+		expect(describeSameExam(read('bp101_sessional_1_2025.pdf'), read('bp101_sessional_2_2025.pdf'))).toBe(false);
+		expect(mergeDetails(read('bp101_sessional_1_2025.pdf'), read('bp101_sessional_2_2025.pdf')).no).toBe(2);
+	});
+
+	test('the archive copy from the same month comes first', () => {
+		const copies = ['sep', 'nov'].map((m) => match('a', `x/bp104_T_sessional_1_2025_${m}.pdf`));
+		const [group] = groupExams([candidate('a', 'bp104_T_sessional_1_2025_sep.pdf')], copies);
+		expect(group.archive[0].path).toEndWith('sep.pdf');
 	});
 
 	test('a paper with two codes joins both exams', () => {

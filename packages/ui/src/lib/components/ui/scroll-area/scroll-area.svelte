@@ -11,12 +11,15 @@
 		scrollbarXClasses = "",
 		scrollbarYClasses = "",
 		children,
+		label,
 		...restProps
 	}: WithoutChild<ScrollAreaPrimitive.RootProps> & {
 		orientation?: "vertical" | "horizontal" | "both" | undefined;
 		scrollbarXClasses?: string | undefined;
 		scrollbarYClasses?: string | undefined;
 		viewportRef?: HTMLElement | null;
+		/** Names the area and lets keyboard users scroll it. */
+		label?: string;
 	} = $props();
 </script>
 
@@ -29,7 +32,10 @@
 	<ScrollAreaPrimitive.Viewport
 		bind:ref={viewportRef}
 		data-slot="scroll-area-viewport"
-		class="size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1"
+		role={label ? "region" : undefined}
+		aria-label={label}
+		tabindex={label ? 0 : undefined}
+		class="size-full rounded-[inherit] transition-[color,box-shadow] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-1"
 	>
 		{@render children?.()}
 	</ScrollAreaPrimitive.Viewport>

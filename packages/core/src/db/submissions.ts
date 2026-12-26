@@ -4,7 +4,7 @@ import { examKeys } from '../matching/keys';
 import type { PaperDetails } from '../naming/details';
 import type { PageEdit } from '../pages';
 import type { FileStore, SignedUpload } from '../storage';
-import { type Database, RequestError, type Source, type Statement, type SubmissionStatus } from './types';
+import { type Database, RequestError, type Source, type SubmissionStatus } from './types';
 
 export interface Contributor {
 	name: string;
@@ -23,15 +23,6 @@ export interface NewUpload {
 
 const fileKey = (id: string) => `pdf/${id}`;
 
-export function keyStatements(db: Database, submissionId: string, details: PaperDetails): Statement[] {
-	return [
-		db.prepare('DELETE FROM submission_keys WHERE submission_id = ?').bind(submissionId),
-		db
-			.prepare('INSERT INTO submission_keys (submission_id, exam_key) SELECT ?, value FROM json_each(?)')
-			.bind(submissionId, JSON.stringify(examKeys(details)))
-	];
-}
-
 /** Reserves a place in the inbox and returns a link the browser can upload the PDF to. */
 export async function createUpload(
 	db: Database,
@@ -42,33 +33,20 @@ export async function createUpload(
 	if (!Number.isInteger(input.size) || input.size <= 0) throw new RequestError(400, 'This file is empty.');
 	if (input.size > MAX_FILE_BYTES) throw new RequestError(413, 'The PDF must be 25 MB or smaller.');
 
-	const counts = await db
-		.prepare(
-			`SELECT
-				(SELECT COUNT(*) FROM submissions WHERE network_hash = ?1 AND created_at > ?2) AS network,
-				(SELECT COUNT(*) FROM submissions WHERE source = 'upload' AND created_at > ?3) AS day,
-				(SELECT COALESCE(SUM(size), 0) FROM submissions WHERE file_key IS NOT NULL) AS bytes,
-				(SELECT COUNT(*) FROM archive_folders WHERE path = ?4) AS folder`
-		)
-		.bind(input.networkHash, now - 3600, now - 86400, input.folder)
-		.first<{ network: number; day: number; bytes: number; folder: number }>();
-	if (!counts?.folder) throw new RequestError(400, "This folder isn't in the archive. Pick another one.");
-	if (counts.network >= MAX_UPLOADS_PER_NETWORK_HOUR) {
-		throw new RequestError(429, 'Too many uploads from this network in the last hour. Try again later.');
-	}
-	if (counts.day >= MAX_UPLOADS_PER_DAY || counts.bytes + input.size > MAX_INBOX_BYTES) {
-		throw new RequestError(503, 'The inbox is full right now. Your details are saved on this device, so try again tomorrow.');
-	}
-
 	const id = crypto.randomUUID();
 	const ticket = randomToken();
 	const upload = await store.signUpload(fileKey(id), input.size, TICKET_SECONDS);
-	await db.batch([
+	const [inserted] = await db.batch([
 		db
 			.prepare(
 				`INSERT INTO submissions (id, source, status, folder, details, original_name, size, file_key, contributor,
 					ticket_hash, ticket_expires_at, network_hash, created_at, updated_at)
-				VALUES (?1, 'upload', 'awaiting_file', ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?11)`
+				SELECT ?1, 'upload', 'awaiting_file', ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?11
+				WHERE EXISTS (SELECT 1 FROM archive_folders WHERE path = ?2)
+				AND (SELECT count(*) FROM submissions WHERE network_hash = ?10 AND created_at > ?11 - 3600) < ?12
+				AND (SELECT count(*) FROM submissions WHERE source = 'upload' AND created_at > ?11 - 86400)
+				+ (SELECT count(*) FROM abandoned_uploads WHERE created_at > ?11 - 86400) < ?13
+				AND (SELECT coalesce(sum(size),0) FROM submissions WHERE file_key IS NOT NULL) + ?5 <= ?14`
 			)
 			.bind(
 				id,
@@ -81,10 +59,27 @@ export async function createUpload(
 				await sha256(ticket),
 				now + TICKET_SECONDS,
 				input.networkHash,
-				now
+				now,
+				MAX_UPLOADS_PER_NETWORK_HOUR,
+				MAX_UPLOADS_PER_DAY,
+				MAX_INBOX_BYTES
 			),
-		...keyStatements(db, id, input.details)
+		db
+			.prepare(`INSERT INTO submission_keys (submission_id, exam_key)
+				SELECT s.id, k.value FROM submissions AS s, json_each(?2) AS k WHERE s.id = ?1`)
+			.bind(id, JSON.stringify(examKeys(input.details)))
 	]);
+	if (!inserted.meta.changes) {
+		const counts = await db
+			.prepare(`SELECT EXISTS(SELECT 1 FROM archive_folders WHERE path = ?1) AS folder,
+				(SELECT count(*) FROM submissions WHERE network_hash = ?2 AND created_at > ?3) AS network`)
+			.bind(input.folder, input.networkHash, now - 3600)
+			.first<{ folder: number; network: number }>();
+		if (!counts?.folder) throw new RequestError(400, "This folder isn't in the archive. Pick another one.");
+		if (counts.network >= MAX_UPLOADS_PER_NETWORK_HOUR)
+			throw new RequestError(429, 'Too many uploads from this network in the last hour. Try again later.');
+		throw new RequestError(503, 'The inbox is full right now. Your details are saved on this device, so try again tomorrow.');
+	}
 	return { id, ticket, upload };
 }
 
@@ -105,11 +100,12 @@ async function acceptFile(db: Database, store: FileStore, id: string, row: { siz
 	const file = await store.inspect(row.file_key);
 	if (!file) throw new RequestError(409, "The file hasn't arrived yet. Try again.");
 	if (!file.isPdf || file.size !== row.size) {
-		await store.remove(row.file_key);
-		await db.prepare("DELETE FROM submissions WHERE id = ? AND status = 'awaiting_file'").bind(id).run();
 		throw new RequestError(400, "This file isn't a valid PDF.");
 	}
-	await db.prepare("UPDATE submissions SET status = 'pending', updated_at = ?2 WHERE id = ?1 AND status = 'awaiting_file'").bind(id, now).run();
+	await db
+		.prepare("UPDATE submissions SET status = 'pending', updated_at = ?2 WHERE id = ?1 AND status = 'awaiting_file' AND deleting = 0")
+		.bind(id, now)
+		.run();
 }
 
 export interface ImportRow {
@@ -165,10 +161,12 @@ export async function importSubmissions(
 	return { added: inserted.meta.changes, waiting };
 }
 
-export async function signImport(db: Database, store: FileStore, id: string): Promise<SignedUpload> {
+export async function signImport(db: Database, store: FileStore, id: string, now = Math.floor(Date.now() / 1000)): Promise<SignedUpload> {
 	const row = await db
-		.prepare("SELECT size, file_key FROM submissions WHERE id = ? AND status = 'awaiting_file' AND source = 'github_pr'")
-		.bind(id)
+		.prepare(
+			"UPDATE submissions SET updated_at = ?2, ticket_expires_at = ?3 WHERE id = ?1 AND status = 'awaiting_file' AND source = 'github_pr' AND deleting = 0 RETURNING size, file_key"
+		)
+		.bind(id, now, now + TICKET_SECONDS)
 		.first<{ size: number; file_key: string }>();
 	if (!row) throw new RequestError(404, 'Nothing is waiting for a file here.');
 	return store.signUpload(row.file_key, row.size, TICKET_SECONDS);
@@ -176,7 +174,7 @@ export async function signImport(db: Database, store: FileStore, id: string): Pr
 
 export async function completeImport(db: Database, store: FileStore, id: string, now: number): Promise<void> {
 	const row = await db
-		.prepare("SELECT size, file_key FROM submissions WHERE id = ? AND status = 'awaiting_file' AND source = 'github_pr'")
+		.prepare("SELECT size, file_key FROM submissions WHERE id = ? AND status = 'awaiting_file' AND source = 'github_pr' AND deleting = 0")
 		.bind(id)
 		.first<{ size: number; file_key: string }>();
 	if (!row) throw new RequestError(404, 'Nothing is waiting for a file here.');

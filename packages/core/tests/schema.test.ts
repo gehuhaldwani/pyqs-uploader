@@ -1,4 +1,6 @@
 import { describe, expect, test } from 'bun:test';
+import { z } from 'zod';
+import { readJobJson, readJson } from '../src/http';
 import { type PyqFields, pyqFilename, pyqSchema, STEP, stepSchemas } from '../src/naming/schema';
 
 const pdf = (size = 10) => new File([new Uint8Array(size).fill(0x25)], 'scan.pdf', { type: 'application/pdf' });
@@ -88,4 +90,21 @@ describe('stepSchemas', () => {
 	test('credits are optional', () => {
 		expect(stepSchemas[STEP.credits].safeParse({ contributor: { name: '', course: '', batch: null } }).success).toBe(true);
 	});
+});
+
+test('limits subject fields, sets and the whole name', () => {
+	for (const subject of [
+		{ code: 'a'.repeat(21), specialization: '' },
+		{ code: 'abc', specialization: 'X'.repeat(21) }
+	]) {
+		expect(stepSchemas[STEP.subjects].safeParse({ subjects: [subject] }).success).toBe(false);
+	}
+	expect(pyqSchema.safeParse({ ...valid(), set: 'A'.repeat(11) }).success).toBe(false);
+	expect(pyqSchema.safeParse({ ...valid(), subjects: Array(6).fill({ code: 'a'.repeat(20), specialization: 'X'.repeat(20) }) }).success).toBe(false);
+});
+test('public requests count actual UTF-8 bytes and jobs can send large trees', async () => {
+	const value = '\u00e9'.repeat(40000);
+	const request = () => new Request('https://test', { method: 'POST', headers: { 'content-length': '1' }, body: JSON.stringify(value) });
+	await expect(readJson(request(), z.string())).rejects.toMatchObject({ status: 413 });
+	expect(await readJobJson(request(), z.string())).toBe(value);
 });

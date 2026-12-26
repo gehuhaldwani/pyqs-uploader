@@ -34,11 +34,21 @@ class Queue {
 		return groupExams(candidates, this.data.matches);
 	});
 
-	async load(): Promise<void> {
+	#round = 0;
+	#newest: Promise<void> = Promise.resolve();
+
+	/** Asks the server again. Of several loads at once, only the newest counts, and the others wait for it. */
+	load(): Promise<void> {
+		this.#newest = this.#fetch(++this.#round);
+		return this.#newest;
+	}
+
+	async #fetch(round: number): Promise<void> {
 		try {
 			const first = await api<QueueResponse>('/api/queue');
 			const pages: QueuePage[] = [first];
 			for (let next = first.next; next; next = pages[pages.length - 1].next) pages.push(await api<QueuePage>(`/api/queue?after=${next}`));
+			if (round !== this.#round) return this.#newest;
 			this.data = {
 				...first,
 				submissions: pages.flatMap((p) => p.submissions).sort((a, b) => a.created_at - b.created_at),
@@ -46,13 +56,15 @@ class Queue {
 			};
 			this.problem = null;
 		} catch (error) {
+			if (round !== this.#round) return this.#newest;
 			this.problem = messageOf(error);
 		}
 	}
 
-	/** Hides decided papers right away. The next `load` brings the server's view. */
+	/** Hides decided papers right away, and loads again so an answer from before the decision can't bring them back. */
 	drop(ids: string[]): void {
 		if (this.data) this.data = { ...this.data, submissions: this.data.submissions.filter((s) => !ids.includes(s.id)) };
+		void this.load();
 	}
 
 	/** The group a paper is in now, whichever copy the address names. */

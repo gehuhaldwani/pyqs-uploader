@@ -1,4 +1,3 @@
-import { examKeys } from '@pyqs/core/matching/keys';
 import { FIRST_STEP, LAST_STEP, type PyqFields, pyqSchema, STEP, STEP_NUMBERS, type Step, stepSchemas, toPyqName } from '@pyqs/core/naming/schema';
 import { buildPyqName, isValidPyqName, parseUploadedFilename } from '@pyqs/core/naming/scheme';
 import { RepoTree } from '@pyqs/ui/repo-tree';
@@ -50,6 +49,8 @@ export class Wizard {
 	/** Share of the PDF sent so far, or null when nothing is being sent. */
 	progress = $state<number | null>(null);
 	turnstileToken = $state('');
+	/** The user pressed send before the human check passed. The paper is sent as soon as it does. */
+	sendWaiting = $state(false);
 	/** Goes up when a new human check is needed. */
 	turnstileRound = $state(0);
 
@@ -82,7 +83,10 @@ export class Wizard {
 				if (this.isDuplicate && !this.data.allowDuplicate) {
 					cancel();
 					this.form.errors.update((e) => ({ ...e, allowDuplicate: [DUPLICATE_MESSAGE] }));
+					return;
 				}
+				this.sendWaiting = this.turnstileSiteKey !== null && !this.turnstileToken;
+				if (this.sendWaiting) cancel();
 			},
 			onUpdate: async ({ form }) => {
 				if (!form.valid) return;
@@ -118,6 +122,15 @@ export class Wizard {
 		$effect(() => {
 			void this.#checkForDraft();
 			void this.tree.load();
+		});
+
+		$effect(() => {
+			if (!this.sendWaiting) return;
+			if (this.step !== LAST_STEP) this.sendWaiting = false;
+			else if (this.turnstileToken) {
+				this.sendWaiting = false;
+				this.form.submit();
+			}
 		});
 
 		$effect(() => {
@@ -164,7 +177,7 @@ export class Wizard {
 	readonly isDuplicate = $derived(this.tree.fileExists(this.data.folder, this.filename.name));
 
 	/** Papers in the archive for the same exam, whatever their exact name. */
-	readonly sameExam = $derived(this.tree.papersFor(examKeys(toPyqName(this.data))));
+	readonly sameExam = $derived(this.tree.papersFor(toPyqName(this.data)));
 
 	/** Validate the current step (showing its errors), then move on. */
 	async next(): Promise<boolean> {

@@ -9,6 +9,7 @@ export class ScrollSync {
 
 <script lang="ts">
 	import type { PDFDocumentLoadingTask, PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
+	import { untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import {
 		changedPages,
@@ -34,6 +35,8 @@ export class ScrollSync {
 	interface Props {
 		/** Finds the PDF's address. Called again when it changes. */
 		source: () => Promise<string>;
+		/** Told the address once that PDF is open, and null while there is none. */
+		onopened?: (url: string | null) => void;
 		label: string;
 		sync?: ScrollSync;
 		/** Shows the page tools. Changes are described in `pages`, and the file itself stays as it is. */
@@ -42,7 +45,7 @@ export class ScrollSync {
 		class?: string;
 	}
 
-	let { source, label, sync, editable = false, pages = $bindable(null), class: className = '' }: Props = $props();
+	let { source, onopened, label, sync, editable = false, pages = $bindable(null), class: className = '' }: Props = $props();
 
 	const me = Symbol('viewer');
 	let pdf = $state.raw<PDFDocumentProxy | null>(null);
@@ -60,6 +63,7 @@ export class ScrollSync {
 		let cancelled = false;
 		let task: PDFDocumentLoadingTask | undefined;
 		pdf = null;
+		untrack(() => onopened?.(null));
 		problem = null;
 		turn = 0;
 		editing = false;
@@ -74,6 +78,7 @@ export class ScrollSync {
 				if (cancelled) return;
 				sizes = pages.map((page) => page.getViewport({ scale: 1 }));
 				pdf = opened;
+				onopened?.(url);
 			} catch (e) {
 				if (!cancelled) problem = e instanceof Error ? e.message : 'This PDF could not be opened.';
 			}
@@ -204,10 +209,12 @@ export class ScrollSync {
 				{#each shown as edit, i (`${edit.page}-${edit.half}`)}
 					{@const size = sizeOf(edit)}
 					<li>
+						<!-- svelte-ignore a11y_no_interactive_element_to_noninteractive_role (a drawn page is a picture) -->
 						<canvas
 							{@attach drawPage(doc, edit, editing ? zoom / 2 : zoom, turn)}
 							class="shadow-soft w-full rounded-md bg-white"
 							style:aspect-ratio={`${size.width} / ${size.height}`}
+							role="img"
 							aria-label="Page {i + 1} of {shown.length}"
 						></canvas>
 						{#if editing}

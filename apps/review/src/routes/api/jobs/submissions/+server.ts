@@ -1,6 +1,6 @@
 import { importSubmissions } from '@pyqs/core/db/submissions';
 import { nowSeconds } from '@pyqs/core/db/types';
-import { answer, readJson } from '@pyqs/core/http';
+import { answer, readJobJson } from '@pyqs/core/http';
 import { paperDetailsSchema } from '@pyqs/core/naming/details';
 import { z } from 'zod';
 import { db } from '#lib/server/index.js';
@@ -26,6 +26,6 @@ const schema = z.object({
 
 export const POST: RequestHandler = ({ request }) =>
 	answer(async () => {
-		const { source, rows } = await readJson(request, schema);
+		const { source, rows } = await readJobJson(request, schema);
 		return importSubmissions(db(), source, rows, nowSeconds());
 	});

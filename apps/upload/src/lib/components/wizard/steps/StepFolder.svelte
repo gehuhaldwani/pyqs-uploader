@@ -73,7 +73,7 @@ function selectFolder(folder: string) {
 					</div>
 				{:else}
 					<!-- Keeps the field focusable for error focus; the search below is the real input. -->
-					<span {...props} tabindex="-1" class="sr-only">No folder chosen yet</span>
+					<span {...props} aria-required={undefined} aria-invalid={undefined} tabindex="-1" class="sr-only">No folder chosen yet</span>
 				{/if}
 			{/snippet}
 		</Form.Control>

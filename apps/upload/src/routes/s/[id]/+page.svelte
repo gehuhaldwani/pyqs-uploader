@@ -32,7 +32,7 @@ const view = $derived(TEXT[data.state]);
 
 <SiteHeader backHref={data.folder ? siteFolderUrl(data.folder) : undefined} />
 
-<main class="mx-auto flex w-full max-w-2xl flex-col items-center gap-8 px-4 pt-12 pb-10 text-center">
+<main id="main" tabindex="-1" class="outline-none mx-auto flex w-full max-w-2xl flex-col items-center gap-8 px-4 pt-12 pb-10 text-center">
 	<section class="animate-rise">
 		<Doodle name="star" class="animate-bob mx-auto size-16 rotate-12" />
 		{#if data.isNew}

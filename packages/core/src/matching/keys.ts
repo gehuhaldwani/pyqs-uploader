@@ -15,17 +15,33 @@ export function examKeys(details: PaperDetails): string[] {
 	return examCodes(details).map((code) => `${code}|${details.type}|${details.year}`);
 }
 
-/** Keys for a file in the archive, from its name. Empty when the name doesn't follow the scheme. */
-export function archiveKeys(path: string): string[] {
+/** What a file's name in the archive says, or null when it doesn't follow the scheme. */
+export function archiveDetails(path: string): PaperDetails | null {
 	const name = path.slice(path.lastIndexOf('/') + 1).replace(/\.pdf$/i, '');
-	const parsed = parsePyqName(name) ?? parseUploadedFilename(name);
+	return parsePyqName(name) ?? parseUploadedFilename(name);
+}
+
+/** Keys for a file in the archive, from its name. */
+export function archiveKeys(path: string): string[] {
+	const parsed = archiveDetails(path);
 	return parsed ? examKeys(parsed) : [];
+}
+
+/** Sessional 1 and sessional 2 share an exam key, but are separate exams. An unknown number could be either. */
+export function hasOtherNumber(a: PaperDetails, b: PaperDetails): boolean {
+	return a.no !== null && b.no !== null && a.no !== b.no;
+}
+
+/** Whether two sets of details can describe the same exam. */
+export function describeSameExam(a: PaperDetails, b: PaperDetails): boolean {
+	const keys = examKeys(a);
+	return !hasOtherNumber(a, b) && examKeys(b).some((key) => keys.includes(key));
 }
 
 /** Whether an archive file is a copy of the exam these details describe. */
 export function isSameExam(path: string, details: PaperDetails): boolean {
-	const keys = examKeys(details);
-	return archiveKeys(path).some((key) => keys.includes(key));
+	const parsed = archiveDetails(path);
+	return parsed !== null && describeSameExam(parsed, details);
 }
 
 const LOOSE_NAME =
@@ -100,6 +116,7 @@ export function compareDetails(candidate: PaperDetails, archive: PaperDetails): 
 
 /** Whether the candidate knows a month or day that the archive copy lacks, without contradicting it. */
 export function addsDate(candidate: PaperDetails, archive: PaperDetails): boolean {
+	if (hasOtherNumber(candidate, archive)) return false;
 	if (candidate.month && archive.month && candidate.month !== archive.month) return false;
 	if (candidate.date && archive.date) return false;
 	return Boolean((candidate.month && !archive.month) || (candidate.date && !archive.date));
@@ -111,12 +128,12 @@ export function fillDate(details: PaperDetails, other: PaperDetails): PaperDetai
 	return { ...details, month: details.month ?? other.month, date: details.date ?? other.date };
 }
 
-/** The archive copy's details, with gaps filled from the candidate. */
+/** The archive copy's details, with gaps filled from the candidate. The candidate's own exam number always stays. */
 export function mergeDetails(archive: PaperDetails, candidate: PaperDetails): PaperDetails {
 	const sameMonth = !archive.month || !candidate.month || archive.month === candidate.month;
 	return {
 		...archive,
-		no: archive.no ?? candidate.no,
+		no: candidate.no ?? archive.no,
 		month: archive.month ?? candidate.month,
 		date: archive.date ?? (sameMonth ? candidate.date : null),
 		set: archive.set || candidate.set

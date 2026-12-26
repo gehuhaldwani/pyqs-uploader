@@ -41,6 +41,7 @@ function remove(index: number) {
 							bind:value={$formData.subjects[i].code}
 							onblur={() => ($formData.subjects[i].code = normalizeSubjectCode($formData.subjects[i].code))}
 							placeholder="tcs101"
+							maxlength={20}
 							autocapitalize="off"
 							autocomplete="off"
 							spellcheck="false"
@@ -60,6 +61,7 @@ function remove(index: number) {
 							onblur={() =>
 								($formData.subjects[i].specialization = normalizeUpperCode($formData.subjects[i].specialization))}
 							placeholder="F1"
+							maxlength={20}
 							autocapitalize="characters"
 							autocomplete="off"
 						/>

@@ -49,6 +49,8 @@ async function upload(page: Page, name: string, warning?: string): Promise<strin
 	await page.waitForLoadState('networkidle');
 	const next = page.getByRole('button', { name: /^(next|review)/i });
 	await next.click();
+	const focused = page.locator('h2:focus');
+	await focused.filter({ hasText: 'Step 2 of 6' }).waitFor();
 	await page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/pdf', buffer: Buffer.from(makePdf(name)) });
 	await page.getByRole('checkbox').first().click();
 	const send = page.getByRole('button', { name: 'Upload paper' });
@@ -57,6 +59,8 @@ async function upload(page: Page, name: string, warning?: string): Promise<strin
 		await page.waitForTimeout(400);
 	}
 	await page.screenshot({ path: join(SHOTS, 'upload-review.png'), fullPage: true });
+	await focused.filter({ hasText: 'Step 6 of 6' }).waitFor();
+	await page.getByRole('button', { name: 'Subject, done' }).waitFor();
 	if (warning) await page.getByText(warning).filter({ visible: true }).waitFor();
 	await send.click();
 	await page.waitForURL('**/s/*');
@@ -78,8 +82,9 @@ async function openExam(page: Page, search: string) {
 
 async function publish(page: Page, skipCi = false) {
 	await page.goto(`${URLS.review}/ready`);
-	if (skipCi) await page.getByRole('checkbox', { name: 'Skip CI' }).click();
+	if (skipCi) await page.getByRole('checkbox', { name: 'Update the site right away' }).click();
 	await page.getByRole('button', { name: /^Publish/ }).click();
+	await page.getByRole('dialog').getByRole('button', { name: 'Publish now' }).click();
 	await page.getByText('Publishing now').waitFor();
 	await page.getByText('Nothing is waiting to be published.').waitFor({ timeout: 60_000 });
 }
@@ -206,6 +211,134 @@ try {
 		await two.screenshot({ path: join(SHOTS, 'history.png') });
 	});
 
+	await step('corrections stay, and a decision can be taken back at once', async () => {
+		const code = `x${CODE.slice(1)}`;
+		await upload(student, `${code}_midsem_2026_sep.pdf`);
+		await openExam(one, code);
+		const set = one.getByLabel('Set', { exact: true });
+		await set.fill('C');
+		await one.getByText('Your changes are kept in this tab').waitFor();
+		await openExam(one, code);
+		assert.equal(await set.inputValue(), 'C', 'the correction was lost');
+		await one.getByRole('button', { name: 'Discard changes' }).click();
+		assert.equal(await set.inputValue(), '');
+
+		// Reached by keyboard, a button keeps stray letters from deciding. Clicked, it doesn't get in the way.
+		const zoom = one.getByRole('button', { name: 'Zoom in' }).last();
+		await one.keyboard.press('Tab');
+		await zoom.focus();
+		await one.keyboard.press('x');
+		await one.waitForTimeout(500);
+		assert.equal(await one.getByText('Paper rejected').count(), 0, 'a letter on a focused button rejected the paper');
+		await zoom.click();
+		await one.locator('h1').click();
+		await one.keyboard.press('x');
+		await one.getByText('Paper rejected').waitFor();
+		await one.getByRole('button', { name: 'Undo' }).click();
+		await one.getByText('Back in the queue').waitFor();
+		await one.getByRole('heading', { level: 1, name: code.toUpperCase() }).waitFor();
+	});
+
+	await step('saving one copy keeps the page changes to the other, and Undo puts a paper back as sent', async () => {
+		const code = `z${CODE.slice(1)}`;
+		for (const day of [3, 4]) await upload(student, `${code}_midsem_2026_sep_${day}.pdf`);
+		await openExam(one, code);
+		const viewer = one.getByRole('region', { name: 'Waiting copy', exact: true });
+		const copy = (n: number) => one.getByRole('group', { name: 'Copies' }).getByRole('button', { name: new RegExp(`^${n}\\.`) });
+		const rotate = async () => {
+			await viewer.getByRole('button', { name: 'Edit pages' }).click();
+			await viewer.getByRole('button', { name: 'Rotate page 1' }).click();
+			await viewer.getByText('1 page, changed').waitFor();
+		};
+		await rotate();
+		await copy(2).click();
+		await viewer.getByText('1 page', { exact: true }).waitFor();
+		await rotate();
+		await one.getByRole('button', { name: 'Save details for later' }).click();
+		await one.getByText('Details saved').waitFor();
+		await copy(1).click();
+		await viewer.getByText('1 page, changed').waitFor();
+
+		await one.getByRole('checkbox', { name: /^Also reject/ }).click();
+		await one.getByRole('button', { name: /^Add as a new paper/ }).click();
+		await one.getByText('Paper added').waitFor();
+		await one.getByRole('button', { name: 'Undo' }).click();
+		await one.getByText('Back in the queue').waitFor();
+		await copy(1).click();
+		await viewer.getByText('1 page', { exact: true }).waitFor();
+
+		// While a decision is being sent, another copy can't be opened and shortcuts wait.
+		await rotate();
+		let release = () => {};
+		const held = new Promise<void>((resolve) => {
+			release = resolve;
+		});
+		await one.route('**/api/decisions', async (route) => {
+			if (route.request().method() === 'POST') await held;
+			await route.continue();
+		});
+		await copy(2).click();
+		await one.getByRole('button', { name: /^Reject/ }).click();
+		assert(await copy(1).isDisabled(), 'another copy could be opened during a decision');
+		await one.locator('h1').click();
+		await one.keyboard.press('j');
+		release();
+		await one.getByText('Paper rejected').waitFor();
+		await one.unroute('**/api/decisions');
+		await viewer.getByText('1 page, changed').waitFor();
+		await one.getByRole('button', { name: 'Undo' }).first().click();
+		await copy(2).waitFor();
+
+		// Someone corrects copy 1 to another exam while this screen still offers to reject it.
+		await copy(1).click();
+		await viewer.getByText('1 page, changed').waitFor();
+		const corrected = `u${CODE.slice(1)}`;
+		await copy(2).click();
+		await two.goto(URLS.review);
+		const status = await two.evaluate(
+			async ([from, to]) => {
+				let paper: { id: string; folder: string; details: string } | undefined;
+				for (let after: string | null = ''; after !== null && !paper; ) {
+					const page = await (await fetch(`/api/queue${after && `?after=${after}`}`)).json();
+					paper = page.submissions.find((s: { original_name: string }) => s.original_name === `${from}_midsem_2026_sep_3.pdf`);
+					after = page.next;
+				}
+				if (!paper) return 404;
+				const details = { ...JSON.parse(paper.details), subjects: [{ code: to, specialization: '' }] };
+				const body = JSON.stringify({ folder: paper.folder, details });
+				return (await fetch(`/api/submissions/${paper.id}`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body })).status;
+			},
+			[code, corrected]
+		);
+		assert.equal(status, 200);
+		await one.getByRole('button', { name: /^Add as a new paper/ }).click();
+		await one.getByText('Paper added').waitFor();
+		await one.getByRole('heading', { level: 1, name: corrected.toUpperCase() }).waitFor();
+		await viewer.getByText('1 page, changed').waitFor();
+		await one.getByRole('button', { name: 'Undo' }).last().click();
+		await one.getByRole('heading', { level: 1, name: code.toUpperCase() }).waitFor();
+	});
+
+	await step('sessional 1 and 2 are never compared', async () => {
+		const code = `y${CODE.slice(1)}`;
+		await upload(student, `${code}_sessional_1_2026_sep.pdf`);
+		await openExam(one, code);
+		await one.getByRole('button', { name: /^Add as a new paper/ }).click();
+		await one.getByText('Paper added').waitFor();
+		await publish(one);
+		await upload(student, `${code}_sessional_2_2026_oct.pdf`);
+		await openExam(one, code);
+		await one.getByText(`${FOLDER}/${code}_sessional_2_2026_oct.pdf`).waitFor();
+		assert.equal(await one.getByRole('button', { name: /^Replace file/ }).count(), 0);
+		// Choosing the other sessional by hand still asks before anything is replaced.
+		await one.getByText(/^Related papers in the archive/).click();
+		await one.getByRole('button', { name: `${code}_sessional_1_2026_sep.pdf` }).click();
+		await one.getByText('Number 2, archive has 1').waitFor();
+		await one.getByRole('button', { name: /^Replace file/ }).click();
+		await one.getByRole('dialog').getByText('These look like different exams').waitFor();
+		await one.getByRole('button', { name: 'Cancel' }).click();
+	});
+
 	await step('edited pages are what gets published', async () => {
 		const code = `w${CODE.slice(1)}`;
 		const name = `${code}_endsem_2026_dec.pdf`;
@@ -275,10 +408,15 @@ try {
 		await one.waitForURL('**/ready');
 		await line.getByText(`${code}_endsem_2026_dec_14_setB.pdf`).waitFor();
 		assert.equal(await line.getByText('Sunday').count(), 0);
+		// Nothing may stay approved, or the next run would publish it too.
+		await line.getByRole('button', { name: 'Undo' }).click();
+		await line.waitFor({ state: 'detached' });
 	});
 
 	await step('the home screen starts a pile and lists it', async () => {
 		await two.goto(URLS.review);
+		// The last search is still there, so a maintainer can come back to it.
+		await two.getByRole('button', { name: 'Show all papers' }).click();
 		await two.getByRole('link', { name: 'See list: From students' }).click();
 		await two.waitForURL('**/papers/students');
 		await two.getByRole('listitem').first().waitFor();

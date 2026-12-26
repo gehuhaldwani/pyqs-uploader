@@ -1,6 +1,6 @@
 import { listArchive, removeArchiveFiles, saveArchiveFiles, saveTree } from '@pyqs/core/db/archive';
 import { nowSeconds } from '@pyqs/core/db/types';
-import { answer, readJson } from '@pyqs/core/http';
+import { answer, readJobJson } from '@pyqs/core/http';
 import { z } from 'zod';
 import { db } from '#lib/server/index.js';
 import type { RequestHandler } from './$types';
@@ -15,9 +15,9 @@ export const GET: RequestHandler = () => answer(() => listArchive(db()));
 
 export const POST: RequestHandler = ({ request }) =>
 	answer(async () => {
-		const { remove, save } = await readJson(request, changes);
+		const { remove, save } = await readJobJson(request, changes);
 		if (remove.length) await removeArchiveFiles(db(), remove);
 		if (save.length) await saveArchiveFiles(db(), save);
 	});
 
-export const PUT: RequestHandler = ({ request }) => answer(async () => saveTree(db(), await readJson(request, tree), nowSeconds()));
+export const PUT: RequestHandler = ({ request }) => answer(async () => saveTree(db(), await readJobJson(request, tree), nowSeconds()));

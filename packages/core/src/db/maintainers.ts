@@ -49,8 +49,13 @@ export async function addMaintainer(db: Database, user: Maintainer): Promise<voi
 
 export async function removeMaintainer(db: Database, githubId: number, by: number): Promise<void> {
 	if (githubId === by) throw new RequestError(400, "You can't remove yourself.");
-	await db.batch([
-		db.prepare('UPDATE maintainers SET active = 0 WHERE github_id = ?').bind(githubId),
-		db.prepare('DELETE FROM sessions WHERE github_id = ?').bind(githubId)
+	const [removed] = await db.batch([
+		db
+			.prepare(
+				'UPDATE maintainers SET active = 0 WHERE github_id = ?1 AND active = 1 AND EXISTS (SELECT 1 FROM maintainers WHERE active = 1 AND github_id = ?2)'
+			)
+			.bind(githubId, by),
+		db.prepare('DELETE FROM sessions WHERE github_id = ? AND changes() = 1').bind(githubId)
 	]);
+	if (!removed.meta.changes) throw new RequestError(409, 'The maintainer list changed. Refresh it and keep at least one active maintainer.');
 }

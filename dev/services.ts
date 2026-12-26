@@ -42,9 +42,12 @@ export function startServices() {
 		if (/^\/github\/repos\/[^/]+\/[^/]+\/git\/trees\/main$/.test(url.pathname)) return tree();
 		const driveId = /^\/drive\/([\w-]+)$/.exec(url.pathname)?.[1];
 		if (driveId && process.env.DRIVE_API_KEY) {
-			const file = await fetch(`https://www.googleapis.com/drive/v3/files/${driveId}?alt=media&supportsAllDrives=true`, {
-				headers: { 'x-goog-api-key': process.env.DRIVE_API_KEY }
-			});
+			const file = await fetch(
+				`https://www.googleapis.com/drive/v3/files/${driveId}?${url.searchParams.get('fields') === 'md5Checksum' ? 'fields=md5Checksum' : 'alt=media'}&supportsAllDrives=true`,
+				{
+					headers: { 'x-goog-api-key': process.env.DRIVE_API_KEY }
+				}
+			);
 			return new Response(file.body, { status: file.status });
 		}
 		const job = /^\/run\/([\w-]+)$/.exec(url.pathname)?.[1] as Job | undefined;

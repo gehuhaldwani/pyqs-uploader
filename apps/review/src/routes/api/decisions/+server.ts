@@ -5,6 +5,7 @@ import { paperDetailsSchema } from '@pyqs/core/naming/details';
 import { pageEditsSchema } from '@pyqs/core/pages';
 import { z } from 'zod';
 import { db } from '#lib/server/index.js';
+import { DRIVE_API_KEY, DRIVE_URL } from '$app/env/private';
 import type { RequestHandler } from './$types';
 
 const id = z.string().max(100);
@@ -21,11 +22,14 @@ const schema = z.discriminatedUnion('action', [
 		details: paperDetailsSchema,
 		archive: z.object({ path: z.string().max(500), sha: z.string().max(100) }).optional(),
 		pages: pageEditsSchema.nullish(),
-		rejectOthers: z.array(id).max(100).optional()
+		rejectOthers: z.array(id).max(100).optional(),
+		seenMd5: z.string().max(32).optional()
 	})
 ]);
 
 export const GET: RequestHandler = () => answer(() => listOpenDecisions(db()));
 
 export const POST: RequestHandler = ({ locals, request }) =>
-	answer(async () => decide(db(), locals.maintainer.github_id, await readJson(request, schema), nowSeconds()));
+	answer(async () =>
+		decide(db(), locals.maintainer.github_id, await readJson(request, schema), nowSeconds(), { url: DRIVE_URL, key: DRIVE_API_KEY ?? '' })
+	);

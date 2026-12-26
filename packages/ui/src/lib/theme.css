@@ -37,9 +37,11 @@
 	--muted-foreground: #555a6a;
 	--accent: #eef0f3;
 	--accent-foreground: #1c1c1e;
-	--destructive: #d92d20;
+	--destructive: #b42318;
 	--border: #e0e2e8;
 	--input: #c7cad5;
+	/* Edges of form fields, dark enough to see (3:1). */
+	--field: #868b9b;
 	--ring: #4262ff;
 	--radius: 1rem;
 
@@ -77,9 +79,10 @@
 	--muted-foreground: #a5a8b5;
 	--accent: #2c2c34;
 	--accent-foreground: #f4f4f6;
-	--destructive: #ff6b6b;
+	--destructive: #ff9090;
 	--border: #33333b;
 	--input: #44444e;
+	--field: #7b7b88;
 	--ring: #8b9dff;
 
 	--canvas-dot: #2e2e35;
@@ -105,6 +108,7 @@
 
 	--color-ring: var(--ring);
 	--color-input: var(--input);
+	--color-field: var(--field);
 	--color-border: var(--border);
 	--color-destructive: var(--destructive);
 	--color-accent-foreground: var(--accent-foreground);
@@ -197,6 +201,11 @@
 /* A note stuck on the board. Pair it with a bg-sticky-* colour. */
 @utility sticky-note {
 	@apply relative rounded-3xl text-sticky-ink shadow-soft transition-[translate,rotate,scale,box-shadow] duration-200;
+}
+
+/* Hidden until a keyboard user reaches it. */
+@utility skip-link {
+	@apply sr-only rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2;
 }
 
 /* White card for content that needs calm, such as forms and long text. */

@@ -1,6 +1,6 @@
 import { finishBatch, startBatch } from '@pyqs/core/db/decisions';
 import { nowSeconds } from '@pyqs/core/db/types';
-import { answer, readJson } from '@pyqs/core/http';
+import { answer, readJobJson } from '@pyqs/core/http';
 import { z } from 'zod';
 import { db } from '#lib/server/index.js';
 import type { RequestHandler } from './$types';
@@ -17,6 +17,6 @@ export const POST: RequestHandler = () => answer(async () => ({ batch: await sta
 /** Takes the publish job's results. */
 export const PUT: RequestHandler = ({ request }) =>
 	answer(async () => {
-		const { id, ...result } = await readJson(request, schema);
+		const { id, ...result } = await readJobJson(request, schema);
 		await finishBatch(db(), id, result, nowSeconds());
 	});

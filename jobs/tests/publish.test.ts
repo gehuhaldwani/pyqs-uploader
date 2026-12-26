@@ -67,6 +67,18 @@ const run = (options: Partial<Parameters<typeof publish>[0]> = {}) =>
 
 const statuses = () => db.raw.query('SELECT target_path, status, error FROM decisions ORDER BY target_path').all();
 
+/** Publishes everything that is ready, as pressing Publish on an up-to-date list does. */
+const publishAll = async (to: typeof db, by: number, now: number, skipCi = false) => {
+	const ready = (await listOpenDecisions(to)).filter((d) => d.status === 'ready');
+	return createBatch(
+		to,
+		by,
+		ready.map((d) => d.id),
+		now,
+		skipCi
+	);
+};
+
 describe('publish', () => {
 	let template: ReturnType<typeof tempDir>;
 	let blobs: { path: string; sha: string }[];
@@ -100,6 +112,20 @@ describe('publish', () => {
 	});
 	afterEach(() => dir.remove());
 
+	test('checks original Drive bytes before editing and fails only the changed paper', async () => {
+		const target = 'bca/tbc106_endsem_2026.pdf';
+		const ref = await decided('add', target, { pages: [{ page: 1, half: null, turn: 90 }] });
+		await decided('replace', OTHER, { archive: OTHER });
+		db.raw.run('UPDATE decisions SET drive_md5=CASE WHEN target_path=? THEN ? ELSE ? END', [
+			target,
+			new Bun.CryptoHasher('md5').update(makePdf(`new ${ref}`)).digest('hex'),
+			'0'.repeat(32)
+		]);
+		await publishAll(db, ME, NOW);
+		await run();
+		expect(await filesOnMain()).toContain(target);
+		expect((await listOpenDecisions(db))[0].error).toContain('library changed');
+	});
 	test('adds, replaces and renames in one commit', async () => {
 		const added = 'bca/sem 1/new folder/end/tbc103_endsem_2026_dec.pdf';
 		const renamed = OLD.replace('2024', '2024_dec_12');
@@ -107,7 +133,7 @@ describe('publish', () => {
 		await decided('use_details', renamed, { archive: OLD });
 		await decided('replace', OTHER, { archive: OTHER });
 		const [oldBlob, otherBlob] = [await blobOf(OLD), await blobOf(OTHER)];
-		await createBatch(db, ME, NOW);
+		await publishAll(db, ME, NOW);
 
 		expect(await run()).toBe('Published 3 papers.');
 		expect(await filesOnMain()).toEqual(['README.md', renamed, OTHER, added].sort());
@@ -125,7 +151,7 @@ describe('publish', () => {
 
 	test('marks the commit when CI should be skipped', async () => {
 		await decided('add', 'bca/sem 1/maths/end/tbc106_endsem_2026_dec.pdf');
-		await createBatch(db, ME, NOW, true);
+		await publishAll(db, ME, NOW, true);
 		expect(await run()).toBe('Published 1 paper.');
 		expect(await git(remote, 'log', '-1', '--format=%s', 'main')).toBe('Add 1 paper [skip ci]');
 	});
@@ -137,7 +163,7 @@ describe('publish', () => {
 		await decided('add', 'bca/sem 1/maths/end/tbc105_endsem_2026_dec.pdf', { pages: [{ page: 2, half: null, turn: 0 }] });
 		await decided('use_details', OLD.replace('2024', '2024_dec_12'), { archive: OLD, pages });
 		const oldBlob = await blobOf(OLD);
-		await createBatch(db, ME, NOW);
+		await publishAll(db, ME, NOW);
 		expect(await run()).toBe('Published 2 papers, 1 failed.');
 		expect(await blobOf(OLD.replace('2024', '2024_dec_12'))).toBe(oldBlob);
 		expect(statuses()).toContainEqual({
@@ -156,7 +182,7 @@ describe('publish', () => {
 
 	test('starts over when main moves before the push', async () => {
 		await decided('add', 'bca/sem 1/maths/end/tbc104_endsem_2026_dec.pdf');
-		await createBatch(db, ME, NOW);
+		await publishAll(db, ME, NOW);
 		let moved = false;
 		let downloads = 0;
 		const result = await run({
@@ -178,7 +204,7 @@ describe('publish', () => {
 
 	test('gives up after three refused pushes and can run again', async () => {
 		await decided('add', 'bca/sem 1/maths/end/tbc104_endsem_2026_dec.pdf');
-		await createBatch(db, ME, NOW);
+		await publishAll(db, ME, NOW);
 		let n = 0;
 		await expect(run({ beforePush: () => writeAndPush({ 'busy.md': String(n++) }, 'busy') })).rejects.toThrow('git push failed');
 		expect(n).toBe(3);
@@ -189,7 +215,7 @@ describe('publish', () => {
 	test('fails only the paper whose archive copy changed', async () => {
 		await decided('replace', OLD, { archive: OLD });
 		await decided('add', 'bca/sem 1/maths/end/tbc104_endsem_2026_dec.pdf');
-		await createBatch(db, ME, NOW);
+		await publishAll(db, ME, NOW);
 		await writeAndPush({ [OLD]: makePdf('changed by hand') }, 'by hand');
 		const blob = await blobOf(OLD);
 		expect(await run()).toBe('Published 1 paper, 1 failed.');
@@ -200,7 +226,7 @@ describe('publish', () => {
 	test('a run that died after pushing is not published twice', async () => {
 		const bad = await decided('add', 'bca/sem 1/maths/end/tbc105_endsem_2026_dec.pdf');
 		await decided('add', 'bca/sem 1/maths/end/tbc104_endsem_2026_dec.pdf');
-		await createBatch(db, ME, NOW);
+		await publishAll(db, ME, NOW);
 		const api = localApi(db, memoryStore());
 		const download = async (item: PublishItem) => (item.source_ref === bad ? new TextEncoder().encode('nope') : makePdf('ok'));
 		const died = run({ download, api: { ...api, finishBatch: () => Promise.reject(new Error('killed')) } });
@@ -215,7 +241,7 @@ describe('publish', () => {
 
 	test('makes no commit when every paper fails', async () => {
 		await decided('add', 'bca/sem 1/maths/end/tbc104_endsem_2026_dec.pdf');
-		await createBatch(db, ME, NOW);
+		await publishAll(db, ME, NOW);
 		const download = () => Promise.reject(new HttpError(404, 'gone'));
 		expect(await run({ download })).toBe('Published 0 papers, 1 failed.');
 		expect(await git(remote, 'rev-list', '--count', 'main')).toBe('1');
@@ -223,14 +249,14 @@ describe('publish', () => {
 
 	test('keeps the batch when the file store is down', async () => {
 		await decided('add', 'bca/sem 1/maths/end/tbc104_endsem_2026_dec.pdf');
-		await createBatch(db, ME, NOW);
+		await publishAll(db, ME, NOW);
 		await expect(run({ download: () => Promise.reject(new HttpError(500, 'down')) })).rejects.toThrow('down');
 		expect(await run()).toBe('Published 1 paper.');
 	});
 
 	test('a dry run changes nothing', async () => {
 		await decided('add', 'bca/sem 1/maths/end/tbc104_endsem_2026_dec.pdf');
-		await createBatch(db, ME, NOW);
+		await publishAll(db, ME, NOW);
 		expect(await run({ dryRun: true })).toBe('Dry run: 1 paper would be published, 0 would fail.');
 		expect(await git(remote, 'rev-list', '--count', 'main')).toBe('1');
 		expect(await run()).toBe('Published 1 paper.');
@@ -238,7 +264,7 @@ describe('publish', () => {
 
 	test('never downloads file contents from the archive', async () => {
 		await decided('use_details', OLD.replace('2024', '2024_dec_12'), { archive: OLD });
-		await createBatch(db, ME, NOW);
+		await publishAll(db, ME, NOW);
 		const blob = await blobOf(OLD);
 		await run();
 		const missing = await git(join(dir.path, 'job-0.git'), 'rev-list', '--objects', '--missing=print', 'main');

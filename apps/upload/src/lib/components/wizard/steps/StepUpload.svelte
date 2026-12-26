@@ -54,7 +54,7 @@ function onDrop(event: DragEvent) {
 				<!-- Same dashed board card as the site's "Got a paper we're missing?" box. -->
 				<label
 					class={cn(
-						'border-input bg-card/70 flex cursor-pointer flex-col items-center gap-3 rounded-3xl border-2 border-dashed p-6 text-center transition-[background-color,border-color,translate] sm:flex-row sm:text-left',
+						'border-field bg-card/70 flex cursor-pointer flex-col items-center gap-3 rounded-3xl border-2 border-dashed p-6 text-center transition-[background-color,border-color,translate] sm:flex-row sm:text-left',
 						'focus-within:outline-ring hover:bg-muted/60 focus-within:outline-2 focus-within:outline-offset-2',
 						dragging && 'border-primary bg-sticky-blue/40 -translate-y-0.5'
 					)}
@@ -68,7 +68,7 @@ function onDrop(event: DragEvent) {
 					<Doodle name="papers" class="text-foreground size-16 shrink-0 -rotate-3" />
 					<span class="min-w-0 flex-1">
 						{#if chosen}
-							<span class="block truncate font-bold">{chosen.name}</span>
+							<span class="block font-bold break-words">{chosen.name}</span>
 							<span class="text-muted-foreground block text-sm">Tap to choose a different file</span>
 						{:else}
 							<span class="block text-lg font-bold">Tap to choose a PDF</span>

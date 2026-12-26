@@ -7,7 +7,7 @@ import { cleanUp } from '../cleanup';
 import { closePullRequests } from '../close-prs';
 import { importPullRequests, isBotPullRequest, type PullRequest, readContributor } from '../import-prs';
 import type { DriveFile } from '../lib/drive';
-import { chunk, fetchRetrying, mapLimit } from '../lib/fetch';
+import { chunk, fetchRetrying, HttpError, mapLimit } from '../lib/fetch';
 import { pdfProblem } from '../lib/pdf';
 import { isRecentFolder, scanDrive } from '../scan-drive';
 import { type GitTree, syncArchive } from '../sync-archive';
@@ -243,4 +243,43 @@ test('details survive the trip through the import', async () => {
 	const row = { source_ref: 'r', source_path: null, folder: null, details, original_name: 'x', size: null, contributor: null, created_at: 1 };
 	await api.importSubmissions('drive', [row]);
 	expect(JSON.parse((await listQueue(db)).submissions[0].details)).toEqual(details);
+});
+
+test('a failed branch delete retries without a comment and other PRs still close', async () => {
+	const done: string[] = [];
+	const papers = ['1', '3'].map((id) => ({ id, number: id, action: 'reject', reason: 'other', target_path: null }));
+	const api = {
+		closablePullRequests: async () => papers.filter((p) => !done.includes(p.id)),
+		pullRequestClosed: async (id: string) => {
+			done.push(id);
+		}
+	};
+	const closed = new Set<number>();
+	const calls: string[] = [];
+	const github = {
+		get: async <T>(path: string) => {
+			const n = Number(path.split('/').pop());
+			return { ...pr(n), state: closed.has(n) ? 'closed' : 'open' } as T;
+		},
+		send: async (method: string, path: string) => {
+			calls.push(method);
+			if (method === 'PATCH') closed.add(Number(path.split('/').pop()));
+			if (method === 'DELETE' && path.endsWith('/1')) throw new HttpError(done.length ? 404 : 500, 'missing');
+		}
+	};
+	await expect(closePullRequests(api, github)).rejects.toThrow('1');
+	expect(done).toEqual(['3']);
+	await closePullRequests(api, github);
+	expect(done).toEqual(['3', '1']);
+	expect(calls).toEqual(['POST', 'PATCH', 'DELETE', 'POST', 'PATCH', 'DELETE', 'DELETE']);
+});
+test('publish and scheduled sync use the same serialized archive workflow', async () => {
+	const workflow = (name: string) => Bun.file(new URL(`../../.github/workflows/${name}.yml`, import.meta.url)).text();
+	const publish = await workflow('publish');
+	expect(publish).toContain('uses: ./.github/workflows/sync-archive.yml');
+	expect(publish).not.toContain('bun jobs/sync-archive.ts');
+	expect(publish).toContain('group: publish');
+	const sync = await workflow('sync-archive');
+	expect(sync).toContain('workflow_call:');
+	expect(sync).toContain('group: sync-archive');
 });

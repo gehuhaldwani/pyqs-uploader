@@ -8,6 +8,7 @@
 	},
 	"dependencies": {
 		"@cantoo/pdf-lib": "^2.11.1",
+		"@napi-rs/canvas": "1.2.1",
 		"@pyqs/core": "workspace:*",
 		"pdfjs-dist": "catalog:"
 	}

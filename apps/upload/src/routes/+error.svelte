@@ -15,7 +15,7 @@ const notFound = $derived(page.status === 404);
 <SiteHeader />
 
 <!-- Same wording and doodle as the PYQ site's 404 page. -->
-<main class="mx-auto flex max-w-2xl flex-col items-center px-4 py-10 text-center">
+<main id="main" tabindex="-1" class="outline-none mx-auto flex max-w-2xl flex-col items-center px-4 py-10 text-center">
 	{#if notFound}
 		<Doodle name="eraser" class="text-foreground w-full max-w-md" />
 		<h1 class="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">

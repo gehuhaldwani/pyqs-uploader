@@ -6,15 +6,20 @@
 		ref = $bindable(null),
 		class: className,
 		children,
+		tag = "div",
 		...restProps
-	}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
+	}: WithElementRef<HTMLAttributes<HTMLElement>> & {
+		/** A heading, when the title names a part of the page. */
+		tag?: "div" | "h1" | "h2" | "h3";
+	} = $props();
 </script>
 
-<div
+<svelte:element
+	this={tag}
 	bind:this={ref}
 	data-slot="card-title"
 	class={cn("text-xl leading-tight font-extrabold tracking-tight group-data-[size=sm]/card:text-sm", className)}
 	{...restProps}
 >
 	{@render children?.()}
-</div>
+</svelte:element>
