@@ -533,6 +533,7 @@ function onkeydown(event: KeyboardEvent) {
 					{:else}
 						<p class="font-excalifont text-sticky-ink/70">will be saved as</p>
 						<p class="font-mono text-xs break-all">{target.path}</p>
+						{#if tree.hasFolder(folder) === false}<p class="mt-1 font-medium">This folder doesn't exist yet. Publishing will create it.</p>{/if}
 						{#if pages}<p class="mt-1 font-medium">With your page changes.</p>{/if}
 						{#if unseen}<p class="mt-1 font-medium">You can use this file once it has opened.</p>{/if}
 						{#if sameName}

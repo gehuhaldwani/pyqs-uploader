@@ -174,7 +174,7 @@ GitHub App sign-in with `state` and PKCE. The server looks up the user's numeric
 **Exam.** The main screen:
 
 - Archive copies on the left, candidates on the right, pages scrolling together. Zoom and rotate.
-- Editable details: subjects, type, number, back, date, set, folder. The final path updates live.
+- Editable details: subjects, type, number, back, date, set, folder. The final path updates live. A folder that isn't in the archive gets a warning by its field and next to the buttons, and can still be used.
 - Actions, each with a keyboard shortcut that can be turned off in Settings. After each one a message offers **Undo** for 10 seconds, which puts the paper back as it was sent. Shortcuts that decide do nothing while a button has keyboard focus:
 
 | Action | Result |

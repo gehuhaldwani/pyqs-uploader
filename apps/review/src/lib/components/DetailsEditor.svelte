@@ -1,4 +1,5 @@
 <script lang="ts">
+import FolderX from '@lucide/svelte/icons/folder-x';
 import PlusIcon from '@lucide/svelte/icons/plus';
 import XIcon from '@lucide/svelte/icons/x';
 import type { PaperDetails } from '@pyqs/core/naming/details';
@@ -108,7 +109,15 @@ const toNumber = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text) : n
 			<Input id="{uid}-folder" bind:value={folder} placeholder="bca/sem 1/…" />
 			<Button variant="outline" onclick={() => (picking = !picking)} aria-expanded={picking}>{picking ? 'Close' : 'Find'}</Button>
 		</div>
-		{#if isNewFolder}<p class="text-muted-foreground text-xs">This folder is new and will be created.</p>{/if}
+		<!-- Always in the page, so screen readers announce the text when it appears. -->
+		<div role="status">
+			{#if isNewFolder}
+				<p class="bg-sticky-orange text-sticky-ink flex items-start gap-2 rounded-lg px-3 py-2 text-sm">
+					<FolderX class="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+					<span><strong>This folder doesn't exist in the archive.</strong> Use Find to pick an existing one, or keep it to create a new folder.</span>
+				</p>
+			{/if}
+		</div>
 		{#if picking}
 			<FolderPicker
 				{tree}

@@ -386,11 +386,19 @@ try {
 		await two.screenshot({ path: join(SHOTS, 'clash.png') });
 	});
 
-	await step('a Sunday is pointed out, and Edit reopens a decision', async () => {
+	await step('a Sunday and a missing folder are pointed out, and Edit reopens a decision', async () => {
 		const code = `v${CODE.slice(1)}`;
 		await upload(student, `${code}_endsem_2026_dec_13.pdf`, '13 Dec 2026 is a Sunday.');
 		await openExam(one, code);
 		await one.getByText('13 Dec 2026 is a Sunday.').waitFor();
+		const folder = one.getByLabel('Folder', { exact: true });
+		const real = await folder.inputValue();
+		const missing = [one.getByText("This folder doesn't exist in the archive."), one.getByText("This folder doesn't exist yet.")];
+		await folder.fill(`${real} old`);
+		for (const text of missing) await text.waitFor();
+		await one.screenshot({ path: join(SHOTS, 'missing-folder.png') });
+		await folder.fill(real);
+		for (const text of missing) await text.waitFor({ state: 'detached' });
 		await one.getByLabel('Set', { exact: true }).fill('B');
 		await one.getByRole('button', { name: /^Add as a new paper/ }).click();
 		await one.getByText('Paper added').waitFor();
