@@ -46,10 +46,12 @@ $effect(() => {
 	void load();
 });
 
-// While the job runs, look again every few seconds.
+// While the job runs, look again every few seconds. A hidden tab waits, so a forgotten one doesn't use up the free requests.
 $effect(() => {
 	if (!publishing.length) return;
-	const timer = setInterval(load, 5000);
+	const timer = setInterval(() => {
+		if (!document.hidden) void load();
+	}, 5000);
 	return () => clearInterval(timer);
 });
 

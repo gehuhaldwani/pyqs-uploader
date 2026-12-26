@@ -1,24 +1,28 @@
 import type { JobRun } from '@pyqs/core/db/jobs';
 import type { Maintainer } from '@pyqs/core/db/maintainers';
-import type { MatchRow, QueuePage, QueueRow } from '@pyqs/core/db/submissions';
+import type { MatchRow, QueueChanges, QueuePage, QueueRow } from '@pyqs/core/db/submissions';
 import { type Candidate, groupExams } from '@pyqs/core/matching/group';
+import { untrack } from 'svelte';
 import { api, messageOf } from './api.js';
 
-interface QueueResponse {
-	submissions: QueueRow[];
-	matches: MatchRow[];
-	next: string | null;
+interface QueueInfo {
 	maintainers: (Maintainer & { active: number })[];
 	runs: JobRun[];
 	me: Maintainer;
 	/** Whether library papers can be opened in this app's viewer. */
 	canReadDrive: boolean;
+	/** When the archive list was last updated. */
+	archiveTime: number;
 	now: number;
 }
 
+type QueueData = QueueInfo & { submissions: QueueRow[]; matches: MatchRow[] };
+/** The first page of the whole queue, or only what changed since an earlier load. */
+type QueueResponse = QueueInfo & (QueuePage | QueueChanges);
+
 /** Everything waiting for review, shared by the queue and the exam screen. */
 class Queue {
-	data = $state.raw<QueueResponse | null>(null);
+	data = $state.raw<QueueData | null>(null);
 	problem = $state<string | null>(null);
 
 	readonly groups = $derived.by(() => {
@@ -39,7 +43,10 @@ class Queue {
 	#decided = new Set<string>();
 	#newest: Promise<void> = Promise.resolve();
 
-	/** Asks the server again. Of several loads at once, only the newest counts, and the others wait for it. */
+	/**
+	 * Asks the server for what changed, or for everything the first time.
+	 * Of several loads at once, only the newest counts, and the others wait for it.
+	 */
 	load(): Promise<void> {
 		this.#decided.clear();
 		this.#newest = this.#fetch(++this.#round);
@@ -48,18 +55,27 @@ class Queue {
 
 	async #fetch(round: number): Promise<void> {
 		try {
-			const first = await api<QueueResponse>('/api/queue');
-			const pages: QueuePage[] = [first];
-			for (let next = first.next; next; next = pages[pages.length - 1].next) pages.push(await api<QueuePage>(`/api/queue?after=${next}`));
+			// Pages load from an effect, which would run again after every load if it tracked the data.
+			const known = untrack(() => this.data);
+			const first = await api<QueueResponse>(known ? `/api/queue?since=${known.now}&archive=${known.archiveTime}` : '/api/queue');
+			const pages: (QueuePage | QueueChanges)[] = [first];
+			let next = 'next' in first ? first.next : null;
+			while (next && round === this.#round) {
+				const page: QueuePage = await api(`/api/queue?after=${next}`);
+				pages.push(page);
+				next = page.next;
+			}
 			if (round !== this.#round) return this.#newest;
-			this.data = {
-				...first,
-				submissions: pages
-					.flatMap((p) => p.submissions)
-					.filter((s) => !this.#decided.has(s.id))
-					.sort((a, b) => a.created_at - b.created_at),
-				matches: pages.flatMap((p) => p.matches)
-			};
+			const submissions = pages.flatMap((p) => p.submissions).filter((s) => !this.#decided.has(s.id));
+			const matches = pages.flatMap((p) => p.matches);
+			if ('gone' in first && this.data) {
+				const changed = new Set([...first.gone, ...first.submissions.map((s) => s.id)]);
+				submissions.push(...this.data.submissions.filter((s) => !changed.has(s.id)));
+				matches.push(...this.data.matches.filter((m) => !changed.has(m.submission_id)));
+			}
+			const { maintainers, runs, me, canReadDrive, archiveTime, now } = first;
+			submissions.sort((a, b) => a.created_at - b.created_at || (a.id < b.id ? -1 : 1));
+			this.data = { maintainers, runs, me, canReadDrive, archiveTime, now, submissions, matches };
 			this.problem = null;
 		} catch (error) {
 			if (round !== this.#round) return this.#newest;
@@ -67,7 +83,7 @@ class Queue {
 		}
 	}
 
-	/** Hides decided papers without loading again, because a full load reads thousands of rows of the free daily limit. */
+	/** Hides decided papers without asking the server again. */
 	drop(ids: string[]): void {
 		for (const id of ids) this.#decided.add(id);
 		if (this.data) this.data = { ...this.data, submissions: this.data.submissions.filter((s) => !ids.includes(s.id)) };

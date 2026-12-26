@@ -169,7 +169,7 @@ GitHub App sign-in with `state` and PKCE. The server looks up the user's numeric
 
 ### Screens
 
-**Home.** Four piles, one for each kind of decision: From students, New from the library, Already in the archive, Missing details. Every exam is in exactly one. **Review** opens the first paper in a pile and moves through that pile, and **See list** shows it. One search box looks through every pile. The browser loads the papers in pages of 300 and groups them itself, which keeps each request short.
+**Home.** Four piles, one for each kind of decision: From students, New from the library, Already in the archive, Missing details. Every exam is in exactly one. **Review** opens the first paper in a pile and moves through that pile, and **See list** shows it. One search box looks through every pile. The browser loads the papers in pages of 300 and groups them itself, which keeps each request short. Later loads in the same tab only ask for papers whose `updated_at` changed, unless the archive list was updated.
 
 **Exam.** The main screen:
 

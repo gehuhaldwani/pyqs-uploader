@@ -434,6 +434,20 @@ try {
 		await two.getByRole('navigation', { name: 'Papers in the queue' }).getByRole('link', { name: 'From students' }).waitFor();
 	});
 
+	await step('pages ask for the queue once, and later only for changes', async () => {
+		const asked: string[] = [];
+		two.on('request', (request) => {
+			if (request.url().includes('/api/queue')) asked.push(new URL(request.url()).search);
+		});
+		await two.goto(URLS.review);
+		await two.getByRole('link', { name: 'See list: From students' }).click();
+		await two.waitForURL('**/papers/students');
+		await two.waitForTimeout(1500);
+		assert.equal(asked.length, 2, `asked ${asked.length} times`);
+		assert.equal(asked[0], '');
+		assert.match(asked[1], /^\?since=\d+&archive=\d+$/);
+	});
+
 	await step('signing out closes the door', async () => {
 		await two.getByRole('button', { name: 'Sign out' }).click();
 		await two.waitForURL('**/login');

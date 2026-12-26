@@ -212,19 +212,15 @@ export interface QueuePage {
 	next: string | null;
 }
 
-/**
- * Papers waiting for review, with the archive papers that share an exam key.
- * It comes in pages, because a whole queue of library papers takes too much CPU time for one free request.
- */
-export async function listQueue(db: Database, after = '', limit = 300): Promise<QueuePage> {
-	const page = "SELECT id FROM submissions WHERE status = 'pending' AND id > ?1 ORDER BY id LIMIT ?2";
+/** Reads waiting papers and their archive matches. `ids` is a query that lists their ids. */
+async function readPapers(db: Database, ids: string, ...values: (string | number)[]): Promise<Omit<QueuePage, 'next'>> {
 	const [submissions, matches] = await Promise.all([
 		db
 			.prepare(
 				`SELECT id, source, source_ref, source_path, folder, details, pages, original_name, size, contributor, claimed_by, claimed_until, created_at
-				FROM submissions WHERE id IN (${page}) ORDER BY id`
+				FROM submissions WHERE id IN (${ids}) AND status = 'pending' ORDER BY id`
 			)
-			.bind(after, limit)
+			.bind(...values)
 			.all<QueueRow>(),
 		db
 			.prepare(
@@ -232,13 +228,41 @@ export async function listQueue(db: Database, after = '', limit = 300): Promise<
 				FROM submission_keys AS k
 				JOIN archive_keys AS a ON a.exam_key = k.exam_key
 				JOIN archive_files AS f ON f.path = a.path
-				WHERE k.submission_id IN (${page})`
+				WHERE k.submission_id IN (${ids})`
 			)
-			.bind(after, limit)
+			.bind(...values)
 			.all<MatchRow>()
 	]);
-	const rows = submissions.results;
-	return { submissions: rows, matches: matches.results, next: rows.length === limit ? rows[rows.length - 1].id : null };
+	return { submissions: submissions.results, matches: matches.results };
+}
+
+/**
+ * Papers waiting for review, with the archive papers that share an exam key.
+ * It comes in pages, because a whole queue of library papers takes too much CPU time for one free request.
+ */
+export async function listQueue(db: Database, after = '', limit = 300): Promise<QueuePage> {
+	const page = "SELECT id FROM submissions WHERE status = 'pending' AND id > ?1 ORDER BY id LIMIT ?2";
+	const { submissions, matches } = await readPapers(db, page, after, limit);
+	return { submissions, matches, next: submissions.length === limit ? submissions[submissions.length - 1].id : null };
+}
+
+export interface QueueChanges extends Omit<QueuePage, 'next'> {
+	/** Papers that changed and aren't waiting any more. */
+	gone: string[];
+}
+
+/** Papers that changed since a load, or null when there are so many that loading the whole queue is better. */
+export async function listQueueChanges(db: Database, since: number, limit = 300): Promise<QueueChanges | null> {
+	const { results } = await db
+		.prepare('SELECT id FROM submissions WHERE updated_at >= ?1 LIMIT ?2')
+		.bind(since, limit + 1)
+		.all<{ id: string }>();
+	if (results.length > limit) return null;
+	const ids = results.map((r) => r.id);
+	if (!ids.length) return { submissions: [], matches: [], gone: [] };
+	const papers = await readPapers(db, 'SELECT value FROM json_each(?1)', JSON.stringify(ids));
+	const waiting = new Set(papers.submissions.map((s) => s.id));
+	return { ...papers, matches: papers.matches.filter((m) => waiting.has(m.submission_id)), gone: ids.filter((id) => !waiting.has(id)) };
 }
 
 export async function updateDetails(
@@ -273,7 +297,7 @@ export async function claim(
 ): Promise<{ claimed: number }> {
 	const result = await db
 		.prepare(
-			`UPDATE submissions SET claimed_by = ?2, claimed_until = ?3
+			`UPDATE submissions SET claimed_by = ?2, claimed_until = ?3, updated_at = ?4
 			WHERE id IN (SELECT value FROM json_each(?1)) AND status = 'pending'
 				AND (?5 OR claimed_by IS NULL OR claimed_by = ?2 OR claimed_until < ?4)`
 		)

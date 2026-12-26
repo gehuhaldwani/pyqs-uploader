@@ -92,6 +92,8 @@ To rehearse first, set `PAPERS_REPO` in `publish.yml` to a test repo that the bo
 
 The free plan allows 10 ms per request. Check the review Worker's CPU time in Cloudflare after opening the queue. If it gets close, lower the page size in `listQueue`.
 
+When you change submissions with SQL by hand, set `updated_at = unixepoch()` too. Open review tabs only ask for papers with a newer `updated_at`.
+
 ## 9. Switch the uploader
 
 ```sh

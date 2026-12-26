@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, spyOn, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { findArchive, listArchive, removeArchiveFiles, saveArchiveFiles, saveTree } from '../src/db/archive';
+import { findArchive, getArchiveTime, listArchive, removeArchiveFiles, saveArchiveFiles, saveTree } from '../src/db/archive';
 import {
 	createBatch,
 	decide,
@@ -16,7 +16,16 @@ import {
 import { cleanup, listClosablePullRequests } from '../src/db/jobs';
 import { addMaintainer, createSession, getSession, removeMaintainer } from '../src/db/maintainers';
 import { createSqlite } from '../src/db/sqlite';
-import { claim, completeUpload, createUpload, getPublicStatus, importSubmissions, listQueue, updateDetails } from '../src/db/submissions';
+import {
+	claim,
+	completeUpload,
+	createUpload,
+	getPublicStatus,
+	importSubmissions,
+	listQueue,
+	listQueueChanges,
+	updateDetails
+} from '../src/db/submissions';
 import { MAX_FILE_BYTES, MAX_INBOX_BYTES, MAX_UPLOADS_PER_NETWORK_HOUR } from '../src/limits';
 import { archiveKeys, parseLoosely } from '../src/matching/keys';
 import type { PaperDetails } from '../src/naming/details';
@@ -233,6 +242,51 @@ describe('the queue', () => {
 			.query("EXPLAIN QUERY PLAN SELECT id FROM submissions WHERE status = 'pending' AND id > ?1 ORDER BY id LIMIT ?2")
 			.all('', 300) as { detail: string }[];
 		expect(plan.map((step) => step.detail)).toEqual(['SEARCH submissions USING COVERING INDEX submissions_queue (status=? AND id>?)']);
+	});
+
+	const planOf = (sql: string) => (db.raw.query(`EXPLAIN QUERY PLAN ${sql}`).all() as { detail: string }[]).map((step) => step.detail);
+
+	test('finding changes and adding up stored files read only the rows they need', () => {
+		expect(planOf('SELECT id FROM submissions WHERE updated_at >= 5 LIMIT 301')).toEqual([
+			'SEARCH submissions USING INDEX submissions_changed (updated_at>?)'
+		]);
+		expect(planOf('SELECT coalesce(sum(size),0) FROM submissions WHERE file_key IS NOT NULL')).toEqual([
+			'SEARCH submissions USING COVERING INDEX submissions_stored (file_key>?)'
+		]);
+	});
+
+	test('changes hold every kind of update since a load, and nothing older', async () => {
+		const later = NOW + 100;
+		const [, corrected, rejected, approved, claimed, undone] = await Promise.all(
+			[1, 2, 3, 4, 5, 6].map((n) => addPending(`tcs10${n}_midsem_2026.pdf`))
+		);
+		await decide(db, 1, { submissionId: undone, action: 'reject', reason: 'other' }, NOW);
+		const { id: decision } = row<{ id: string }>('SELECT id FROM decisions');
+		await addArchive(`${FOLDER}/tcs109_midsem_2026.pdf`);
+		expect(await listQueueChanges(db, later)).toEqual({ submissions: [], matches: [], gone: [] });
+
+		await updateDetails(db, corrected, { folder: FOLDER, details: details('tcs109_midsem_2026.pdf') }, later);
+		await decide(db, 1, { submissionId: rejected, action: 'reject', reason: 'other' }, later);
+		await decide(db, 1, add(approved, 'tcs104_midsem_2026.pdf'), later);
+		await claim(db, [claimed], 2, later + 600, later, false);
+		await undo(db, decision, later);
+		const changes = await listQueueChanges(db, later);
+		expect(changes?.submissions.map((s) => s.id).sort()).toEqual([corrected, claimed, undone].sort());
+		expect(changes?.submissions.find((s) => s.id === claimed)).toMatchObject({ claimed_by: 2 });
+		expect(changes?.matches.map((m) => [m.submission_id, m.path])).toEqual([[corrected, `${FOLDER}/tcs109_midsem_2026.pdf`]]);
+		expect(changes?.gone.sort()).toEqual([rejected, approved].sort());
+	});
+
+	test('too many changes ask for a whole load', async () => {
+		for (const n of [1, 2, 3]) await addPending(`tcs10${n}_midsem_2026.pdf`);
+		expect(await listQueueChanges(db, NOW, 2)).toBeNull();
+		expect((await listQueueChanges(db, NOW, 3))?.submissions).toHaveLength(3);
+	});
+
+	test('an updated archive list has a new time', async () => {
+		expect(await getArchiveTime(db)).toBe(NOW);
+		await saveTree(db, { sha: 'y', folders: ['bca', FOLDER], files: {} }, NOW + 5);
+		expect(await getArchiveTime(db)).toBe(NOW + 5);
 	});
 });
 

@@ -60,6 +60,11 @@ export async function getTreeJson(db: Database): Promise<string | null> {
 	return (await db.prepare("SELECT body FROM documents WHERE name = 'archive-tree'").first<{ body: string }>())?.body ?? null;
 }
 
+/** When the archive list was last updated, or 0 before the first time. */
+export async function getArchiveTime(db: Database): Promise<number> {
+	return (await db.prepare("SELECT updated_at FROM documents WHERE name = 'archive-tree'").first<{ updated_at: number }>())?.updated_at ?? 0;
+}
+
 /** Archive papers for a subject code, or in a folder, to compare a candidate against by eye. */
 export async function findArchive(db: Database, by: { code: string } | { folder: string }) {
 	const query =
