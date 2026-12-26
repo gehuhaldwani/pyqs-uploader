@@ -5,6 +5,7 @@ import type { PaperDetails } from '@pyqs/core/naming/details';
 import { EXAM_TYPE_LABELS, EXAM_TYPES, normalizeSubjectCode, normalizeUpperCode } from '@pyqs/core/naming/scheme';
 import { Button } from '@pyqs/ui/button';
 import { Checkbox } from '@pyqs/ui/checkbox';
+import DateWarning from '@pyqs/ui/date-warning';
 import FolderPicker from '@pyqs/ui/folder-picker';
 import { Input } from '@pyqs/ui/input';
 import { Label } from '@pyqs/ui/label';
@@ -93,6 +94,7 @@ const toNumber = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text) : n
 			<Input id="{uid}-set" bind:value={details.set} onblur={() => (details.set = normalizeUpperCode(details.set))} />
 		</div>
 	</div>
+	<DateWarning day={details} hint="Check the day, or clear it if you're not sure." />
 	<div class="flex items-center gap-2">
 		<Checkbox id="{uid}-back" bind:checked={details.back} />
 		<Label for="{uid}-back" class="font-normal">Back paper</Label>

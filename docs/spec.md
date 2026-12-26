@@ -187,7 +187,7 @@ GitHub App sign-in with `state` and PKCE. The server looks up the user's numeric
 - When the chosen file has no month or day but another copy does, the date is filled in from that copy.
 - If edited details match an archive paper, it opens beside the candidate straight away and the edits stay. When the names are identical, **Add** is hidden.
 
-**Ready to publish.** Every decision waiting to go out, as a plain list of files added, replaced and renamed, with **Undo** on each and one **Publish** button.
+**Ready to publish.** Every decision waiting to go out, as a plain list of files added, replaced and renamed, with **Edit** and **Undo** on each and one **Publish** button. **Edit** opens the paper again with the details and page changes it was decided with. **Undo** puts it back as it was sent. **Skip CI** saves the papers to the archive without starting a site build. It is off for every new publish.
 
 **History.** Past batches with their commit, who decided, and any failures with **Try again**.
 
@@ -230,6 +230,8 @@ Archive PDFs load from `raw.githubusercontent.com`. Drive PDFs use Google's embe
 6. Report results. The app marks decisions done, then the cleanup job deletes the published PDFs from the bucket.
 
 One bad file fails only its own decision. If a run dies after pushing, the next run finds these lines and marks the papers done instead of publishing twice.
+
+With **Skip CI**, the commit title ends in `[skip ci]`, so GitHub starts neither the deploy nor the thumbnail workflow. The choice is stored with the batch and survives a retry. Nothing is lost: both workflows compare the whole archive, so the next push, or a manual run, catches up.
 
 The push uses the App's token, not the default `GITHUB_TOKEN`, whose pushes would not trigger the papers repo's deploy and thumbnail workflows.
 

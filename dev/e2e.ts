@@ -44,7 +44,7 @@ async function step(name: string, work: () => Promise<void>) {
 }
 
 /** Uploads a paper whose file name fills in the form. Returns the status page's address. */
-async function upload(page: Page, name: string): Promise<string> {
+async function upload(page: Page, name: string, warning?: string): Promise<string> {
 	await page.goto(`${URLS.upload}/?path=${encodeURIComponent(`/pyqs/${FOLDER}/`)}`);
 	await page.waitForLoadState('networkidle');
 	const next = page.getByRole('button', { name: /^(next|review)/i });
@@ -57,6 +57,7 @@ async function upload(page: Page, name: string): Promise<string> {
 		await page.waitForTimeout(400);
 	}
 	await page.screenshot({ path: join(SHOTS, 'upload-review.png'), fullPage: true });
+	if (warning) await page.getByText(warning).filter({ visible: true }).waitFor();
 	await send.click();
 	await page.waitForURL('**/s/*');
 	return page.url().split('?')[0];
@@ -75,12 +76,15 @@ async function openExam(page: Page, search: string) {
 	await page.locator('canvas[data-rendered]').first().waitFor();
 }
 
-async function publish(page: Page) {
+async function publish(page: Page, skipCi = false) {
 	await page.goto(`${URLS.review}/ready`);
+	if (skipCi) await page.getByRole('checkbox', { name: 'Skip CI' }).click();
 	await page.getByRole('button', { name: /^Publish/ }).click();
 	await page.getByText('Publishing now').waitFor();
 	await page.getByText('Nothing is waiting to be published.').waitFor({ timeout: 60_000 });
 }
+
+const lastTitle = () => Bun.$`git --git-dir ${PAPERS} log -1 --format=%s main`.text().then((t) => t.trim());
 
 async function archiveHas(path: string): Promise<boolean> {
 	const child = Bun.spawn(['git', '--git-dir', PAPERS, 'cat-file', '-e', `main:${path}`], { stderr: 'ignore' });
@@ -162,7 +166,8 @@ try {
 	});
 
 	await step('publishing puts it in the archive', async () => {
-		await publish(one);
+		await publish(one, true);
+		assert.equal(await lastTitle(), 'Add 1 paper [skip ci]');
 		assert(await archiveHas(`${FOLDER}/${undated}`));
 		await statusIs(student, first, 'Added');
 	});
@@ -175,6 +180,7 @@ try {
 		await one.getByRole('button', { name: 'Use details only' }).click();
 		await one.getByText('Paper will be renamed').waitFor();
 		await publish(one);
+		assert.equal(await lastTitle(), 'Rename 1 paper');
 		assert(await archiveHas(`${FOLDER}/${dated}`));
 		assert(!(await archiveHas(`${FOLDER}/${undated}`)));
 		await statusIs(student, second, 'Already in the archive');
@@ -245,6 +251,30 @@ try {
 		assert.equal(await two.getByRole('button', { name: /^Add as a new paper/ }).count(), 0);
 		await two.getByRole('button', { name: /^Replace file/ }).waitFor();
 		await two.screenshot({ path: join(SHOTS, 'clash.png') });
+	});
+
+	await step('a Sunday is pointed out, and Edit reopens a decision', async () => {
+		const code = `v${CODE.slice(1)}`;
+		await upload(student, `${code}_endsem_2026_dec_13.pdf`, '13 Dec 2026 is a Sunday.');
+		await openExam(one, code);
+		await one.getByText('13 Dec 2026 is a Sunday.').waitFor();
+		await one.getByLabel('Set', { exact: true }).fill('B');
+		await one.getByRole('button', { name: /^Add as a new paper/ }).click();
+		await one.getByText('Paper added').waitFor();
+		await one.goto(`${URLS.review}/ready`);
+		const line = one.getByRole('listitem').filter({ hasText: code });
+		await line.getByText('13 Dec 2026 is a Sunday.').waitFor();
+		await one.screenshot({ path: join(SHOTS, 'ready.png') });
+		await line.getByRole('button', { name: 'Edit' }).click();
+		await one.waitForURL('**/exam/*');
+		assert.equal(await one.getByLabel('Set', { exact: true }).inputValue(), 'B', 'the decided details were lost');
+		await one.screenshot({ path: join(SHOTS, 'edit.png') });
+		await one.getByLabel('Day', { exact: true }).fill('14');
+		await one.getByText('is a Sunday').waitFor({ state: 'detached' });
+		await one.getByRole('button', { name: /^Add as a new paper/ }).click();
+		await one.waitForURL('**/ready');
+		await line.getByText(`${code}_endsem_2026_dec_14_setB.pdf`).waitFor();
+		assert.equal(await line.getByText('Sunday').count(), 0);
 	});
 
 	await step('the home screen starts a pile and lists it', async () => {

@@ -7,6 +7,7 @@ import { EXAM_TYPE_LABELS, EXAM_TYPES, MONTHS, normalizeUpperCode } from '@pyqs/
 import { Button, buttonVariants } from '@pyqs/ui/button';
 import { Calendar } from '@pyqs/ui/calendar';
 import { Checkbox } from '@pyqs/ui/checkbox';
+import DateWarning from '@pyqs/ui/date-warning';
 import * as Field from '@pyqs/ui/field';
 import * as Form from '@pyqs/ui/form';
 import { Input } from '@pyqs/ui/input';
@@ -194,6 +195,7 @@ function pickDate(value: DateValue | undefined) {
 		</Form.Control>
 		<Form.Description>Picking a date fills in the year and month too.</Form.Description>
 		<Form.FieldErrors />
+		<DateWarning day={$formData} hint="Exams are rarely held then. Check the date, or leave the day out if you're not sure." />
 	</Form.Field>
 
 	<div class="sticky-note bg-sticky-yellow -rotate-1 px-4 pt-3 pb-4">
