@@ -31,7 +31,7 @@ const warning = $derived.by(() => {
 		<p class="font-mono text-xs break-all">{decision.target_path ?? decision.original_name}</p>
 		{#if renamed}<p class="text-muted-foreground font-mono text-xs break-all">was {decision.archive_path}</p>{/if}
 		<p class="text-muted-foreground text-xs">
-			{SOURCE_LABELS[decision.source]}{decision.source === 'github_pr' ? ` #${decision.source_ref}` : ''}, decided by {decision.decided_by}{decision.reason
+			{decision.source ? SOURCE_LABELS[decision.source] : 'Archive paper'}{decision.source === 'github_pr' ? ` #${decision.source_ref}` : ''}, decided by {decision.decided_by}{decision.reason
 				? `. ${REJECT_REASONS[decision.reason]}`
 				: ''}{decision.pages_changed ? '. Pages edited' : ''}{decision.status === 'undone' ? '. Undone' : ''}
 		</p>

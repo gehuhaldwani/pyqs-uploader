@@ -25,6 +25,7 @@ import { goto } from '$app/navigation';
 import { page } from '$app/state';
 import ConfirmDialog from './ConfirmDialog.svelte';
 import DetailsEditor from './DetailsEditor.svelte';
+import RenameDialog from './RenameDialog.svelte';
 
 interface Props {
 	group: ExamGroup;
@@ -162,8 +163,13 @@ const archive = $derived.by(() => {
 const shownPath = $derived(archive?.path ?? '');
 const foundByEdit = $derived(archive !== null && isFoundByEdit(shownPath));
 const differences = $derived(archive?.details ? compareDetails(foundByEdit ? details : candidate.details, archive.details) : []);
-const sameName = $derived(target.ok && archive !== null && target.path === archive.path);
-const nameTaken = $derived(target.ok && !sameName && tree.papersFor(details).includes(target.path));
+/** Set when the archive copy gets another name with the next publish, which frees the one it has now. */
+const renaming = $derived(archive ? queue.renameOf(archive.path) : undefined);
+const sameName = $derived(target.ok && archive !== null && target.path === archive.path && !renaming);
+const nameTaken = $derived.by(() => {
+	if (!target.ok || sameName) return false;
+	return queue.isPromised(target.path) || (tree.papersFor(details).includes(target.path) && !queue.renameOf(target.path));
+});
 /** The archive copy is another exam, such as sessional 1 when this is sessional 2. */
 const separate = $derived(archive?.details ? hasOtherNumber(details, archive.details) : false);
 
@@ -341,6 +347,17 @@ const approve = (action: Approval) =>
 		await moveOn(done, id, submissionId, rejected);
 	});
 
+let renameDialog = $state<ReturnType<typeof RenameDialog>>();
+
+const undoRename = (id: string) =>
+	run(async () => {
+		await api(`/api/decisions/${id}`, 'DELETE');
+		queue.dropRename(id);
+		await queue.load();
+		toast.success('The archive copy keeps its name');
+		if (queue.problem) toast.warning(`The list couldn't be refreshed. ${queue.problem}`);
+	});
+
 const reject = () =>
 	run(async () => {
 		const submissionId = candidate.id;
@@ -354,8 +371,8 @@ const showPart = (id: string, block: ScrollLogicalPosition = 'start') => documen
 const seenMd5 = $derived(opened ? checksums[opened]?.md5 : undefined);
 const unseen = $derived(candidate.source === 'drive' && queue.data?.canReadDrive === true && !seenMd5);
 const canAdd = $derived(!unseen && target.ok && !sameName && !nameTaken);
-const canReplace = $derived(!unseen && target.ok && archive !== null && !nameTaken);
-const canUseDetails = $derived(target.ok && archive !== null && !sameName && !nameTaken);
+const canReplace = $derived(!unseen && target.ok && archive !== null && !renaming && !nameTaken);
+const canUseDetails = $derived(target.ok && archive !== null && !renaming && !sameName && !nameTaken);
 
 function onkeydown(event: KeyboardEvent) {
 	const element = event.target as HTMLElement;
@@ -391,6 +408,8 @@ function onkeydown(event: KeyboardEvent) {
 	{asking === 'replace' ? 'Replacing removes the archive copy.' : 'The archive copy would get this name.'}
 </ConfirmDialog>
 
+<RenameDialog bind:this={renameDialog} {tree} />
+
 <main id="main" tabindex="-1" class="outline-none flex flex-col gap-3 p-4 xl:h-[calc(100dvh-3.6rem)]">
 	<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
 		<h1 class="text-xl font-extrabold tracking-tight">{subjectsText(details) || candidate.original_name}</h1>
@@ -412,7 +431,10 @@ function onkeydown(event: KeyboardEvent) {
 	<div class={cn('grid min-h-0 flex-1 gap-4', archive ? 'xl:grid-cols-[1fr_1fr_22rem]' : 'xl:grid-cols-[1fr_22rem]')}>
 		{#if archive}
 			<section id="archive-copy" class="paper-card flex h-[75dvh] min-h-0 min-w-0 scroll-mt-28 flex-col p-4 xl:h-auto" aria-label="Archive copy">
-				<h2 class="text-sm font-bold">In the archive</h2>
+				<div class="flex items-center justify-between gap-2">
+					<h2 class="text-sm font-bold">In the archive</h2>
+					{#if !renaming}<Button variant="outline" size="xs" disabled={busy} onclick={() => renameDialog?.show(archive)}>Rename</Button>{/if}
+				</div>
 				{#if copies.length > 1}
 					<div class="flex flex-wrap gap-1 pt-1" role="group" aria-label="Archive copies">
 						{#each copies as copy (copy.path)}
@@ -428,6 +450,14 @@ function onkeydown(event: KeyboardEvent) {
 					</div>
 				{/if}
 				<p class="pt-1 font-mono text-xs break-all">{archive.path} <span class="text-muted-foreground">({sizeText(archive.size)})</span></p>
+				{#if renaming}
+					<div class="bg-sticky-mint text-sticky-ink mt-2 flex items-start justify-between gap-2 rounded-lg px-3 py-2 text-xs">
+						<p>Will be renamed to <span class="font-mono break-all">{renaming.to}</span></p>
+						{#if renaming.alone}
+							<button type="button" class="shrink-0 font-medium underline" disabled={busy} onclick={() => undoRename(renaming.id)}>Undo rename</button>
+						{/if}
+					</div>
+				{/if}
 				<PdfViewer class="flex-1" source={archiveFile} label="Archive copy" {sync} />
 			</section>
 		{/if}
@@ -539,7 +569,9 @@ function onkeydown(event: KeyboardEvent) {
 						{#if pages}<p class="mt-1 font-medium">With your page changes.</p>{/if}
 						{#if unseen}<p class="mt-1 font-medium">You can use this file once it has opened.</p>{/if}
 						{#if sameName}
-							<p class="mt-1 font-medium">The archive already has this paper. Compare the two, then replace the file or reject this copy.</p>
+							<p class="mt-1 font-medium">The archive already has this paper. Compare the two, then replace the file or reject this copy. If they are different papers, rename the archive copy first.</p>
+						{:else if renaming && target.path === archive?.path}
+							<p class="mt-1 font-medium">The archive copy gets another name, so this paper can use this one.</p>
 						{:else if nameTaken}
 							<p class="mt-1 font-medium">The archive already has a paper with this name.</p>
 						{:else if foundByEdit}

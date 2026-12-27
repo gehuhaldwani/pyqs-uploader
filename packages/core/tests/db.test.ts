@@ -8,6 +8,8 @@ import {
 	listHistory,
 	listOpenDecisions,
 	listRedirects,
+	listRenames,
+	renameArchive,
 	reopen,
 	retry,
 	startBatch,
@@ -233,6 +235,191 @@ describe('decisions', () => {
 		await undo(db, rejected?.id as string, NOW);
 		expect([statusOf(a), statusOf(b)]).toEqual(['pending', 'pending']);
 		await decide(db, 2, add(a), NOW);
+	});
+});
+
+describe('renaming an archive paper', () => {
+	const path = `${FOLDER}/tcs101_midsem_2026_sep_3.pdf`;
+	const archive = { path, sha: `sha-${path}` };
+	const rename = (name: string) => renameArchive(db, 1, { archive, folder: FOLDER, details: details(name) }, NOW);
+
+	test('frees its name for a waiting paper, and both are published together', async () => {
+		await addArchive(path);
+		const id = await addPending();
+		await fails(decide(db, 1, add(id), NOW), 409);
+		const renamed = await rename('tcs101_midsem_1_2026_sep_3.pdf');
+		expect(await listRenames(db)).toEqual([{ id: renamed.id, from: path, to: renamed.target, alone: 1 }]);
+		const added = await decide(db, 1, add(id), NOW);
+		expect(added.target).toBe(path);
+
+		// The waiting paper needs the old name, so the rename has to stay.
+		await fails(undo(db, renamed.id, NOW), 409);
+		await fails(reopen(db, renamed.id, NOW), 409);
+		expect((await listOpenDecisions(db)).map((d) => [d.id, d.source]).sort()).toEqual(
+			[
+				[added.id, 'upload'],
+				[renamed.id, null]
+			].sort()
+		);
+
+		await publishAll(db, 1, NOW);
+		const batch = await startBatch(db);
+		expect(batch?.items).toHaveLength(2);
+		const results = batch?.items.map((i) => ({ id: i.id, error: null })) ?? [];
+		await finishBatch(db, batch?.id as string, { commit: 'abc', results }, NOW);
+		expect(statusOf(id)).toBe('published');
+		expect((await listHistory(db)).decisions).toHaveLength(2);
+		// The old name belongs to another paper now, so it must not redirect.
+		expect(await listRedirects(db)).toEqual([]);
+	});
+
+	test('can be undone, and refuses names that are taken or unchanged', async () => {
+		const other = `${FOLDER}/tcs101_midsem_2_2026_sep_3.pdf`;
+		await addArchive(path, other);
+		await fails(rename('tcs101_midsem_2026_sep_3.pdf'), 400);
+		await fails(rename('tcs101_midsem_2_2026_sep_3.pdf'), 409);
+		await fails(renameArchive(db, 1, { archive: { path, sha: 'old' }, folder: FOLDER, details: details('tcs101_midsem_1_2026.pdf') }, NOW), 409);
+		const first = await rename('tcs101_midsem_1_2026_sep_3.pdf');
+		await fails(rename('tcs101_midsem_3_2026_sep_3.pdf'), 409);
+		await undo(db, first.id, NOW);
+		expect(await listRenames(db)).toEqual([]);
+		await fails(decide(db, 1, add(await addPending()), NOW), 409);
+	});
+
+	test('the migration keeps the decisions there were', () => {
+		const old = createSqlite(...migrations.slice(0, 6));
+		old.raw.exec(`INSERT INTO maintainers VALUES (1, 'a', 1);
+			INSERT INTO submissions (id, source, status, details, original_name, created_at, updated_at) VALUES ('s', 'upload', 'decided', '{}', 'x', 1, 1);
+			INSERT INTO batches (id, status, created_by, created_at) VALUES ('b', 'done', 1, 1);
+			INSERT INTO decisions VALUES ('d', 's', 'replace', 'a.pdf', 'sha', 'b.pdf', 'other', 'done', 'e', 'b', 1, 5, 'md5')`);
+		const all = () => old.raw.query('SELECT * FROM decisions').all();
+		const indexes = () => old.raw.query("SELECT name, sql FROM sqlite_master WHERE type = 'index' AND tbl_name = 'decisions' ORDER BY name").all();
+		const before = { rows: all(), indexes: indexes() };
+		old.raw.exec(migrations[6]);
+		const added = indexes().filter((i) => (i as { name: string }).name !== 'decisions_moved');
+		expect({ rows: all(), indexes: added }).toEqual(before);
+	});
+
+	const B = 'tcs101_midsem_1_2026_sep_3.pdf';
+	const C = 'tcs101_midsem_2_2026_sep_3.pdf';
+	const move = (from: string, to: string) =>
+		renameArchive(db, 1, { archive: { path: `${FOLDER}/${from}`, sha: `sha-${FOLDER}/${from}` }, folder: FOLDER, details: details(to) }, NOW);
+	/** Publishes what is ready, with the given error for every decision. */
+	const finish = async (now: number, error: string | null = null) => {
+		await publishAll(db, 1, now);
+		const batch = await startBatch(db);
+		await finishBatch(db, batch?.id as string, { commit: 'abc', results: batch?.items.map((i) => ({ id: i.id, error })) ?? [] }, now);
+	};
+	/** Runs `other` just before the statements that change something, as a second maintainer might. */
+	const interrupted = (other: () => Promise<unknown>): typeof db => ({
+		...db,
+		prepare: db.prepare.bind(db),
+		batch: async (statements) => {
+			await other();
+			return db.batch(statements);
+		}
+	});
+
+	test('stays when someone takes its old name while it is being undone or edited', async () => {
+		await addArchive(path);
+		const [id, own] = [await addPending(), await addPending(B)];
+		const first = await rename(B);
+		await fails(
+			undo(
+				interrupted(() => decide(db, 1, add(id), NOW)),
+				first.id,
+				NOW
+			),
+			409
+		);
+		expect(await listRenames(db)).toHaveLength(1);
+
+		await undo(db, row<{ id: string }>("SELECT id FROM decisions WHERE action = 'add'").id, NOW);
+		await undo(db, first.id, NOW);
+		const used = await decide(db, 1, { ...add(own, B), action: 'use_details', archive }, NOW);
+		await fails(
+			reopen(
+				interrupted(() => decide(db, 1, add(id), NOW)),
+				used.id,
+				NOW
+			),
+			409
+		);
+		expect(statusOf(own)).toBe('decided');
+		expect(await listRenames(db)).toHaveLength(1);
+	});
+
+	test('is published together with the paper that takes its name, or not at all', async () => {
+		await addArchive(path);
+		const id = await addPending();
+		const renamed = await rename(B);
+		const added = await decide(db, 1, add(id), NOW);
+		await fails(createBatch(db, 1, [renamed.id], NOW), 409);
+		await fails(createBatch(db, 1, [added.id], NOW), 409);
+		expect((await createBatch(db, 1, [renamed.id, added.id], NOW)).count).toBe(2);
+	});
+
+	test("doesn't free its name for new decisions once publishing has started", async () => {
+		await addArchive(path);
+		const id = await addPending();
+		await rename(B);
+		await publishAll(db, 1, NOW);
+		await fails(decide(db, 1, add(id), NOW), 409);
+		expect(statusOf(id)).toBe('pending');
+	});
+
+	test('chains are published whole, and circles are refused', async () => {
+		await addArchive(path, `${FOLDER}/${B}`);
+		const last = await move(B, C);
+		const first = await rename(B);
+		await fails(createBatch(db, 1, [first.id], NOW), 409);
+		await fails(undo(db, last.id, NOW), 409);
+		// The archive gets a paper with the last name, which then asks for the first one.
+		await addArchive(`${FOLDER}/${C}`);
+		await fails(move(C, 'tcs101_midsem_2026_sep_3.pdf'), 409);
+	});
+
+	test('is only tried again while the archive allows it', async () => {
+		await addArchive(path);
+		const { id } = await rename(B);
+		await finish(NOW, 'The push failed.');
+		await addArchive(`${FOLDER}/${B}`);
+		await fails(retry(db, id), 409);
+		await removeArchiveFiles(db, [`${FOLDER}/${B}`]);
+		await saveArchiveFiles(db, [{ path, blob_sha: 'other', size: 10, keys: archiveKeys(path) }]);
+		await fails(retry(db, id), 409);
+		await addArchive(path);
+		await retry(db, id);
+		expect(await listRenames(db)).toHaveLength(1);
+	});
+
+	test('that failed can be undone whatever replaced it', async () => {
+		await addArchive(path);
+		const { id } = await rename(B);
+		await finish(NOW, 'The push failed.');
+		await rename(C);
+		await decide(db, 1, add(await addPending()), NOW);
+		await undo(db, id, NOW);
+		expect(await listRenames(db)).toHaveLength(1);
+	});
+
+	test("a student's page follows their paper to its new name", async () => {
+		const mine = await addPending();
+		await decide(db, 1, add(mine), NOW);
+		await finish(NOW);
+		await addArchive(path);
+		const other = await addPending();
+		await rename(B);
+		await decide(db, 1, add(other), NOW);
+		await finish(NOW + 10);
+		expect((await getPublicStatus(db, mine))?.filename).toBe(B);
+		expect((await getPublicStatus(db, other))?.filename).toBe('tcs101_midsem_2026_sep_3.pdf');
+		const plan = db.raw
+			.query(
+				"EXPLAIN QUERY PLAN SELECT target_path FROM decisions AS d WHERE d.archive_path = ?1 AND d.archive_path <> d.target_path AND d.status = 'done'"
+			)
+			.all('x') as { detail: string }[];
+		expect(plan[0].detail).toContain('decisions_moved');
 	});
 });
 

@@ -191,6 +191,41 @@ try {
 		await statusIs(student, second, 'Already in the archive');
 	});
 
+	await step('an archive paper can be renamed, and a different paper takes its name', async () => {
+		await upload(student, dated);
+		await openExam(one, CODE);
+		await one.getByText('The archive already has this paper.').waitFor();
+		const before = (await Bun.$`git --git-dir ${PAPERS} rev-parse ${`main:${FOLDER}/${dated}`}`.text()).trim();
+		await one.getByRole('button', { name: 'Rename', exact: true }).click();
+		const dialog = one.getByRole('dialog');
+		const save = dialog.getByRole('button', { name: 'Rename', exact: true });
+		assert(await save.isDisabled(), 'the same name could be saved');
+		await dialog.getByLabel('Set', { exact: true }).fill('B');
+		await dialog.getByText(`_setB.pdf`).waitFor();
+		await one.screenshot({ path: join(SHOTS, 'rename.png') });
+		await save.click();
+		await one.getByText('Will be renamed to').waitFor();
+		await one.getByRole('button', { name: 'Undo rename' }).click();
+		await one.getByText('The archive already has this paper.').waitFor();
+		await one.getByRole('button', { name: 'Rename', exact: true }).click();
+		await dialog.getByLabel('Set', { exact: true }).fill('B');
+		await save.click();
+		await one.getByText('so this paper can use this one').waitFor();
+		await dialog.waitFor({ state: 'hidden' });
+		await one.waitForTimeout(500);
+		await one.screenshot({ path: join(SHOTS, 'renamed.png') });
+		await one.getByRole('button', { name: /^Add as a new paper/ }).click();
+		await one.getByText('Paper added').waitFor();
+		await one.goto(`${URLS.review}/ready`);
+		await one.getByText('Archive paper, decided by').waitFor();
+		await one.screenshot({ path: join(SHOTS, 'ready-rename.png') });
+		await publish(one);
+		assert.equal(await lastTitle(), 'Add 1 paper, rename 1 paper');
+		const moved = `${FOLDER}/${dated.replace('.pdf', '_setB.pdf')}`;
+		assert.equal((await Bun.$`git --git-dir ${PAPERS} rev-parse ${`main:${moved}`}`.text()).trim(), before);
+		assert(await archiveHas(`${FOLDER}/${dated}`));
+	});
+
 	await step('a rejected paper can come back', async () => {
 		const third = await upload(student, `${CODE}_midsem_2026_sep.pdf`);
 		await openExam(two, CODE);

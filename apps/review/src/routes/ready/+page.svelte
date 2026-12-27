@@ -95,7 +95,7 @@ const publish = () =>
 </ConfirmDialog>
 
 {#snippet editOrUndo(decision: DecisionRow)}
-	<Button variant="outline" size="xs" disabled={busy} onclick={() => edit(decision.id)}>Edit</Button>
+	{#if decision.submission_id}<Button variant="outline" size="xs" disabled={busy} onclick={() => edit(decision.id)}>Edit</Button>{/if}
 	<Button variant="outline" size="xs" disabled={busy} onclick={() => act(() => api(`/api/decisions/${decision.id}`, 'DELETE'))}>Undo</Button>
 {/snippet}
 

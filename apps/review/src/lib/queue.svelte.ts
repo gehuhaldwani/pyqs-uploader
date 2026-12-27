@@ -1,3 +1,4 @@
+import type { OpenRename } from '@pyqs/core/db/decisions';
 import type { JobRun } from '@pyqs/core/db/jobs';
 import type { Maintainer } from '@pyqs/core/db/maintainers';
 import type { MatchRow, QueueChanges, QueuePage, QueueRow } from '@pyqs/core/db/submissions';
@@ -8,6 +9,8 @@ import { api, messageOf } from './api.js';
 interface QueueInfo {
 	maintainers: (Maintainer & { active: number })[];
 	runs: JobRun[];
+	/** Archive papers that get another name with the next publish. */
+	renames: OpenRename[];
 	me: Maintainer;
 	/** Whether library papers can be opened in this app's viewer. */
 	canReadDrive: boolean;
@@ -73,9 +76,9 @@ class Queue {
 				submissions.push(...this.data.submissions.filter((s) => !changed.has(s.id)));
 				matches.push(...this.data.matches.filter((m) => !changed.has(m.submission_id)));
 			}
-			const { maintainers, runs, me, canReadDrive, archiveTime, now } = first;
+			const { maintainers, runs, renames, me, canReadDrive, archiveTime, now } = first;
 			submissions.sort((a, b) => a.created_at - b.created_at || (a.id < b.id ? -1 : 1));
-			this.data = { maintainers, runs, me, canReadDrive, archiveTime, now, submissions, matches };
+			this.data = { maintainers, runs, renames, me, canReadDrive, archiveTime, now, submissions, matches };
 			this.problem = null;
 		} catch (error) {
 			if (round !== this.#round) return this.#newest;
@@ -89,9 +92,28 @@ class Queue {
 		if (this.data) this.data = { ...this.data, submissions: this.data.submissions.filter((s) => !ids.includes(s.id)) };
 	}
 
+	/** Shows a rename straight away, even if the next load fails. */
+	addRename(rename: OpenRename): void {
+		if (this.data) this.data = { ...this.data, renames: [...this.data.renames.filter((r) => r.id !== rename.id), rename] };
+	}
+
+	dropRename(id: string): void {
+		if (this.data) this.data = { ...this.data, renames: this.data.renames.filter((r) => r.id !== id) };
+	}
+
 	/** The group a paper is in now, whichever copy the address names. */
 	find(submissionId: string) {
 		return this.groups.find((g) => g.candidates.some((c) => c.id === submissionId));
+	}
+
+	/** The waiting rename of an archive paper, if any. Its old name is free for another paper. */
+	renameOf(path: string): OpenRename | undefined {
+		return this.data?.renames.find((r) => r.from === path);
+	}
+
+	/** Whether an archive paper is about to get this name. */
+	isPromised(path: string): boolean {
+		return this.data?.renames.some((r) => r.to === path) ?? false;
 	}
 
 	loginOf(githubId: number | null): string {

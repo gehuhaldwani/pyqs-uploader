@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { PDFDocument } from '@cantoo/pdf-lib';
-import { createBatch, decide, listOpenDecisions, listRedirects, type PublishItem } from '@pyqs/core/db/decisions';
+import { createBatch, decide, listOpenDecisions, listRedirects, type PublishItem, renameArchive } from '@pyqs/core/db/decisions';
 import { importSubmissions } from '@pyqs/core/db/submissions';
 import { parseLoosely } from '@pyqs/core/matching/keys';
 import { type PaperDetails, splitPath } from '@pyqs/core/naming/details';
@@ -147,6 +147,25 @@ describe('publish', () => {
 		expect(statuses().every((s) => (s as { status: string }).status === 'done')).toBe(true);
 		expect(await listRedirects(db)).toEqual([{ old_path: OLD, new_path: renamed }]);
 		expect(await git(remote, 'fsck', '--full')).not.toContain('error');
+	});
+
+	test('a new paper takes the name that a renamed archive paper gives up', async () => {
+		const [oldBlob, otherBlob] = [await blobOf(OLD), await blobOf(OTHER)];
+		const rename = (path: string, sha: string, name: string) =>
+			renameArchive(db, ME, { archive: { path, sha }, folder: splitPath(path).folder, details: parseLoosely(name) as PaperDetails }, NOW);
+		// Both orders: the new name sorts before one old name and after the other.
+		const later = await rename(OLD, oldBlob, 'tbc101_endsem_2024_dec.pdf');
+		const earlier = await rename(OTHER, otherBlob, 'tbc102_endsem_1_2024_dec.pdf');
+		await decided('add', OLD);
+		await decided('add', OTHER);
+		await publishAll(db, ME, NOW);
+		expect(await run()).toBe('Published 4 papers.');
+		expect(await blobOf(later.target)).toBe(oldBlob);
+		expect(await blobOf(earlier.target)).toBe(otherBlob);
+		expect(await blobOf(OLD)).not.toBe(oldBlob);
+		expect(await blobOf(OTHER)).not.toBe(otherBlob);
+		expect(await git(remote, 'log', '-1', '--format=%s', 'main')).toBe('Add 2 papers, rename 2 papers');
+		expect(await listRedirects(db)).toEqual([]);
 	});
 
 	test('marks the commit when CI should be skipped', async () => {

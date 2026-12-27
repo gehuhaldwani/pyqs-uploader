@@ -328,19 +328,45 @@ export interface PublicStatus {
 	reason: string | null;
 }
 
+/** Where a paper published as `path` is now. Its old name may belong to another paper since. */
+async function currentPath(db: Database, path: string, published: number): Promise<string> {
+	let place = { path, at: published };
+	for (;;) {
+		const next = await db
+			.prepare(
+				`SELECT d.target_path AS path, b.finished_at AS at FROM decisions AS d JOIN batches AS b ON b.id = d.batch_id
+				WHERE d.archive_path = ?1 AND d.archive_path <> d.target_path AND d.status = 'done' AND b.finished_at > ?2
+				ORDER BY b.finished_at LIMIT 1`
+			)
+			.bind(place.path, place.at)
+			.first<{ path: string; at: number }>();
+		if (!next) return place.path;
+		place = next;
+	}
+}
+
 /** What a student sees at the private link for their upload. */
 export async function getPublicStatus(db: Database, id: string): Promise<PublicStatus | null> {
 	const row = await db
 		.prepare(
-			`SELECT s.status, s.folder, d.action, d.reason, d.target_path
+			`SELECT s.status, s.folder, d.action, d.reason, d.target_path, b.finished_at
 			FROM submissions AS s
 			LEFT JOIN decisions AS d ON d.submission_id = s.id AND d.status IN ('ready', 'publishing', 'done')
+			LEFT JOIN batches AS b ON b.id = d.batch_id
 			WHERE s.id = ? AND s.source = 'upload' AND s.status <> 'awaiting_file'`
 		)
 		.bind(id)
-		.first<{ status: SubmissionStatus; folder: string | null; action: string | null; reason: string | null; target_path: string | null }>();
+		.first<{
+			status: SubmissionStatus;
+			folder: string | null;
+			action: string | null;
+			reason: string | null;
+			target_path: string | null;
+			finished_at: number | null;
+		}>();
 	if (!row) return null;
-	const target = row.target_path;
+	const published = row.status === 'published' && row.target_path !== null && row.finished_at !== null;
+	const target = published ? await currentPath(db, row.target_path as string, row.finished_at as number) : row.target_path;
 	const base = {
 		folder: target ? target.slice(0, target.lastIndexOf('/')) : row.folder,
 		filename: target ? target.slice(target.lastIndexOf('/') + 1) : null,

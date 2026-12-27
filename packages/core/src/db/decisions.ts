@@ -31,6 +31,50 @@ export type DecisionInput =
 	  };
 
 const TAKEN = 'Someone has already decided this paper.';
+const IN_USE = 'Another decision waiting to be published already uses this paper or this file name.';
+
+const SWAP = 'This name only becomes free when that paper takes this one. Publish the other change first.';
+
+/** SQL for decisions that will give up their archive paper's name with the next publish. */
+const MOVES = "archive_path <> target_path AND status = 'ready'";
+
+/** SQL for whether a waiting decision moves the archive paper at `path` away, which frees its name. */
+const leaving = (path: string) => `EXISTS (SELECT 1 FROM decisions WHERE archive_path = ${path} AND ${MOVES})`;
+
+/** SQL for whether the papers that make room for each other from `target` on end at `archive`, so none of them could go first. */
+const circular = (target: string, archive: string) => `EXISTS (
+	WITH RECURSIVE chain (path) AS (
+		SELECT target_path FROM decisions WHERE archive_path = ${target} AND ${MOVES}
+		UNION SELECT d.target_path FROM chain JOIN decisions AS d ON d.archive_path = chain.path AND d.archive_path <> d.target_path AND d.status = 'ready'
+	) SELECT 1 FROM chain WHERE path = ${archive})`;
+
+/** SQL for whether a decision about `archive` (or a new paper) can use the name `target`. */
+const available = (target: string, archive: string) => `(${target} IS ${archive} OR NOT EXISTS (SELECT 1 FROM archive_files WHERE path = ${target})
+	OR (${leaving(target)} AND NOT ${circular(target, archive)}))`;
+
+/** SQL for whether another decision is waiting for the name that decision `id` frees. */
+const needed = (id: string) => `EXISTS (SELECT 1 FROM decisions AS d JOIN decisions AS o ON o.target_path = d.archive_path AND o.id <> d.id
+	AND o.status IN ('ready', 'publishing') WHERE d.id = ${id} AND d.archive_path <> d.target_path AND d.status = 'ready')`;
+
+/** Checks that the archive copy is still the one the maintainer saw, and that the new name is free. */
+async function checkArchive(db: Database, target: string, archive?: { path: string; sha: string } | null): Promise<void> {
+	const { results: files } = await db
+		.prepare(
+			`SELECT path, blob_sha, (path IS ?2 OR (${leaving('path')} AND NOT ${circular('path', '?2')})) AS free, ${circular('path', '?2')} AS circular,
+				EXISTS (SELECT 1 FROM decisions WHERE archive_path = path AND archive_path <> target_path AND status = 'publishing') AS publishing
+			FROM archive_files WHERE path IN (?1, ?2)`
+		)
+		.bind(target, archive?.path ?? null)
+		.all<{ path: string; blob_sha: string; free: number; circular: number; publishing: number }>();
+	if (archive && files.find((f) => f.path === archive.path)?.blob_sha !== archive.sha) {
+		throw new RequestError(409, 'The archive copy has changed since you opened it.');
+	}
+	const taken = files.find((f) => f.path === target && !f.free);
+	if (!taken) return;
+	if (taken.publishing) throw new RequestError(409, 'The paper with this name is being renamed right now. Try again in a few minutes.');
+	if (taken.circular) throw new RequestError(409, SWAP);
+	throw new RequestError(409, 'The archive already has a paper with this name. Rename or replace that one, or change the details.');
+}
 
 /** Records one decision. Conflicts with another maintainer end in a 409 and change nothing. */
 export async function decide(
@@ -66,17 +110,7 @@ export async function decide(
 		throw new RequestError(400, 'The archive paper already has these details.');
 	}
 
-	const { results: files } = await db
-		.prepare('SELECT path, blob_sha FROM archive_files WHERE path IN (?1, ?2)')
-		.bind(target.path, input.archive?.path ?? target.path)
-		.all<{ path: string; blob_sha: string }>();
-	if (input.archive) {
-		const current = files.find((f) => f.path === input.archive?.path);
-		if (current?.blob_sha !== input.archive.sha) throw new RequestError(409, 'The archive copy has changed since you opened it.');
-	}
-	if (target.path !== input.archive?.path && files.some((f) => f.path === target.path)) {
-		throw new RequestError(409, 'The archive already has a paper with this name. Replace that one, or change the details.');
-	}
+	await checkArchive(db, target.path, input.archive);
 
 	let checksum: string | null = null;
 	if (drive?.key && input.action !== 'use_details') {
@@ -102,7 +136,7 @@ export async function decide(
 					SELECT ?1, id, ?3, ?4, ?5, ?6, 'ready', ?7, ?8, ?9 FROM submissions WHERE id = ?2 AND status = 'pending'
 				AND (?10 = 0 OR source <> 'drive' OR ?9 IS NOT NULL)
 				AND (?4 IS NULL OR EXISTS (SELECT 1 FROM archive_files WHERE path = ?4 AND blob_sha = ?5))
-				AND (?6 IS ?4 OR NOT EXISTS (SELECT 1 FROM archive_files WHERE path = ?6))`
+				AND ${available('?6', '?4')}`
 				)
 				.bind(
 					id,
@@ -151,16 +185,79 @@ export async function decide(
 		return { id, target: target.path, rejected: results.map((r) => r.submission_id) };
 	} catch (error) {
 		if (!isUniqueError(error)) throw error;
-		throw new RequestError(409, 'Another decision waiting to be published already uses this paper or this file name.');
+		throw new RequestError(409, IN_USE);
 	}
 }
 
-/** Puts a paper back in the queue. */
+export interface RenameInput {
+	archive: { path: string; sha: string };
+	folder: string;
+	details: PaperDetails;
+}
+
+/** Queues a new name or folder for an archive paper. A waiting paper can then take the old name. */
+export async function renameArchive(
+	db: Database,
+	by: number,
+	{ archive, folder, details }: RenameInput,
+	now: number
+): Promise<{ id: string; target: string }> {
+	const target = targetPath(folder, details);
+	if (!target.ok) throw new RequestError(400, target.problem);
+	if (target.path === archive.path) throw new RequestError(400, 'The archive paper already has this name.');
+	await checkArchive(db, target.path, archive);
+	const id = crypto.randomUUID();
+	try {
+		const inserted = await db
+			.prepare(
+				`INSERT INTO decisions (id, action, archive_path, archive_sha, target_path, status, decided_by, decided_at)
+				SELECT ?1, 'use_details', path, blob_sha, ?4, 'ready', ?5, ?6 FROM archive_files WHERE path = ?2 AND blob_sha = ?3
+					AND ${available('?4', '?2')}`
+			)
+			.bind(id, archive.path, archive.sha, target.path, by, now)
+			.run();
+		if (!inserted.meta.changes) throw new RequestError(409, 'The archive has changed since you opened it.');
+		return { id, target: target.path };
+	} catch (error) {
+		if (!isUniqueError(error)) throw error;
+		throw new RequestError(409, IN_USE);
+	}
+}
+
+export interface OpenRename {
+	id: string;
+	from: string;
+	to: string;
+	/** 1 when it was asked for on its own, not by using a waiting paper's details. */
+	alone: number;
+}
+
+/** Archive papers that get another name with the next publish. */
+export async function listRenames(db: Database): Promise<OpenRename[]> {
+	const { results } = await db
+		.prepare(
+			`SELECT id, archive_path AS "from", target_path AS "to", submission_id IS NULL AS alone FROM decisions
+			WHERE status IN ('ready', 'publishing') AND archive_path <> target_path`
+		)
+		.all<OpenRename>();
+	return results;
+}
+
+/** Explains why a decision couldn't be taken back. */
+async function refuse(db: Database, decisionId: string, message: string): Promise<never> {
+	const row = await db
+		.prepare(`SELECT ${needed('?1')} AS needed`)
+		.bind(decisionId)
+		.first<{ needed: number }>();
+	throw new RequestError(409, row?.needed ? 'Another paper waiting to be published takes the old name. Undo that one first.' : message);
+}
+
+/** Puts a paper back in the queue, or drops the rename of an archive paper. */
 export async function undo(db: Database, decisionId: string, now: number): Promise<void> {
 	const [undone] = await db.batch([
 		db
 			.prepare(
-				`UPDATE decisions SET status = 'undone' WHERE id = ?1 AND (
+				`UPDATE decisions SET status = 'undone' WHERE id = ?1 AND NOT ${needed('?1')} AND (
 					status IN ('ready', 'failed')
 					OR (status = 'done' AND action = 'reject' AND EXISTS (
 						SELECT 1 FROM submissions AS s WHERE s.id = submission_id AND s.status = 'rejected'
@@ -177,7 +274,7 @@ export async function undo(db: Database, decisionId: string, now: number): Promi
 			)
 			.bind(decisionId, now)
 	]);
-	if (!undone.meta.changes) throw new RequestError(409, "This can't be undone any more.");
+	if (!undone.meta.changes) await refuse(db, decisionId, "This can't be undone any more.");
 }
 
 /** Undoes a decision, and keeps its folder, name and page changes so they can be corrected. */
@@ -188,12 +285,14 @@ export async function reopen(db: Database, decisionId: string, now: number): Pro
 			WHERE d.id = ? AND d.status IN ('ready', 'failed')`
 		)
 		.bind(decisionId)
-		.first<{ submission_id: string; archive_path: string | null; target_path: string }>();
+		.first<{ submission_id: string | null; archive_path: string | null; target_path: string }>();
 	if (!row) throw new RequestError(409, "This can't be edited any more.");
+	if (!row.submission_id) throw new RequestError(409, 'Undo this rename and make it again.');
 	const { folder, name } = splitPath(row.target_path);
 	const details = parsePyqName(name.replace(/\.pdf$/, ''));
 	if (!details) throw new RequestError(409, "This paper's name can't be edited.");
-	const editable = "SELECT submission_id FROM decisions WHERE id = ?1 AND status IN ('ready', 'failed')";
+	const open = `id = ?1 AND status IN ('ready', 'failed') AND NOT ${needed('?1')}`;
+	const editable = `SELECT submission_id FROM decisions WHERE ${open}`;
 	const [updated] = await db.batch([
 		db
 			.prepare(`UPDATE submissions SET status = 'pending', folder = ?2, details = ?3, updated_at = ?4 WHERE id IN (${editable})`)
@@ -202,20 +301,31 @@ export async function reopen(db: Database, decisionId: string, now: number): Pro
 		db
 			.prepare(`INSERT INTO submission_keys (submission_id, exam_key) SELECT submission_id, value FROM (${editable}), json_each(?2)`)
 			.bind(decisionId, JSON.stringify(examKeys(details))),
-		db.prepare("UPDATE decisions SET status = 'undone' WHERE id = ? AND status IN ('ready', 'failed')").bind(decisionId)
+		db.prepare(`UPDATE decisions SET status = 'undone' WHERE ${open}`).bind(decisionId)
 	]);
-	if (!updated.meta.changes) throw new RequestError(409, "This can't be edited any more.");
+	if (!updated.meta.changes) await refuse(db, decisionId, "This can't be edited any more.");
 	return { submission: row.submission_id, archive: row.archive_path };
 }
 
-/** Queues a failed decision again. */
+/** Queues a failed decision again, if the archive still allows it. */
 export async function retry(db: Database, decisionId: string): Promise<void> {
+	const row = await db
+		.prepare("SELECT archive_path, archive_sha, target_path FROM decisions WHERE id = ? AND status = 'failed'")
+		.bind(decisionId)
+		.first<{ archive_path: string | null; archive_sha: string | null; target_path: string }>();
+	if (!row) throw new RequestError(409, 'This decision is no longer waiting for another try.');
+	const { archive_path: path, archive_sha: sha, target_path: target } = row;
+	await checkArchive(db, target, path !== null && sha !== null ? { path, sha } : null);
 	try {
 		const result = await db
-			.prepare("UPDATE decisions SET status = 'ready', error = NULL, batch_id = NULL WHERE id = ? AND status = 'failed'")
-			.bind(decisionId)
+			.prepare(
+				`UPDATE decisions SET status = 'ready', error = NULL, batch_id = NULL WHERE id = ?1 AND status = 'failed'
+				AND (?3 IS NULL OR EXISTS (SELECT 1 FROM archive_files WHERE path = ?3 AND blob_sha = ?4))
+				AND ${available('?2', '?3')}`
+			)
+			.bind(decisionId, target, path, sha)
 			.run();
-		if (!result.meta.changes) throw new RequestError(409, 'This decision is no longer waiting for another try.');
+		if (!result.meta.changes) throw new RequestError(409, 'The archive has changed in the meantime. Try again.');
 	} catch (error) {
 		if (!isUniqueError(error)) throw error;
 		throw new RequestError(409, 'Another decision now uses this paper or this file name. Undo this one instead.');
@@ -224,7 +334,8 @@ export async function retry(db: Database, decisionId: string): Promise<void> {
 
 export interface DecisionRow {
 	id: string;
-	submission_id: string;
+	/** Null when only an archive paper is renamed, and then the fields about the submission are too. */
+	submission_id: string | null;
 	action: Action;
 	archive_path: string | null;
 	target_path: string | null;
@@ -234,10 +345,10 @@ export interface DecisionRow {
 	batch_id: string | null;
 	decided_by: string;
 	decided_at: number;
-	source: Source;
+	source: Source | null;
 	source_ref: string | null;
-	original_name: string;
-	submission_status: SubmissionStatus;
+	original_name: string | null;
+	submission_status: SubmissionStatus | null;
 	pages_changed: number;
 	can_undo: number;
 }
@@ -247,7 +358,7 @@ const DECISION_COLUMNS = `d.id, d.submission_id, d.action, d.archive_path, d.tar
 	(s.pages IS NOT NULL AND d.action IN ('add', 'replace')) AS pages_changed,
 	(d.status IN ('ready', 'failed') OR (d.status = 'done' AND d.action = 'reject' AND s.status = 'rejected'
 		AND (s.source = 'drive' OR (s.file_key IS NOT NULL AND s.deleting = 0)))) AS can_undo`;
-const DECISION_TABLES = `decisions AS d JOIN submissions AS s ON s.id = d.submission_id JOIN maintainers AS m ON m.github_id = d.decided_by`;
+const DECISION_TABLES = `decisions AS d LEFT JOIN submissions AS s ON s.id = d.submission_id JOIN maintainers AS m ON m.github_id = d.decided_by`;
 
 export async function listOpenDecisions(db: Database): Promise<DecisionRow[]> {
 	const { results } = await db
@@ -288,7 +399,8 @@ export async function listHistory(
 }
 
 /**
- * Collects the listed decisions into one batch, or none if one of them isn't ready any more.
+ * Collects the listed decisions into one batch, or none if one of them isn't ready any more,
+ * or if a listed paper and the one that takes its old name wouldn't be published together.
  * With `skipCi`, its commit won't start the papers repo's workflows.
  */
 export async function createBatch(
@@ -307,7 +419,12 @@ export async function createBatch(
 				.prepare(
 					`INSERT INTO batches (id, status, created_by, created_at, skip_ci)
 					SELECT ?1, 'queued', ?2, ?3, ?4
-					WHERE NOT EXISTS (SELECT 1 FROM json_each(?5) AS w LEFT JOIN decisions AS d ON d.id = w.value WHERE d.status IS NOT 'ready')`
+					WHERE NOT EXISTS (SELECT 1 FROM json_each(?5) AS w LEFT JOIN decisions AS d ON d.id = w.value WHERE d.status IS NOT 'ready')
+					AND NOT EXISTS (
+						SELECT 1 FROM decisions AS m JOIN decisions AS t ON t.target_path = m.archive_path AND t.id <> m.id AND t.status = 'ready'
+						WHERE m.status = 'ready' AND m.archive_path <> m.target_path
+							AND (m.id IN (SELECT value FROM json_each(?5))) <> (t.id IN (SELECT value FROM json_each(?5)))
+					)`
 				)
 				.bind(id, by, now, skipCi ? 1 : 0, wanted),
 			db
@@ -332,7 +449,7 @@ export interface PublishItem {
 	archive_path: string | null;
 	archive_sha: string | null;
 	target_path: string;
-	source: Source;
+	source: Source | null;
 	source_ref: string | null;
 	file_key: string | null;
 	contributor: string | null;
@@ -354,7 +471,7 @@ export async function startBatch(db: Database): Promise<Batch | null> {
 	const { results } = await db
 		.prepare(
 			`SELECT d.id, d.action, d.archive_path, d.archive_sha,d.drive_md5, d.target_path, s.source, s.source_ref, s.file_key, s.contributor, s.pages
-			FROM decisions AS d JOIN submissions AS s ON s.id = d.submission_id
+			FROM decisions AS d LEFT JOIN submissions AS s ON s.id = d.submission_id
 			WHERE d.batch_id = ? AND d.status = 'publishing' ORDER BY d.target_path`
 		)
 		.bind(batch.id)

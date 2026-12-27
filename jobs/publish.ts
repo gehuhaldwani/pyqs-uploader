@@ -60,6 +60,27 @@ export function applyItem(files: Map<string, TreeEntry>, item: PublishItem, sha:
 	return null;
 }
 
+/**
+ * Applies every decision and returns each one's problem or null.
+ * A paper can take a name that another one in the batch gives up, so those that don't fit are tried again after the rest.
+ */
+export function applyAll(files: Map<string, TreeEntry>, items: PublishItem[], prepared: Prepared[]): (string | null)[] {
+	const errors = items.map((_, i): string | null => {
+		const file = prepared[i];
+		return file && 'problem' in file ? file.problem : null;
+	});
+	let waiting = items.map((_, i) => i).filter((i) => !errors[i]);
+	for (let before = -1; waiting.length && waiting.length !== before; ) {
+		before = waiting.length;
+		waiting = waiting.filter((i) => {
+			const file = prepared[i];
+			errors[i] = applyItem(files, items[i], file && 'sha' in file ? file.sha : null);
+			return errors[i];
+		});
+	}
+	return errors;
+}
+
 /** Contributor names are typed by strangers and end up in a public commit, so keep only harmless characters. */
 export function cleanName(contributor: string | null): string | null {
 	if (!contributor) return null;
@@ -135,15 +156,10 @@ export async function publish({ api, repo, download, dryRun, log = console.log, 
 
 		const before = await repo.listFiles(base);
 		const files = new Map(before);
-		const results: { id: string; error: string | null }[] = [];
-		const done: PublishItem[] = [];
-		for (const [index, item] of batch.items.entries()) {
-			const file = prepared[index];
-			const error = file && 'problem' in file ? file.problem : applyItem(files, item, file?.sha ?? null);
-			results.push({ id: item.id, error });
-			if (error) log(`Decision ${item.id}: ${error}`);
-			else done.push(item);
-		}
+		const errors = applyAll(files, batch.items, prepared);
+		const results = batch.items.map(({ id }, i) => ({ id, error: errors[i] }));
+		const done = batch.items.filter((_, i) => !errors[i]);
+		for (const { id, error } of results) if (error) log(`Decision ${id}: ${error}`);
 		const failed = results.length - done.length;
 		const summary = `Published ${count(done.length, 'paper')}${failed ? `, ${failed} failed` : ''}.`;
 
