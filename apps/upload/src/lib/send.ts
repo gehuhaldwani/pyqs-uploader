@@ -34,7 +34,7 @@ function putFile(upload: SignedUpload, file: File, onprogress: (share: number) =
 /** Uploads one paper and returns its id. */
 export async function sendPaper(data: PyqFields, turnstile: string, onprogress: (share: number) => void): Promise<string> {
 	const { file, confirmed: _, allowDuplicate: __, ...details } = data;
-	const body: SubmissionInput = { ...details, originalName: file.name, size: file.size, turnstile };
+	const body: SubmissionInput = { ...details, size: file.size, turnstile };
 	const start = await post<{ id: string; ticket: string; upload: SignedUpload }>('/api/submissions', body);
 	if (start.status !== 200) throw new SendError(start.data.message ?? OFFLINE);
 	const { id, ticket, upload } = start.data;

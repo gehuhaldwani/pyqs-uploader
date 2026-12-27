@@ -1,7 +1,8 @@
 import { randomToken, sha256 } from '../crypto';
 import { MAX_FILE_BYTES, MAX_INBOX_BYTES, MAX_UPLOADS_PER_DAY, MAX_UPLOADS_PER_NETWORK_HOUR, TICKET_SECONDS } from '../limits';
 import { examKeys } from '../matching/keys';
-import type { PaperDetails } from '../naming/details';
+import { type PaperDetails, toFullDetails } from '../naming/details';
+import { buildPyqName } from '../naming/scheme';
 import type { PageEdit } from '../pages';
 import type { FileStore, SignedUpload } from '../storage';
 import { type Database, RequestError, type Source, type SubmissionStatus } from './types';
@@ -15,11 +16,16 @@ export interface Contributor {
 export interface NewUpload {
 	folder: string;
 	details: PaperDetails;
-	originalName: string;
 	size: number;
 	contributor: Contributor | null;
 	networkHash: string;
 }
+
+/** The name an upload is listed under. The student's own file name isn't kept, because it can hold their name or roll number. */
+const uploadName = (details: PaperDetails) => {
+	const full = toFullDetails(details);
+	return `${full ? buildPyqName(full) : 'upload'}.pdf`;
+};
 
 const fileKey = (id: string) => `pdf/${id}`;
 
@@ -52,7 +58,7 @@ export async function createUpload(
 				id,
 				input.folder,
 				JSON.stringify(input.details),
-				input.originalName.slice(0, 200),
+				uploadName(input.details),
 				input.size,
 				fileKey(id),
 				input.contributor ? JSON.stringify(input.contributor) : null,

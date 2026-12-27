@@ -112,6 +112,25 @@ describe('publish', () => {
 	});
 	afterEach(() => dir.remove());
 
+	test("an upload is published without its sender's details, and a library paper as it is", async () => {
+		const pdf = await PDFDocument.create();
+		pdf.addPage();
+		pdf.setAuthor('A Student');
+		const sent = await pdf.save();
+		const target = (n: number) => `bca/sem 1/maths/end/tbc10${n}_endsem_2023.pdf`;
+		const upload = await decided('add', target(3));
+		await decided('add', target(4));
+		db.raw.run("UPDATE submissions SET source = 'upload', source_ref = NULL WHERE source_ref = ?", [upload]);
+		await publishAll(db, ME, NOW);
+		await run({ download: async () => sent });
+		const published = async (path: string) => {
+			const child = Bun.spawn(['git', 'cat-file', 'blob', `main:${path}`], { cwd: remote });
+			return PDFDocument.load(await new Response(child.stdout).arrayBuffer(), { updateMetadata: false });
+		};
+		expect((await published(target(3))).getAuthor()).toBeUndefined();
+		expect((await published(target(4))).getAuthor()).toBe('A Student');
+	});
+
 	test('checks original Drive bytes before editing and fails only the changed paper', async () => {
 		const target = 'bca/tbc106_endsem_2026.pdf';
 		const ref = await decided('add', target, { pages: [{ page: 1, half: null, turn: 90 }] });

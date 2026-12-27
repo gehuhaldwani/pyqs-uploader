@@ -143,6 +143,8 @@ Other changes:
 - `/api/tree` sends the folder list stored in D1, so the app no longer calls GitHub.
 - The review step also warns when the same exam exists under a different name: "We already have this paper. You can still send it if yours is clearer or you know the exact date."
 - Tell students to cover their roll number before scanning.
+- The student's own file name stays in the browser, because it can hold their name or roll number. Uploads are listed under a name made from the details they entered.
+- **Edit PDF** on the upload step rotates, moves and removes pages, and hides parts such as a name or roll number. It uses [EmbedPDF](https://www.embedpdf.com) (Apache 2.0), which runs in the browser and loads only when the editor is opened, about 3 MB. **Done** finishes a copy: it removes what is under the boxes, then puts the pages as they look into a new PDF, so hidden parts, removed pages, comments, attachments and the author's name aren't in it. If that fails, the editor keeps every change. The edited file is what gets uploaded, and it replaces the saved draft straight away. The original stays in the tab until another file is chosen, and never reaches the server.
 - Superforms runs in SPA mode with the same Zod schema.
 
 ### Abuse limits
@@ -232,7 +234,7 @@ Archive PDFs load from `raw.githubusercontent.com`. Drive PDFs use Google's embe
    - the target does not exist, unless it is the file being replaced;
    - the target doesn't clash with a name or folder that differs only in case;
    - the archive file still has the blob the maintainer saw.
-3. For Drive additions and replacements the review app saves the Drive MD5 at approval when configured. If metadata is unavailable the decision waits for another try. Publishing compares the original bytes before editing and asks for a new review if they changed. Older decisions without a checksum still work. Get new files from the review app or Drive, and check that they are readable PDFs under 25 MiB.
+3. For Drive additions and replacements the review app saves the Drive MD5 at approval when configured. If metadata is unavailable the decision waits for another try. Publishing compares the original bytes before editing and asks for a new review if they changed. Older decisions without a checksum still work. Get new files from the review app or Drive, and check that they are readable PDFs under 25 MiB. For student uploads, the job removes what the file says about its sender: author, title, attachments, comments and hidden form fields. A file without those is published byte for byte.
 4. Apply everything, then make **one commit** as the bot, with contributor credits a `Pyqs-Batch: <id>` line and one `Pyqs-Decision: <id>` line per paper. Names lose every character that could mean something to Git or GitHub.
 5. Push normally, never with force. If `main` moved, fetch and start again from step 2, up to three times.
 6. Report results. The app marks decisions done, then the cleanup job deletes the published PDFs from the bucket.

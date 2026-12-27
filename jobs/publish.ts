@@ -6,6 +6,7 @@ import { splitPath } from '@pyqs/core/naming/details';
 import { isSafeFolder } from '@pyqs/core/naming/path';
 import { isValidPyqName } from '@pyqs/core/naming/scheme';
 import type { Api } from './lib/api';
+import { removeDetails } from './lib/clean';
 import { BOT_LOGIN, PAPERS_BRANCH, papersRepo, setting } from './lib/config';
 import { downloadDriveFile } from './lib/drive';
 import { fetchRetrying, HttpError, mapLimit } from './lib/fetch';
@@ -206,6 +207,14 @@ async function prepare(repo: Repo, item: PublishItem, download: Download): Promi
 			bytes = await editPages(bytes, JSON.parse(item.pages));
 		} catch (error) {
 			return { problem: `The page changes couldn't be made. ${error instanceof Error ? error.message : ''}`.trim().slice(0, 300) };
+		}
+		problem = await pdfProblem(bytes);
+	}
+	if (!problem && item.source === 'upload') {
+		try {
+			bytes = await removeDetails(bytes);
+		} catch {
+			return { problem: "The sender's details in this PDF couldn't be removed. Ask for another copy, or make page changes to rewrite it." };
 		}
 		problem = await pdfProblem(bytes);
 	}

@@ -138,7 +138,6 @@ export const pyqSchema = pyqFields.superRefine((data, ctx) => {
 export const submissionSchema = pyqFields
 	.omit({ file: true, confirmed: true, allowDuplicate: true })
 	.extend({
-		originalName: z.string().min(1).max(300),
 		size: z.number().int().positive(),
 		turnstile: z.string().max(4000)
 	})

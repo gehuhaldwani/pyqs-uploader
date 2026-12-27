@@ -36,15 +36,18 @@ export async function loadDraft(): Promise<Draft | null> {
 	}
 }
 
-export async function saveDraft(data: Partial<PyqFields>, step: number): Promise<void> {
+/** Returns whether it was saved. */
+export async function saveDraft(data: Partial<PyqFields>, step: number): Promise<boolean> {
 	try {
 		// $state proxies and superforms data aren't cloneable as-is; snapshot plain values,
 		// keeping the File object itself.
 		const { file, ...rest } = data;
 		const plain = JSON.parse(JSON.stringify(rest)) as Partial<PyqFields>;
 		await set(KEY, { version: DRAFT_VERSION, data: { ...plain, file }, step, savedAt: Date.now() } satisfies Draft, db());
+		return true;
 	} catch (e) {
 		console.warn('[draft] could not save', e);
+		return false;
 	}
 }
 

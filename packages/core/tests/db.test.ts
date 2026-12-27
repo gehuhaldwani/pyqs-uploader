@@ -63,7 +63,6 @@ async function addArchive(...paths: string[]) {
 const input = (name = 'tcs101_midsem_2026_sep_3.pdf', extra = {}) => ({
 	folder: FOLDER,
 	details: details(name),
-	originalName: 'scan.pdf',
 	size: 100,
 	contributor: { name: 'A', course: 'BCA', batch: 2027 },
 	networkHash: 'net',
@@ -424,6 +423,13 @@ describe('renaming an archive paper', () => {
 });
 
 describe('the queue', () => {
+	test('lists an upload under a name made from its details', async () => {
+		const id = await addPending('tcs101_midsem_2026_sep_3.pdf');
+		expect(row<{ original_name: string }>('SELECT original_name FROM submissions WHERE id = ?', id).original_name).toBe(
+			'tcs101_midsem_2026_sep_3.pdf'
+		);
+	});
+
 	test('each page reads only its own papers', () => {
 		const plan = db.raw
 			.query("EXPLAIN QUERY PLAN SELECT id FROM submissions WHERE status = 'pending' AND id > ?1 ORDER BY id LIMIT ?2")

@@ -23,7 +23,6 @@ export const POST: RequestHandler = ({ request, getClientAddress }) =>
 			{
 				folder: input.folder,
 				details: toPyqName(input),
-				originalName: input.originalName,
 				size: input.size,
 				contributor: name || course || batch ? input.contributor : null,
 				networkHash: await hmac(services.networkSecret, ip)

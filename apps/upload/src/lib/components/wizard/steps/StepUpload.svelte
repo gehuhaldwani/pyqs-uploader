@@ -1,5 +1,6 @@
 <script lang="ts">
 import FileUpIcon from '@lucide/svelte/icons/file-up';
+import PencilIcon from '@lucide/svelte/icons/pencil';
 import WandIcon from '@lucide/svelte/icons/wand-sparkles';
 import { buildPyqName, parseUploadedFilename } from '@pyqs/core/naming/scheme';
 import { Button, buttonVariants } from '@pyqs/ui/button';
@@ -8,8 +9,11 @@ import Doodle from '@pyqs/ui/doodle';
 import * as Field from '@pyqs/ui/field';
 import * as Form from '@pyqs/ui/form';
 import PdfPages, { type PdfStatus } from '@pyqs/ui/pdf-pages';
+import { Spinner } from '@pyqs/ui/spinner';
 import { cn } from '@pyqs/ui/utils';
+import type { Component, ComponentProps } from 'svelte';
 import { fileProxy } from 'sveltekit-superforms';
+import type PdfEditor from '#lib/components/editor/PdfEditor.svelte';
 import { getWizard } from '#lib/wizard/wizard.svelte.js';
 
 const wizard = getWizard();
@@ -20,7 +24,16 @@ const file = fileProxy(form, 'file');
 let dragging = $state(false);
 let preview = $state<PdfStatus>({ state: 'idle' });
 
+/** The editor is about 3 MB, so it's only loaded when someone opens it. */
+let Editor = $state.raw<Component<ComponentProps<typeof PdfEditor>> | null>(null);
+let opening = $state(false);
+let editing = $state(false);
+let editorProblem = $state<string | null>(null);
+/** The file as it was chosen, and what the editor made of it. */
+let edit = $state.raw<{ original: File; edited: File } | null>(null);
+
 const chosen = $derived($formData.file);
+const original = $derived(edit && edit.edited === chosen ? edit.original : null);
 /** What the uploaded file's own name says, if it follows (or nearly follows) the scheme. */
 const fromName = $derived.by(() => {
 	const parsed = chosen ? parseUploadedFilename(chosen.name) : null;
@@ -29,7 +42,35 @@ const fromName = $derived.by(() => {
 /** The details match the file name (filled in automatically, or typed the same). */
 const matchesName = $derived(fromName !== null && fromName === wizard.filename.name);
 
+function useFile(next: File) {
+	$formData.file = next;
+	$formData.confirmed = false;
+}
+
+async function openEditor() {
+	// Left out of the server build, where it would count towards the Worker's size limit.
+	if (import.meta.env.SSR) return;
+	opening = true;
+	editorProblem = null;
+	try {
+		Editor ??= (await import('#lib/components/editor/PdfEditor.svelte')).default;
+		editing = true;
+	} catch {
+		editorProblem = "The editor didn't load. Check your connection and try again.";
+	} finally {
+		opening = false;
+	}
+}
+
+async function onEdited(edited: File) {
+	edit = { original: original ?? chosen, edited };
+	useFile(edited);
+	// Autosave waits a moment, and a reload before that would bring back what was just hidden.
+	await wizard.saveDraftNow();
+}
+
 function onFileChosen() {
+	edit = null;
 	$formData.confirmed = false;
 	const picked = $file?.[0];
 	if (picked) wizard.prefillFromFilename(picked.name);
@@ -108,8 +149,21 @@ function onDrop(event: DragEvent) {
 	</Form.Field>
 
 	<p class="text-muted-foreground text-sm">
-		Cover your name and roll number before you scan. Papers on the site are public.
+		Papers on the site are public, so cover your name and roll number before you scan, or hide them here with Edit PDF.
 	</p>
+
+	{#if chosen && preview.state === 'ready'}
+		<div class="flex flex-wrap items-center gap-2">
+			<Button variant="outline" size="sm" disabled={opening} onclick={openEditor}>
+				{#if opening}<Spinner />{:else}<PencilIcon />{/if}
+				Edit PDF
+			</Button>
+			{#if original}
+				<Button variant="ghost" size="sm" onclick={() => useFile(original)}>Go back to the original</Button>
+			{/if}
+			{#if editorProblem}<p class="text-destructive text-sm" role="alert">{editorProblem}</p>{/if}
+		</div>
+	{/if}
 
 	<PdfPages file={chosen} bind:status={preview} />
 
@@ -128,3 +182,6 @@ function onDrop(event: DragEvent) {
 	</Form.Field>
 </Field.Group>
 
+{#if editing && Editor && chosen}
+	<Editor file={chosen} onsave={onEdited} onclose={() => (editing = false)} />
+{/if}

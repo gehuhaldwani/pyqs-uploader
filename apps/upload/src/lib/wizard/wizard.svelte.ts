@@ -258,6 +258,12 @@ export class Wizard {
 		this.goTo(draft.step as Step);
 	}
 
+	/** Saves the form without the usual delay. If that fails, the older draft goes too, because its file may show what the user has hidden. */
+	async saveDraftNow(): Promise<void> {
+		if (!this.#draftSettled) return;
+		if (!(await saveDraft(this.data, this.step))) await clearDraft();
+	}
+
 	async discardDraft(): Promise<void> {
 		this.pendingDraft = null;
 		await clearDraft();

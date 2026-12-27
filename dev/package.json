@@ -10,6 +10,7 @@
 		"@cantoo/pdf-lib": "^2.11.1",
 		"@pyqs/core": "workspace:*",
 		"aws4fetch": "^1.0.20",
+		"pdfjs-dist": "catalog:",
 		"wrangler": "catalog:"
 	},
 	"devDependencies": {

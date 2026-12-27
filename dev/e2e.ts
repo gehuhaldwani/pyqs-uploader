@@ -1,6 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { join } from 'node:path';
-import { PDFDocument } from '@cantoo/pdf-lib';
+import { PDFDocument, PDFName } from '@cantoo/pdf-lib';
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { type Browser, chromium, type Page } from 'playwright';
 import { makePdf } from '../jobs/tests/helpers';
 import { PAPERS, ROOT, URLS } from './env';
@@ -151,6 +152,156 @@ try {
 		first = await upload(student, undated);
 		await statusIs(student, first, 'Received');
 		await student.screenshot({ path: join(SHOTS, 'status.png') });
+	});
+
+	await step('a student edits a PDF, and nothing hidden or removed is sent', async () => {
+		const source = await PDFDocument.create();
+		for (const n of [1, 2, 3]) {
+			const page = source.addPage([595, 842]);
+			page.drawText(`Question page ${n}`, { x: 60, y: 600 });
+			if (n === 1) page.drawText('Secret Student', { x: 60, y: 780 });
+		}
+		source.setAuthor('Secret Student');
+		await student.goto(`${URLS.upload}/?path=${encodeURIComponent(`/pyqs/${FOLDER}/`)}`);
+		await student.waitForLoadState('networkidle');
+		const next = student.getByRole('button', { name: /^(next|review)/i });
+		await next.click();
+		const buffer = Buffer.from(await source.save());
+		await student.locator('input[type=file]').setInputFiles({ name: `e${CODE.slice(1)}_endsem_2026_dec.pdf`, mimeType: 'application/pdf', buffer });
+		await student.getByRole('button', { name: 'Edit PDF' }).click();
+		const editor = student.getByRole('dialog', { name: 'Edit PDF' });
+		const shown = editor.getByRole('status');
+
+		await editor.getByRole('button', { name: 'Page 2', exact: true }).click();
+		await shown.getByText('Page 2 of 3').waitFor();
+		await editor.getByRole('button', { name: 'Remove page 2' }).click();
+		await shown.getByText('Page 2 of 2').waitFor();
+		await editor.getByRole('button', { name: 'Rotate' }).click();
+		await editor.getByRole('button', { name: 'Page 1', exact: true }).click();
+		await shown.getByText('Page 1 of 2').waitFor();
+
+		await editor.getByRole('button', { name: 'Hide', exact: true }).click();
+		await student.waitForTimeout(500);
+		const sheet = await editor.locator('[data-pdf-pages]').boundingBox();
+		assert(sheet);
+		await student.mouse.move(sheet.x + sheet.width * 0.08, sheet.y + sheet.height * 0.03);
+		await student.mouse.down();
+		await student.mouse.move(sheet.x + sheet.width * 0.6, sheet.y + sheet.height * 0.14, { steps: 5 });
+		await student.mouse.up();
+		await editor.getByRole('button', { name: 'Remove box' }).waitFor();
+		await student.screenshot({ path: join(SHOTS, 'editor.png') });
+		await student.keyboard.press('Escape');
+		await student.getByRole('button', { name: 'Keep editing' }).click();
+		await editor.getByRole('button', { name: 'Done' }).click();
+		await student.getByText(/^2 pages/).waitFor();
+
+		await student.getByRole('checkbox').first().click();
+		const send = student.getByRole('button', { name: 'Upload paper' });
+		for (let i = 0; i < 6 && !(await send.isVisible()); i++) {
+			await next.click();
+			await student.waitForTimeout(400);
+		}
+		await send.click();
+		await student.waitForURL('**/s/*');
+		const id = new URL(student.url()).pathname.split('/').pop();
+		const sent = await Bun.file(join(ROOT, '.local', 'inbox', 'pdf', `${id}`)).bytes();
+		const pdf = await getDocument({ data: sent, verbosity: 0 }).promise;
+		const pages = await Promise.all([1, 2].map((n) => pdf.getPage(n)));
+		const texts = await Promise.all(pages.map(async (p) => (await p.getTextContent()).items.map((i) => ('str' in i ? i.str : '')).join('')));
+		assert.equal(pdf.numPages, 2);
+		const { info } = await pdf.getMetadata();
+		assert(!('Author' in info), 'the author was sent');
+		assert.deepEqual(texts, ['Question page 1', 'Question page 3']);
+		assert.deepEqual(
+			pages.map((p) => p.rotate),
+			[0, 90]
+		);
+	});
+
+	await step('the editor keeps boxes safe from quick taps, reloads and the Back button', async () => {
+		const page = await newPage(true);
+		const editor = page.getByRole('dialog', { name: 'Edit PDF' });
+		const done = editor.getByRole('button', { name: 'Done' });
+
+		const open = async (pages: number, marked = false) => {
+			const source = await PDFDocument.create();
+			for (let n = 1; n <= pages; n++)
+				source.addPage([595, 842]).drawText(n === (marked ? pages : 1) ? 'Secret Student' : `Page ${n}`, { x: 60, y: 780 });
+			if (marked) {
+				const mark = { Type: 'Annot', Subtype: 'Redact', Rect: [50, 770, 250, 800], IC: [0, 0, 0], F: 4 };
+				source.getPage(pages - 1).node.set(PDFName.of('Annots'), source.context.obj([source.context.register(source.context.obj(mark))]));
+			}
+			await page
+				.locator('input[type=file]')
+				.setInputFiles({ name: 'mine.pdf', mimeType: 'application/pdf', buffer: Buffer.from(await source.save()) });
+			await page.getByRole('button', { name: 'Edit PDF' }).click();
+			await editor.getByRole('button', { name: 'Rotate' }).waitFor();
+			await page.waitForTimeout(800);
+		};
+		/** The text of one page of the saved draft. */
+		const draft = async (number = 1) => {
+			const bytes = await page.evaluate(
+				() =>
+					new Promise<number[] | null>((resolve) => {
+						const request = indexedDB.open('pyqs-uploader');
+						request.onsuccess = () => {
+							const saved = request.result.transaction('drafts').objectStore('drafts').get('draft');
+							saved.onsuccess = async () => resolve(saved.result ? [...new Uint8Array(await saved.result.data.file.arrayBuffer())] : null);
+						};
+					})
+			);
+			assert(bytes, 'there is no draft');
+			const pdf = await getDocument({ data: new Uint8Array(bytes), verbosity: 0 }).promise;
+			const { items } = await (await pdf.getPage(number)).getTextContent();
+			return items.map((i) => ('str' in i ? i.str : '')).join('');
+		};
+
+		await page.goto(`${URLS.upload}/?path=${encodeURIComponent(`/pyqs/${FOLDER}/`)}`);
+		await page.waitForLoadState('networkidle');
+		await page.getByRole('button', { name: /^next/i }).click();
+
+		// A tap on Done right after drawing, and a reload right after that.
+		await open(2);
+		await editor.getByRole('button', { name: 'Hide', exact: true }).click();
+		await page.waitForTimeout(400);
+		const [sheet, button] = [await editor.locator('[data-pdf-pages]').boundingBox(), await done.boundingBox()];
+		assert(sheet && button);
+		await page.mouse.move(sheet.x + sheet.width * 0.12, sheet.y + sheet.height * 0.03);
+		await page.mouse.down();
+		await page.mouse.move(sheet.x + sheet.width * 0.9, sheet.y + sheet.height * 0.3, { steps: 4 });
+		await page.mouse.up();
+		await page.mouse.click(button.x + 20, button.y + 15);
+		await editor.waitFor({ state: 'hidden' });
+		await page.reload();
+		await page.waitForLoadState('networkidle');
+		assert.equal(await draft(), '');
+
+		// Boxes that were in the file but never applied, on a page that is never opened.
+		await page.getByRole('button', { name: /^start over/i }).click();
+		await page.getByRole('button', { name: /^next/i }).click();
+		await open(60, true);
+		await done.click();
+		await editor.waitFor({ state: 'hidden' });
+		assert.equal(await draft(60), '');
+
+		// Back asks first when there are changes, and only closes the editor.
+		await open(120);
+		const drawn = await editor.locator('ol[aria-label=Pages] :is(img, canvas)').count();
+		assert(drawn > 0 && drawn < 40, `${drawn} small pages were drawn`);
+		await editor.getByRole('button', { name: 'Rotate' }).click();
+		await page.waitForTimeout(300);
+		await page.goBack();
+		await page.getByRole('button', { name: 'Keep editing' }).click();
+		assert(await editor.isVisible(), 'Back closed the editor');
+		await page.goBack();
+		await page.getByRole('button', { name: 'Discard', exact: true }).click();
+		await editor.waitFor({ state: 'hidden' });
+		await page.getByRole('button', { name: 'Edit PDF' }).click();
+		await editor.getByRole('button', { name: 'Rotate' }).waitFor();
+		await page.goBack();
+		await editor.waitFor({ state: 'hidden' });
+		await page.getByRole('button', { name: 'Edit PDF' }).waitFor();
+		await page.context().close();
 	});
 
 	await step('two maintainers see who is reviewing', async () => {

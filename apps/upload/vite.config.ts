@@ -9,6 +9,8 @@ const state = fileURLToPath(new URL('../../.local/state/v3', import.meta.url));
 
 export default defineConfig({
 	// The shared UI package holds the fonts.
+	// The editor is loaded on first use. Without this, the dev server finds its packages only then, and reloads the page.
+	optimizeDeps: { entries: ['src/routes/**/*.svelte', 'src/lib/components/editor/*.svelte'] },
 	server: { fs: { allow: [fileURLToPath(new URL('../../packages', import.meta.url))] } },
 	plugins: [
 		tailwindcss(),

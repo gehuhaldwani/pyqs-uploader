@@ -18,6 +18,8 @@
 		"@pyqs/ui": "workspace:*"
 	},
 	"devDependencies": {
+		"@embedpdf/engine": "^3.10.0",
+		"@embedpdf/svelte": "^3.10.0",
 		"@internationalized/date": "catalog:",
 		"@lucide/svelte": "catalog:",
 		"@sveltejs/adapter-cloudflare": "catalog:",
